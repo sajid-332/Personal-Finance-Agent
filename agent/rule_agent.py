@@ -203,7 +203,13 @@ def enough_evidence(state: dict) -> bool:
     if intent == "budget":
         return "create_budget" in done or "ask_user_confirmation" in done
     if intent == "afford":
-        return "forecast_spending" in done
+        if "forecast_spending" not in done:
+            return False
+        if state.get("income") is None:
+            return True
+        # with income known, the affordability verdict also needs the
+        # purchase budget (when one can be parsed from the question)
+        return "create_budget" in done or _parse_purchase(state.get("question", "")) is None
     return "run_sql_query" in done
 
 
