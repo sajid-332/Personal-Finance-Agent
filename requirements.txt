@@ -1,0 +1,22 @@
+# --- Core app ---------------------------------------------------------------
+streamlit>=1.36
+pandas>=2.0
+numpy>=1.26
+plotly>=5.20
+joblib>=1.3
+
+# --- ML ---------------------------------------------------------------------
+scikit-learn>=1.4
+xgboost>=2.0            # used when installed; sklearn GradientBoosting is the fallback
+
+# --- Agent ------------------------------------------------------------------
+langgraph>=0.2          # optional: graph orchestration (plain loop otherwise)
+anthropic>=0.34         # optional: Claude planner (rule-based agent otherwise)
+
+# --- Optional upgrades (heavy; safe to skip for a light install) -------------
+# prophet>=1.1          # statistical forecaster (XGBoost path works without it)
+# transformers>=4.40    # DistilBERT categorizer upgrade
+# torch>=2.2            # required by transformers
+
+# --- Dev --------------------------------------------------------------------
+pytest>=8.0
