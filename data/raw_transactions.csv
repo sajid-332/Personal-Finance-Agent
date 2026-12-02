@@ -1,0 +1,727 @@
+date,description,amount,category
+2025-07-01,Kacchi Bhai restaurant,581.68,Food
+2025-07-02,H&M store purchase,2742.68,Shopping
+2025-07-02,Netflix subscription,504.51,Entertainment
+2025-07-02,Swiggy order,270.99,Food
+2025-07-04,Kacchi Bhai restaurant,927.75,Food
+2025-07-04,Stationery shop,542.25,Others
+2025-07-05,Spotify premium,159.53,Entertainment
+2025-07-05,Swiggy order,443.0,Food
+2025-07-05,Zomato order,527.9,Food
+2025-07-06,Daraz order,1194.8,Shopping
+2025-07-06,Spotify premium,175.4,Entertainment
+2025-07-06,Starbucks coffee,384.46,Food
+2025-07-08,IndiGo airlines booking,8935.01,Travel
+2025-07-08,Pizza Hut delivery,986.91,Food
+2025-07-11,Swiggy order,270.53,Food
+2025-07-12,Pathao ride,193.24,Travel
+2025-07-12,Steam game purchase,2123.89,Entertainment
+2025-07-13,Aldi supermarket,1955.75,Groceries
+2025-07-13,H&M store purchase,5135.29,Shopping
+2025-07-13,IndiGo airlines booking,6063.96,Travel
+2025-07-15,Pizza Hut delivery,800.26,Food
+2025-07-16,Water bill WASA,434.24,Bills
+2025-07-18,ATM withdrawal,1905.04,Others
+2025-07-18,Aldi supermarket,2895.19,Groceries
+2025-07-18,Swiggy order,417.03,Food
+2025-07-18,Zomato order,414.25,Food
+2025-07-19,Grameenphone recharge,374.98,Bills
+2025-07-19,House rent - Landlord transfer,20315.92,Rent
+2025-07-20,bKash send money,1277.47,Others
+2025-07-21,Daraz order,2277.47,Shopping
+2025-07-21,Water bill WASA,309.76,Bills
+2025-07-22,Amazon order,2514.48,Shopping
+2025-07-23,Pizza Hut delivery,880.33,Food
+2025-07-24,Labaid diagnostic test,2396.24,Health
+2025-07-24,Labaid diagnostic test,2157.56,Health
+2025-07-26,Aldi supermarket,2233.54,Groceries
+2025-07-27,AMPM Kirana store,541.18,Groceries
+2025-07-27,Amazon order,1641.02,Shopping
+2025-07-27,IndiGo airlines booking,5030.43,Travel
+2025-07-28,Pathao ride,232.07,Travel
+2025-07-28,Swiggy order,471.2,Food
+2025-08-01,Uber ride,299.27,Travel
+2025-08-02,IndiGo airlines booking,4510.12,Travel
+2025-08-02,Pathao ride,99.41,Travel
+2025-08-03,IndiGo airlines booking,4050.36,Travel
+2025-08-03,Starbucks coffee,533.88,Food
+2025-08-04,Decathlon sports gear,1955.24,Shopping
+2025-08-04,Internet bill Link3,983.05,Bills
+2025-08-04,Kacchi Bhai restaurant,922.6,Food
+2025-08-04,Kacchi Bhai restaurant,957.22,Food
+2025-08-05,Decathlon sports gear,1722.36,Shopping
+2025-08-05,Square Hospital visit,3531.87,Health
+2025-08-06,bKash send money,267.53,Others
+2025-08-07,AMPM Kirana store,612.6,Groceries
+2025-08-07,bKash send money,1943.54,Others
+2025-08-08,Pizza Hut delivery,1312.67,Food
+2025-08-09,Pizza Hut delivery,1312.67,Food
+2025-08-12,Bangladesh Railway ticket,1407.33,Travel
+2025-08-12,Zomato order,363.43,Food
+2025-08-13,bKash send money,2017.06,Others
+2025-08-14,Zomato order,342.37,Food
+2025-08-15,Apollo Pharmacy,1360.92,Health
+2025-08-15,Uber ride,203.36,Travel
+2025-08-16,AMPM Kirana store,342.75,Groceries
+2025-08-16,Decathlon sports gear,1593.52,Shopping
+2025-08-17,AMPM Kirana store,458.76,Groceries
+2025-08-17,Pizza Hut delivery,746.18,Food
+2025-08-18,Netflix subscription,615.45,Entertainment
+2025-08-18,Pathao ride,180.74,Travel
+2025-08-20,Kacchi Bhai restaurant,701.46,Food
+2025-08-21,Electricity bill DPDC,995.85,Bills
+2025-08-22,Decathlon sports gear,1653.85,Shopping
+2025-08-23,House rent - Landlord transfer,19597.98,Rent
+2025-08-24,Grameenphone recharge,592.46,Bills
+2025-08-24,Kacchi Bhai restaurant,1083.11,Food
+2025-08-25,Kacchi Bhai restaurant,490.11,Food
+2025-08-25,Pizza Hut delivery,1267.8,Food
+2025-08-25,Pizza Hut delivery,1106.43,Food
+2025-08-25,Steam game purchase,790.05,Entertainment
+2025-08-25,Zomato order,355.43,Food
+2025-08-26,Netflix subscription,485.61,Entertainment
+2025-08-26,Pizza Hut delivery,1106.43,Food
+2025-08-27,Kacchi Bhai restaurant,578.54,Food
+2025-08-28,Electricity bill DPDC,1758.87,Bills
+2025-09-01,ATM withdrawal,2006.08,Others
+2025-09-02,Pizza Hut delivery,640.14,Food
+2025-09-02,Swiggy order,415.24,Food
+2025-09-03,Pathao ride,152.27,Travel
+2025-09-03,Pizza Hut delivery,623.12,Food
+2025-09-04,Pathao ride,138.06,Travel
+2025-09-05,Apollo Pharmacy,761.83,Health
+2025-09-06,ATM withdrawal,2333.15,Others
+2025-09-06,Bangladesh Railway ticket,1294.66,Travel
+2025-09-07,H&M store purchase,2994.14,Shopping
+2025-09-07,House rent - Landlord transfer,18920.72,Rent
+2025-09-07,Swiggy order,413.83,Food
+2025-09-08,Big Bazaar grocery run,1475.35,Groceries
+2025-09-08,Netflix subscription,527.7,Entertainment
+2025-09-09,Amazon order,1187.79,Shopping
+2025-09-10,Starbucks coffee,486.67,Food
+2025-09-11,Aldi supermarket,946.5,Groceries
+2025-09-11,Daraz order,2166.84,Shopping
+2025-09-11,Kacchi Bhai restaurant,557.25,Food
+2025-09-11,bKash send money,1707.72,Others
+2025-09-14,Electricity bill DPDC,1101.93,Bills
+2025-09-14,H&M store purchase,1510.86,Shopping
+2025-09-16,Zomato order,274.02,Food
+2025-09-17,Pizza Hut delivery,713.49,Food
+2025-09-17,Swiggy order,509.63,Food
+2025-09-18,IndiGo airlines booking,8285.89,Travel
+2025-09-18,Spotify premium,193.74,Entertainment
+2025-09-18,Swiggy order,467.23,Food
+2025-09-19,Zomato order,373.81,Food
+2025-09-20,AMPM Kirana store,863.7,Groceries
+2025-09-20,Daraz order,2359.32,Shopping
+2025-09-22,AMPM Kirana store,409.81,Groceries
+2025-09-22,Pizza Hut delivery,963.71,Food
+2025-09-23,IndiGo airlines booking,6603.84,Travel
+2025-09-23,Internet bill Link3,1043.35,Bills
+2025-09-24,Daraz order,1455.21,Shopping
+2025-09-24,Pizza Hut delivery,1027.06,Food
+2025-09-24,Steam game purchase,1799.01,Entertainment
+2025-09-24,Water bill WASA,370.34,Bills
+2025-09-26,Apollo Pharmacy,1405.98,Health
+2025-09-26,Uber ride,289.29,Travel
+2025-09-27,Grameenphone recharge,499.7,Bills
+2025-09-28,Zomato order,330.85,Food
+2025-10-01,Swiggy order,522.34,Food
+2025-10-02,AMPM Kirana store,463.73,Groceries
+2025-10-02,Internet bill Link3,1170.55,Bills
+2025-10-02,Starbucks coffee,349.14,Food
+2025-10-03,House rent - Landlord transfer,20097.97,Rent
+2025-10-04,IndiGo airlines booking,6237.16,Travel
+2025-10-07,Bangladesh Railway ticket,1082.6,Travel
+2025-10-08,Internet bill Link3,972.83,Bills
+2025-10-08,Steam game purchase,1548.62,Entertainment
+2025-10-09,Kacchi Bhai restaurant,782.58,Food
+2025-10-09,Swiggy order,583.75,Food
+2025-10-09,Swiggy order,277.87,Food
+2025-10-09,Zomato order,374.26,Food
+2025-10-10,Bangladesh Railway ticket,966.71,Travel
+2025-10-10,Daraz order,1752.97,Shopping
+2025-10-11,Starbucks coffee,456.96,Food
+2025-10-13,AMPM Kirana store,356.8,Groceries
+2025-10-13,Pathao ride,184.73,Travel
+2025-10-13,Pizza Hut delivery,832.15,Food
+2025-10-14,Kacchi Bhai restaurant,836.78,Food
+2025-10-15,ATM withdrawal,1711.7,Others
+2025-10-15,Daraz order,1904.51,Shopping
+2025-10-16,Spotify premium,165.62,Entertainment
+2025-10-17,AMPM Kirana store,574.91,Groceries
+2025-10-19,H&M store purchase,2893.76,Shopping
+2025-10-21,Labaid diagnostic test,1615.52,Health
+2025-10-21,Netflix subscription,594.32,Entertainment
+2025-10-22,Bangladesh Railway ticket,777.94,Travel
+2025-10-22,Grameenphone recharge,315.96,Bills
+2025-10-22,Zomato order,329.65,Food
+2025-10-23,IndiGo airlines booking,6397.63,Travel
+2025-10-24,AMPM Kirana store,566.59,Groceries
+2025-10-25,Apollo Pharmacy,885.41,Health
+2025-10-25,Internet bill Link3,1067.08,Bills
+2025-10-26,Daraz order,2216.51,Shopping
+2025-10-26,Swiggy order,363.85,Food
+2025-10-26,Zomato order,297.01,Food
+2025-10-26,bKash send money,1472.82,Others
+2025-10-27,Starbucks coffee,386.99,Food
+2025-10-27,Zomato order,284.38,Food
+2025-10-28,ATM withdrawal,1572.32,Others
+2025-10-28,Netflix subscription,574.37,Entertainment
+2025-11-01,Big Bazaar grocery run,1360.34,Groceries
+2025-11-01,Star Cineplex tickets,597.3,Entertainment
+2025-11-03,Decathlon sports gear,916.99,Shopping
+2025-11-03,Starbucks coffee,401.91,Food
+2025-11-03,Zomato order,260.53,Food
+2025-11-04,Labaid diagnostic test,3791.81,Health
+2025-11-06,Star Cineplex tickets,424.76,Entertainment
+2025-11-07,Starbucks coffee,397.35,Food
+2025-11-08,ATM withdrawal,1934.39,Others
+2025-11-08,Internet bill Link3,1106.82,Bills
+2025-11-08,Kacchi Bhai restaurant,678.25,Food
+2025-11-09,Decathlon sports gear,1902.69,Shopping
+2025-11-09,Pizza Hut delivery,916.1,Food
+2025-11-10,Stationery shop,406.21,Others
+2025-11-11,Kacchi Bhai restaurant,971.99,Food
+2025-11-12,Internet bill Link3,1062.55,Bills
+2025-11-13,Big Bazaar grocery run,1641.98,Groceries
+2025-11-13,H&M store purchase,3725.6,Shopping
+2025-11-13,IndiGo airlines booking,6825.62,Travel
+2025-11-13,Spotify premium,190.63,Entertainment
+2025-11-13,Zomato order,411.13,Food
+2025-11-14,Pathao ride,232.16,Travel
+2025-11-15,H&M store purchase,2590.15,Shopping
+2025-11-15,Labaid diagnostic test,1780.61,Health
+2025-11-15,Pizza Hut delivery,1150.18,Food
+2025-11-16,House rent - Landlord transfer,19321.66,Rent
+2025-11-17,Starbucks coffee,540.58,Food
+2025-11-18,Starbucks coffee,575.83,Food
+2025-11-18,Starbucks coffee,403.97,Food
+2025-11-19,Stationery shop,508.7,Others
+2025-11-19,Uber ride,155.97,Travel
+2025-11-20,Internet bill Link3,992.67,Bills
+2025-11-20,Kacchi Bhai restaurant,1044.18,Food
+2025-11-20,Netflix subscription,574.28,Entertainment
+2025-11-20,Uber ride,364.93,Travel
+2025-11-23,Aldi supermarket,2496.34,Groceries
+2025-11-23,Kacchi Bhai restaurant,575.64,Food
+2025-11-24,AMPM Kirana store,640.11,Groceries
+2025-11-24,Starbucks coffee,412.79,Food
+2025-11-25,AMPM Kirana store,442.55,Groceries
+2025-11-25,Electricity bill DPDC,1870.39,Bills
+2025-11-25,Zomato order,460.51,Food
+2025-11-26,Bangladesh Railway ticket,1149.11,Travel
+2025-11-27,Bangladesh Railway ticket,1448.45,Travel
+2025-11-27,Decathlon sports gear,1743.58,Shopping
+2025-12-01,Grameenphone recharge,461.46,Bills
+2025-12-01,Uber ride,213.5,Travel
+2025-12-02,H&M store purchase,3540.0,Shopping
+2025-12-03,Kacchi Bhai restaurant,960.15,Food
+2025-12-03,Square Hospital visit,4858.32,Health
+2025-12-08,Netflix subscription,547.31,Entertainment
+2025-12-08,Starbucks coffee,445.99,Food
+2025-12-09,Stationery shop,208.12,Others
+2025-12-10,H&M store purchase,2296.88,Shopping
+2025-12-10,Spotify premium,167.48,Entertainment
+2025-12-11,Aldi supermarket,1878.0,Groceries
+2025-12-11,Aldi supermarket,1869.2,Groceries
+2025-12-12,Big Bazaar grocery run,1411.72,Groceries
+2025-12-12,Daraz order,1517.01,Shopping
+2025-12-12,Starbucks coffee,490.47,Food
+2025-12-13,Pathao ride,143.99,Travel
+2025-12-13,Spotify premium,188.28,Entertainment
+2025-12-14,Kacchi Bhai restaurant,449.47,Food
+2025-12-14,Starbucks coffee,302.73,Food
+2025-12-14,Steam game purchase,1502.97,Entertainment
+2025-12-14,Zomato order,420.16,Food
+2025-12-15,Grameenphone recharge,362.94,Bills
+2025-12-16,Pathao ride,196.6,Travel
+2025-12-17,House rent - Landlord transfer,18740.22,Rent
+2025-12-17,IndiGo airlines booking,5977.34,Travel
+2025-12-18,Starbucks coffee,416.68,Food
+2025-12-19,H&M store purchase,5002.57,Shopping
+2025-12-19,IndiGo airlines booking,6126.93,Travel
+2025-12-19,Swiggy order,355.15,Food
+2025-12-20,AMPM Kirana store,698.84,Groceries
+2025-12-20,Stationery shop,219.54,Others
+2025-12-21,Bangladesh Railway ticket,879.35,Travel
+2025-12-21,Kacchi Bhai restaurant,364.03,Food
+2025-12-21,Kacchi Bhai restaurant,767.95,Food
+2025-12-22,Netflix subscription,504.34,Entertainment
+2025-12-23,Daraz order,1459.36,Shopping
+2025-12-24,Daraz order,1543.46,Shopping
+2025-12-24,Daraz order,1268.79,Shopping
+2025-12-24,Decathlon sports gear,1797.24,Shopping
+2025-12-24,IndiGo airlines booking,5750.79,Travel
+2025-12-25,ATM withdrawal,1814.96,Others
+2025-12-26,Star Cineplex tickets,410.75,Entertainment
+2025-12-27,Daraz order,1504.83,Shopping
+2025-12-27,Pizza Hut delivery,794.04,Food
+2025-12-28,Square Hospital visit,3102.17,Health
+2025-12-28,Water bill WASA,300.64,Bills
+2025-12-28,Zomato order,456.59,Food
+2026-01-01,Internet bill Link3,1074.81,Bills
+2026-01-03,House rent - Landlord transfer,21395.31,Rent
+2026-01-03,Internet bill Link3,1179.55,Bills
+2026-01-04,Pathao ride,147.17,Travel
+2026-01-04,Water bill WASA,455.44,Bills
+2026-01-05,Square Hospital visit,7492.37,Health
+2026-01-06,Bangladesh Railway ticket,1051.02,Travel
+2026-01-06,Kacchi Bhai restaurant,756.37,Food
+2026-01-07,H&M store purchase,3311.16,Shopping
+2026-01-07,H&M store purchase,3107.7,Shopping
+2026-01-07,Starbucks coffee,307.13,Food
+2026-01-08,Zomato order,494.51,Food
+2026-01-09,AMPM Kirana store,505.97,Groceries
+2026-01-09,ATM withdrawal,1340.89,Others
+2026-01-09,Pizza Hut delivery,1026.58,Food
+2026-01-09,Spotify premium,168.44,Entertainment
+2026-01-10,Big Bazaar grocery run,1090.66,Groceries
+2026-01-10,Decathlon sports gear,3237.43,Shopping
+2026-01-10,Electricity bill DPDC,1615.2,Bills
+2026-01-10,Kacchi Bhai restaurant,820.07,Food
+2026-01-10,Labaid diagnostic test,2818.32,Health
+2026-01-10,Stationery shop,398.77,Others
+2026-01-11,IndiGo airlines booking,5657.58,Travel
+2026-01-13,Amazon order,2641.82,Shopping
+2026-01-13,Uber ride,244.11,Travel
+2026-01-14,AMPM Kirana store,419.3,Groceries
+2026-01-14,IndiGo airlines booking,5650.17,Travel
+2026-01-14,Starbucks coffee,484.14,Food
+2026-01-15,Aldi supermarket,2021.36,Groceries
+2026-01-15,Swiggy order,446.45,Food
+2026-01-16,Decathlon sports gear,2833.87,Shopping
+2026-01-16,Kacchi Bhai restaurant,402.84,Food
+2026-01-16,Spotify premium,165.61,Entertainment
+2026-01-16,Uber ride,246.99,Travel
+2026-01-18,Decathlon sports gear,2063.98,Shopping
+2026-01-18,Steam game purchase,1044.24,Entertainment
+2026-01-18,Swiggy order,297.61,Food
+2026-01-19,Uber ride,444.23,Travel
+2026-01-20,Steam game purchase,1657.31,Entertainment
+2026-01-21,Bangladesh Railway ticket,1440.96,Travel
+2026-01-22,IndiGo airlines booking,6474.6,Travel
+2026-01-22,bKash send money,1846.04,Others
+2026-01-23,Bangladesh Railway ticket,743.26,Travel
+2026-01-23,Big Bazaar grocery run,1866.2,Groceries
+2026-01-25,Pathao ride,164.72,Travel
+2026-01-27,Zomato order,226.05,Food
+2026-02-02,IndiGo airlines booking,7401.6,Travel
+2026-02-02,Stationery shop,465.39,Others
+2026-02-02,Zomato order,354.09,Food
+2026-02-03,Decathlon sports gear,2480.37,Shopping
+2026-02-04,Uber ride,242.01,Travel
+2026-02-08,Decathlon sports gear,3376.69,Shopping
+2026-02-08,IndiGo airlines booking,9264.2,Travel
+2026-02-08,Pizza Hut delivery,860.96,Food
+2026-02-10,IndiGo airlines booking,5823.3,Travel
+2026-02-10,Labaid diagnostic test,3896.24,Health
+2026-02-11,Zomato order,551.67,Food
+2026-02-13,House rent - Landlord transfer,20107.19,Rent
+2026-02-13,Spotify premium,160.33,Entertainment
+2026-02-13,Star Cineplex tickets,596.95,Entertainment
+2026-02-13,bKash send money,330.9,Others
+2026-02-15,Grameenphone recharge,458.34,Bills
+2026-02-15,Grameenphone recharge,536.11,Bills
+2026-02-15,Square Hospital visit,8354.43,Health
+2026-02-15,Star Cineplex tickets,469.37,Entertainment
+2026-02-15,Swiggy order,458.2,Food
+2026-02-16,Kacchi Bhai restaurant,628.19,Food
+2026-02-16,Uber ride,277.53,Travel
+2026-02-17,Decathlon sports gear,2362.79,Shopping
+2026-02-19,Kacchi Bhai restaurant,948.35,Food
+2026-02-21,Aldi supermarket,1215.22,Groceries
+2026-02-22,Electricity bill DPDC,2132.06,Bills
+2026-02-22,Zomato order,352.38,Food
+2026-02-23,Big Bazaar grocery run,1791.6,Groceries
+2026-02-23,IndiGo airlines booking,8055.69,Travel
+2026-02-23,Star Cineplex tickets,356.21,Entertainment
+2026-02-24,Starbucks coffee,489.72,Food
+2026-02-24,Uber ride,240.2,Travel
+2026-02-25,Pizza Hut delivery,857.86,Food
+2026-02-26,Big Bazaar grocery run,1409.6,Groceries
+2026-02-26,Daraz order,1212.64,Shopping
+2026-02-26,Starbucks coffee,396.49,Food
+2026-02-28,Big Bazaar grocery run,2145.17,Groceries
+2026-02-28,Starbucks coffee,266.07,Food
+2026-02-28,Starbucks coffee,299.86,Food
+2026-02-28,Stationery shop,481.17,Others
+2026-03-01,IndiGo airlines booking,8147.05,Travel
+2026-03-02,IndiGo airlines booking,9203.4,Travel
+2026-03-03,Steam game purchase,1319.05,Entertainment
+2026-03-04,Pathao ride,92.32,Travel
+2026-03-06,Zomato order,253.46,Food
+2026-03-07,Apollo Pharmacy,1520.14,Health
+2026-03-07,Water bill WASA,355.7,Bills
+2026-03-08,Daraz order,1679.99,Shopping
+2026-03-08,Grameenphone recharge,319.61,Bills
+2026-03-08,Uber ride,281.62,Travel
+2026-03-08,bKash send money,1653.74,Others
+2026-03-09,Electricity bill DPDC,1780.94,Bills
+2026-03-09,Zomato order,294.27,Food
+2026-03-10,Kacchi Bhai restaurant,849.68,Food
+2026-03-10,Kacchi Bhai restaurant,891.55,Food
+2026-03-10,Zomato order,381.5,Food
+2026-03-11,Steam game purchase,2044.39,Entertainment
+2026-03-12,Apollo Pharmacy,838.51,Health
+2026-03-12,Decathlon sports gear,2408.68,Shopping
+2026-03-12,Zomato order,389.88,Food
+2026-03-13,AMPM Kirana store,436.88,Groceries
+2026-03-15,IndiGo airlines booking,6747.47,Travel
+2026-03-15,Swiggy order,413.94,Food
+2026-03-15,Swiggy order,291.52,Food
+2026-03-18,Aldi supermarket,1827.32,Groceries
+2026-03-18,Kacchi Bhai restaurant,722.5,Food
+2026-03-20,Kacchi Bhai restaurant,804.26,Food
+2026-03-20,Netflix subscription,485.6,Entertainment
+2026-03-21,Amazon order,3204.87,Shopping
+2026-03-21,Swiggy order,345.22,Food
+2026-03-22,AMPM Kirana store,567.46,Groceries
+2026-03-22,Grameenphone recharge,486.32,Bills
+2026-03-24,Daraz order,2882.28,Shopping
+2026-03-24,Zomato order,387.47,Food
+2026-03-24,Zomato order,235.44,Food
+2026-03-25,Steam game purchase,1253.48,Entertainment
+2026-03-26,Big Bazaar grocery run,764.15,Groceries
+2026-03-26,Stationery shop,120.21,Others
+2026-03-26,Steam game purchase,614.76,Entertainment
+2026-03-27,House rent - Landlord transfer,18832.72,Rent
+2026-03-27,Starbucks coffee,630.05,Food
+2026-03-28,AMPM Kirana store,594.91,Groceries
+2026-03-28,ATM withdrawal,2783.73,Others
+2026-04-01,Zomato order,296.61,Food
+2026-04-03,Aldi supermarket,1596.01,Groceries
+2026-04-03,Amazon order,2106.24,Shopping
+2026-04-03,Big Bazaar grocery run,1733.46,Groceries
+2026-04-04,IndiGo airlines booking,5981.21,Travel
+2026-04-04,Pathao ride,159.65,Travel
+2026-04-04,Star Cineplex tickets,596.69,Entertainment
+2026-04-04,Starbucks coffee,427.19,Food
+2026-04-05,Starbucks coffee,433.38,Food
+2026-04-05,Stationery shop,427.95,Others
+2026-04-07,Apollo Pharmacy,1073.88,Health
+2026-04-08,Apollo Pharmacy,798.76,Health
+2026-04-08,Bangladesh Railway ticket,789.12,Travel
+2026-04-10,Bangladesh Railway ticket,928.52,Travel
+2026-04-11,Electricity bill DPDC,1470.31,Bills
+2026-04-12,ATM withdrawal,1173.43,Others
+2026-04-12,Daraz order,2282.81,Shopping
+2026-04-12,Zomato order,376.5,Food
+2026-04-14,Uber ride,323.16,Travel
+2026-04-15,Bangladesh Railway ticket,852.88,Travel
+2026-04-16,Amazon order,1183.2,Shopping
+2026-04-16,Starbucks coffee,406.64,Food
+2026-04-18,Amazon order,2457.72,Shopping
+2026-04-18,House rent - Landlord transfer,19561.34,Rent
+2026-04-20,Grameenphone recharge,425.03,Bills
+2026-04-20,Swiggy order,459.87,Food
+2026-04-21,Swiggy order,253.31,Food
+2026-04-22,Star Cineplex tickets,364.57,Entertainment
+2026-04-23,Big Bazaar grocery run,977.2,Groceries
+2026-04-24,Electricity bill DPDC,2338.37,Bills
+2026-04-24,H&M store purchase,3954.11,Shopping
+2026-04-24,Swiggy order,386.53,Food
+2026-04-25,Kacchi Bhai restaurant,713.62,Food
+2026-04-25,Netflix subscription,552.82,Entertainment
+2026-04-25,bKash send money,2000.96,Others
+2026-04-26,Spotify premium,184.76,Entertainment
+2026-04-26,Zomato order,244.36,Food
+2026-04-28,Pizza Hut delivery,814.72,Food
+2026-04-28,Swiggy order,287.92,Food
+2026-04-28,Water bill WASA,429.67,Bills
+2026-05-01,H&M store purchase,2106.12,Shopping
+2026-05-02,Decathlon sports gear,911.7,Shopping
+2026-05-02,Zomato order,262.92,Food
+2026-05-03,H&M store purchase,3179.19,Shopping
+2026-05-03,Water bill WASA,423.63,Bills
+2026-05-05,Star Cineplex tickets,468.54,Entertainment
+2026-05-07,Pathao ride,209.72,Travel
+2026-05-08,Water bill WASA,375.83,Bills
+2026-05-09,Starbucks coffee,474.81,Food
+2026-05-10,Grameenphone recharge,378.62,Bills
+2026-05-10,IndiGo airlines booking,4814.45,Travel
+2026-05-10,Kacchi Bhai restaurant,870.67,Food
+2026-05-13,Pathao ride,168.58,Travel
+2026-05-14,Aldi supermarket,1607.84,Groceries
+2026-05-14,H&M store purchase,1887.33,Shopping
+2026-05-15,Kacchi Bhai restaurant,525.83,Food
+2026-05-16,Bangladesh Railway ticket,624.16,Travel
+2026-05-16,Pizza Hut delivery,892.47,Food
+2026-05-17,Electricity bill DPDC,1455.97,Bills
+2026-05-17,Labaid diagnostic test,1613.99,Health
+2026-05-17,Zomato order,324.56,Food
+2026-05-19,Decathlon sports gear,2697.02,Shopping
+2026-05-19,Pizza Hut delivery,643.56,Food
+2026-05-19,Stationery shop,419.33,Others
+2026-05-19,bKash send money,1493.98,Others
+2026-05-20,Decathlon sports gear,3057.12,Shopping
+2026-05-20,House rent - Landlord transfer,18221.8,Rent
+2026-05-20,Steam game purchase,1479.32,Entertainment
+2026-05-20,Swiggy order,442.12,Food
+2026-05-20,bKash send money,1843.59,Others
+2026-05-21,Netflix subscription,507.91,Entertainment
+2026-05-21,Steam game purchase,884.1,Entertainment
+2026-05-22,AMPM Kirana store,483.75,Groceries
+2026-05-22,Big Bazaar grocery run,896.53,Groceries
+2026-05-24,Swiggy order,270.04,Food
+2026-05-25,AMPM Kirana store,310.03,Groceries
+2026-05-25,Internet bill Link3,952.44,Bills
+2026-05-25,Spotify premium,171.64,Entertainment
+2026-05-25,Square Hospital visit,4310.65,Health
+2026-05-27,IndiGo airlines booking,4518.77,Travel
+2026-06-02,Swiggy order,360.5,Food
+2026-06-02,Water bill WASA,345.43,Bills
+2026-06-03,Kacchi Bhai restaurant,688.54,Food
+2026-06-04,Bangladesh Railway ticket,739.41,Travel
+2026-06-04,Electricity bill DPDC,1744.28,Bills
+2026-06-04,Luxury watch duty free purchase,185000.0,Shopping
+2026-06-05,Daraz order,914.91,Shopping
+2026-06-05,Internet bill Link3,980.69,Bills
+2026-06-05,Starbucks coffee,282.64,Food
+2026-06-05,Swiggy order,380.13,Food
+2026-06-05,bKash send money,532.28,Others
+2026-06-06,ATM withdrawal,2136.71,Others
+2026-06-07,Star Cineplex tickets,636.4,Entertainment
+2026-06-10,Bangladesh Railway ticket,563.38,Travel
+2026-06-10,Daraz order,3200.91,Shopping
+2026-06-10,House rent - Landlord transfer,19617.6,Rent
+2026-06-10,Swiggy order,432.98,Food
+2026-06-11,Decathlon sports gear,1597.67,Shopping
+2026-06-11,Pizza Hut delivery,911.04,Food
+2026-06-13,IndiGo airlines booking,7491.22,Travel
+2026-06-13,Stationery shop,380.52,Others
+2026-06-14,H&M store purchase,1292.81,Shopping
+2026-06-15,Kacchi Bhai restaurant,885.38,Food
+2026-06-15,Labaid diagnostic test,1850.38,Health
+2026-06-17,AMPM Kirana store,537.11,Groceries
+2026-06-17,Starbucks coffee,416.11,Food
+2026-06-18,Swiggy order,379.94,Food
+2026-06-19,Pathao ride,246.36,Travel
+2026-06-19,Spotify premium,171.58,Entertainment
+2026-06-19,Swiggy order,356.35,Food
+2026-06-20,Uber ride,321.98,Travel
+2026-06-21,Aldi supermarket,1100.31,Groceries
+2026-06-21,IndiGo airlines booking,4474.23,Travel
+2026-06-23,Big Bazaar grocery run,2638.21,Groceries
+2026-06-23,Internet bill Link3,1077.3,Bills
+2026-06-23,Uber ride,216.68,Travel
+2026-06-24,Pathao ride,147.64,Travel
+2026-06-24,Square Hospital visit,3794.57,Health
+2026-06-25,Internet bill Link3,1052.53,Bills
+2026-06-26,Kacchi Bhai restaurant,1107.48,Food
+2026-06-26,Pizza Hut delivery,1020.09,Food
+2026-06-26,Spotify premium,188.0,Entertainment
+2026-06-27,Amazon order,2610.5,Shopping
+2026-06-28,Swiggy order,424.11,Food
+2026-07-01,Pathao ride,201.37,Travel
+2026-07-01,Starbucks coffee,272.98,Food
+2026-07-02,Star Cineplex tickets,780.03,Entertainment
+2026-07-03,Aldi supermarket,1567.89,Groceries
+2026-07-03,Grameenphone recharge,386.34,Bills
+2026-07-03,Kacchi Bhai restaurant,569.72,Food
+2026-07-03,Spotify premium,156.08,Entertainment
+2026-07-05,Starbucks coffee,295.77,Food
+2026-07-05,Swiggy order,339.21,Food
+2026-07-07,Netflix subscription,576.28,Entertainment
+2026-07-07,bKash send money,1069.11,Others
+2026-07-08,Starbucks coffee,568.45,Food
+2026-07-09,Electricity bill DPDC,1418.08,Bills
+2026-07-09,Starbucks coffee,580.82,Food
+2026-07-10,Bangladesh Railway ticket,240.02,Travel
+2026-07-10,House rent - Landlord transfer,19388.3,Rent
+2026-07-10,Swiggy order,472.81,Food
+2026-07-11,Swiggy order,504.0,Food
+2026-07-11,bKash send money,713.21,Others
+2026-07-12,Amazon order,3814.46,Shopping
+2026-07-12,Grameenphone recharge,599.3,Bills
+2026-07-12,Pathao ride,178.19,Travel
+2026-07-12,Pizza Hut delivery,1291.52,Food
+2026-07-14,Bangladesh Railway ticket,453.6,Travel
+2026-07-16,Amazon order,2583.07,Shopping
+2026-07-16,Big Bazaar grocery run,1743.1,Groceries
+2026-07-17,Kacchi Bhai restaurant,576.39,Food
+2026-07-17,Spotify premium,195.96,Entertainment
+2026-07-18,Amazon order,2020.31,Shopping
+2026-07-18,Spotify premium,165.92,Entertainment
+2026-07-21,Kacchi Bhai restaurant,881.58,Food
+2026-07-22,Amazon order,2307.71,Shopping
+2026-07-22,Electricity bill DPDC,1896.49,Bills
+2026-07-23,Aldi supermarket,2287.07,Groceries
+2026-07-23,Pizza Hut delivery,1186.23,Food
+2026-07-23,Square Hospital visit,5474.53,Health
+2026-07-24,AMPM Kirana store,500.78,Groceries
+2026-07-24,Grameenphone recharge,338.6,Bills
+2026-07-25,ATM withdrawal,2290.59,Others
+2026-07-25,Labaid diagnostic test,2232.93,Health
+2026-07-27,Aldi supermarket,1951.27,Groceries
+2026-07-27,Bangladesh Railway ticket,1012.97,Travel
+2026-08-01,Aldi supermarket,2476.81,Groceries
+2026-08-03,Starbucks coffee,288.84,Food
+2026-08-03,bKash send money,1117.88,Others
+2026-08-04,Amazon order,2867.22,Shopping
+2026-08-04,H&M store purchase,3809.72,Shopping
+2026-08-05,Electricity bill DPDC,1510.56,Bills
+2026-08-05,Stationery shop,541.88,Others
+2026-08-07,Steam game purchase,884.68,Entertainment
+2026-08-10,Apollo Pharmacy,1134.67,Health
+2026-08-11,Swiggy order,264.11,Food
+2026-08-12,Bangladesh Railway ticket,1196.76,Travel
+2026-08-13,Kacchi Bhai restaurant,1086.99,Food
+2026-08-13,Starbucks coffee,574.28,Food
+2026-08-14,bKash send money,1751.19,Others
+2026-08-15,House rent - Landlord transfer,18898.82,Rent
+2026-08-15,Kacchi Bhai restaurant,681.64,Food
+2026-08-16,Decathlon sports gear,3380.06,Shopping
+2026-08-16,Netflix subscription,528.39,Entertainment
+2026-08-16,Starbucks coffee,391.66,Food
+2026-08-17,Steam game purchase,718.63,Entertainment
+2026-08-18,Labaid diagnostic test,1863.2,Health
+2026-08-19,Pathao ride,172.48,Travel
+2026-08-19,Star Cineplex tickets,560.82,Entertainment
+2026-08-19,Uber ride,274.76,Travel
+2026-08-20,Starbucks coffee,329.09,Food
+2026-08-20,Zomato order,365.0,Food
+2026-08-21,Aldi supermarket,1215.81,Groceries
+2026-08-21,Big Bazaar grocery run,1438.67,Groceries
+2026-08-21,H&M store purchase,2353.52,Shopping
+2026-08-21,IndiGo airlines booking,5783.63,Travel
+2026-08-21,Steam game purchase,1531.53,Entertainment
+2026-08-22,Bangladesh Railway ticket,1519.63,Travel
+2026-08-22,Kacchi Bhai restaurant,615.13,Food
+2026-08-23,Decathlon sports gear,1654.67,Shopping
+2026-08-23,Stationery shop,364.43,Others
+2026-08-23,Water bill WASA,320.74,Bills
+2026-08-23,Water bill WASA,489.87,Bills
+2026-08-24,Kacchi Bhai restaurant,767.35,Food
+2026-08-26,AMPM Kirana store,571.06,Groceries
+2026-08-26,Grameenphone recharge,532.14,Bills
+2026-08-26,Pizza Hut delivery,792.96,Food
+2026-09-01,Bangladesh Railway ticket,1387.08,Travel
+2026-09-03,AMPM Kirana store,551.91,Groceries
+2026-09-06,Kacchi Bhai restaurant,1021.91,Food
+2026-09-06,Spotify premium,197.54,Entertainment
+2026-09-06,Zomato order,337.44,Food
+2026-09-08,Internet bill Link3,959.04,Bills
+2026-09-08,Kacchi Bhai restaurant,1040.24,Food
+2026-09-10,Bangladesh Railway ticket,700.75,Travel
+2026-09-11,Daraz order,1537.6,Shopping
+2026-09-11,Swiggy order,380.0,Food
+2026-09-12,ATM withdrawal,855.46,Others
+2026-09-12,Electricity bill DPDC,1378.82,Bills
+2026-09-13,H&M store purchase,2866.03,Shopping
+2026-09-13,Labaid diagnostic test,2136.55,Health
+2026-09-13,Spotify premium,192.93,Entertainment
+2026-09-14,Decathlon sports gear,2159.29,Shopping
+2026-09-15,Electricity bill DPDC,1321.47,Bills
+2026-09-15,Spotify premium,186.53,Entertainment
+2026-09-16,Netflix subscription,494.16,Entertainment
+2026-09-16,Stationery shop,540.58,Others
+2026-09-17,Kacchi Bhai restaurant,926.36,Food
+2026-09-17,Unknown POS charge POS-9912,46500.0,Others
+2026-09-17,Zomato order,306.95,Food
+2026-09-18,IndiGo airlines booking,6718.85,Travel
+2026-09-19,AMPM Kirana store,336.26,Groceries
+2026-09-21,AMPM Kirana store,398.5,Groceries
+2026-09-21,Big Bazaar grocery run,1741.84,Groceries
+2026-09-21,IndiGo airlines booking,6754.9,Travel
+2026-09-21,Stationery shop,361.84,Others
+2026-09-22,Pizza Hut delivery,839.78,Food
+2026-09-23,Amazon order,1430.99,Shopping
+2026-09-23,H&M store purchase,3662.99,Shopping
+2026-09-24,House rent - Landlord transfer,20770.48,Rent
+2026-09-24,Star Cineplex tickets,465.34,Entertainment
+2026-09-25,Bangladesh Railway ticket,1034.11,Travel
+2026-09-27,Pizza Hut delivery,1011.86,Food
+2026-09-27,Uber ride,154.89,Travel
+2026-09-28,Apollo Pharmacy,1264.74,Health
+2026-09-28,H&M store purchase,4940.85,Shopping
+2026-09-28,Swiggy order,500.51,Food
+2026-10-04,Internet bill Link3,926.11,Bills
+2026-10-04,Stationery shop,435.71,Others
+2026-10-04,Zomato order,544.98,Food
+2026-10-05,AMPM Kirana store,423.74,Groceries
+2026-10-07,Steam game purchase,934.73,Entertainment
+2026-10-09,Kacchi Bhai restaurant,861.23,Food
+2026-10-09,Pizza Hut delivery,1040.2,Food
+2026-10-10,Bangladesh Railway ticket,1268.01,Travel
+2026-10-10,Star Cineplex tickets,647.53,Entertainment
+2026-10-10,Steam game purchase,1843.99,Entertainment
+2026-10-11,House rent - Landlord transfer,19585.85,Rent
+2026-10-11,Pizza Hut delivery,1299.04,Food
+2026-10-11,Water bill WASA,311.53,Bills
+2026-10-12,IndiGo airlines booking,6845.61,Travel
+2026-10-12,Swiggy order,368.14,Food
+2026-10-13,Kacchi Bhai restaurant,884.28,Food
+2026-10-14,IndiGo airlines booking,7404.74,Travel
+2026-10-15,Star Cineplex tickets,586.94,Entertainment
+2026-10-16,AMPM Kirana store,471.9,Groceries
+2026-10-16,Labaid diagnostic test,2052.96,Health
+2026-10-16,bKash send money,1215.05,Others
+2026-10-17,Bangladesh Railway ticket,1131.14,Travel
+2026-10-17,Starbucks coffee,512.01,Food
+2026-10-17,Starbucks coffee,426.16,Food
+2026-10-18,Kacchi Bhai restaurant,454.35,Food
+2026-10-18,Square Hospital visit,8748.3,Health
+2026-10-18,Stationery shop,298.44,Others
+2026-10-19,Decathlon sports gear,1540.18,Shopping
+2026-10-19,Pizza Hut delivery,742.99,Food
+2026-10-20,AMPM Kirana store,327.34,Groceries
+2026-10-21,Daraz order,2369.02,Shopping
+2026-10-21,Decathlon sports gear,1475.25,Shopping
+2026-10-22,Daraz order,693.31,Shopping
+2026-10-22,Decathlon sports gear,1475.25,Shopping
+2026-10-22,Star Cineplex tickets,609.79,Entertainment
+2026-10-23,Internet bill Link3,1021.56,Bills
+2026-10-24,Electricity bill DPDC,1801.7,Bills
+2026-10-24,Uber ride,272.96,Travel
+2026-10-25,Water bill WASA,430.94,Bills
+2026-10-25,Zomato order,276.98,Food
+2026-10-27,IndiGo airlines booking,6537.64,Travel
+2026-10-28,Swiggy order,375.36,Food
+2026-11-01,AMPM Kirana store,813.66,Groceries
+2026-11-01,IndiGo airlines booking,6445.16,Travel
+2026-11-02,Bangladesh Railway ticket,1229.31,Travel
+2026-11-02,Netflix subscription,538.06,Entertainment
+2026-11-02,Pathao ride,158.16,Travel
+2026-11-03,Private clinic emergency deposit,128900.0,Health
+2026-11-04,IndiGo airlines booking,5524.27,Travel
+2026-11-05,Swiggy order,424.31,Food
+2026-11-05,Water bill WASA,339.94,Bills
+2026-11-06,Big Bazaar grocery run,1796.01,Groceries
+2026-11-06,IndiGo airlines booking,7868.33,Travel
+2026-11-06,Spotify premium,178.3,Entertainment
+2026-11-06,Water bill WASA,419.45,Bills
+2026-11-07,Zomato order,455.42,Food
+2026-11-08,ATM withdrawal,2600.13,Others
+2026-11-08,Electricity bill DPDC,1313.66,Bills
+2026-11-08,Swiggy order,274.09,Food
+2026-11-09,Pizza Hut delivery,1051.69,Food
+2026-11-10,Labaid diagnostic test,2868.95,Health
+2026-11-10,Swiggy order,354.94,Food
+2026-11-11,H&M store purchase,3157.47,Shopping
+2026-11-11,Starbucks coffee,300.27,Food
+2026-11-13,Kacchi Bhai restaurant,1051.47,Food
+2026-11-15,Kacchi Bhai restaurant,849.58,Food
+2026-11-16,ATM withdrawal,1570.37,Others
+2026-11-16,Big Bazaar grocery run,1792.61,Groceries
+2026-11-17,Decathlon sports gear,1789.28,Shopping
+2026-11-17,Grameenphone recharge,311.76,Bills
+2026-11-19,House rent - Landlord transfer,19887.53,Rent
+2026-11-19,Zomato order,290.14,Food
+2026-11-21,Aldi supermarket,2635.93,Groceries
+2026-11-21,Bangladesh Railway ticket,1387.57,Travel
+2026-11-21,Star Cineplex tickets,642.39,Entertainment
+2026-11-21,bKash send money,1081.89,Others
+2026-11-22,Electricity bill DPDC,1216.55,Bills
+2026-11-22,Pizza Hut delivery,765.47,Food
+2026-11-23,Daraz order,562.7,Shopping
+2026-11-23,bKash send money,1508.53,Others
+2026-11-24,Decathlon sports gear,2546.24,Shopping
+2026-11-25,Big Bazaar grocery run,1388.53,Groceries
+2026-11-25,Square Hospital visit,7754.48,Health
+2026-11-26,Amazon order,1891.15,Shopping
+2026-11-26,Zomato order,303.38,Food
+2026-11-27,Pathao ride,252.21,Travel
+2026-12-01,Spotify premium,165.95,Entertainment
+2026-12-01,Steam game purchase,1244.29,Entertainment
+2026-12-02,Spotify premium,177.84,Entertainment
