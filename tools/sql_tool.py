@@ -35,7 +35,7 @@ _FORBIDDEN_KEYWORDS = (
     "grant",
 )
 
-_TABLE_RE = re.compile(r"\b(?:from|join)\s+([a-zA-Z_][a-zA-Z0-9_]*)")
+_TABLE_RE = re.compile(r"\b(?:from|join)\s+([a-zA-Z_][a-zA-Z0-9_]*)", re.IGNORECASE)
 
 
 def validate_select(sql: str) -> str:
