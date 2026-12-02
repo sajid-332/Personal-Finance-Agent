@@ -54,18 +54,27 @@ def monthly_series(df: pd.DataFrame, category: str | None = None) -> pd.Series:
         return pd.Series(dtype=float)
     frame["month"] = frame["date"].dt.to_period("M")
     totals = frame.groupby("month")["amount"].sum().sort_index()
+    # Drop the still-running month: a 2-day-old December would look like a
+    # spending collapse and poison every lag feature.
+    running_month = pd.Timestamp.today().to_period("M")
+    totals = totals[totals.index < running_month]
+    if totals.empty:
+        return pd.Series(dtype=float)
     full_index = pd.period_range(totals.index.min(), totals.index.max(), freq="M")
     return totals.reindex(full_index).fillna(0.0)
 
 
 def make_lag_frame(series: pd.Series) -> pd.DataFrame:
-    """Lag-1/2/3, rolling mean, trend and calendar-month features."""
+    """Lag-1/2/3, rolling mean and calendar-month features.
+
+    Deliberately no trend feature: tree models cannot extrapolate on a
+    monotone ``month_index`` at prediction time, which wrecks the forecast.
+    """
     frame = pd.DataFrame({"y": series.values})
     frame["lag_1"] = frame["y"].shift(1)
     frame["lag_2"] = frame["y"].shift(2)
     frame["lag_3"] = frame["y"].shift(3)
     frame["roll_mean_3"] = frame["y"].shift(1).rolling(3).mean()
-    frame["month_index"] = np.arange(len(frame))
     frame["calendar_month"] = [p.month for p in series.index]
     return frame.dropna().reset_index(drop=True)
 
@@ -104,7 +113,6 @@ class XGBForecaster:
             "lag_2": series.iloc[-2],
             "lag_3": series.iloc[-3],
             "roll_mean_3": float(series.iloc[-3:].mean()),
-            "month_index": len(series),
             "calendar_month": (last.month % 12) + 1,
         }
         row = pd.DataFrame([features])[self.feature_names_]
