@@ -80,7 +80,73 @@ Then in the sidebar click **Load demo dataset** (or upload your own CSV with col
 | `budgets`      | id, category (unique), monthly_limit                                     |
 | `agent_logs`   | id, question, tools_used, answer, timestamp                              |
 
-## Status
+## Architecture
 
-Work in progress - architecture, agent design and evaluation sections are being added under
-`docs/` while the modules land commit by commit.
+See [docs/architecture.md](docs/architecture.md) for the full diagram and data flow:
+
+```mermaid
+flowchart LR
+    Q[User question] --> P[Plan: Claude or rules]
+    P --> T[Act: one tool call]
+    T --> R{Reflect: enough evidence?}
+    R -- more info --> P
+    R -- done / max 5 calls --> AN[Answer from tool outputs only]
+    T --> TOOLS[run_sql_query / categorize / forecast / anomalies / budget / ask_user]
+    TOOLS --> ML[TF-IDF+LogReg, Prophet vs XGBoost, Isolation Forest]
+    TOOLS --> DB[(SQLite)]
+    AN --> U[Streamlit UI]
+```
+
+## Agent design
+
+- **Tools**: `run_sql_query` (SELECT-only), `categorize_transactions`,
+  `forecast_spending`, `detect_anomalies`, `create_budget`,
+  `ask_user_confirmation`.
+- **Loop**: Question -> Plan -> Tool call -> Reflect -> (more tools or) Answer.
+- **Rules**: numbers only from tool outputs, max 5 tool calls per question,
+  ask the user when confidence < 70%, memory of corrections and budget goals.
+- **Planner**: Claude API when `ANTHROPIC_API_KEY` is set, deterministic
+  rule-based planner otherwise (so demos never fail offline).
+
+## Evaluation
+
+| Component  | Metric                                   | Where                              |
+| ---------- | ---------------------------------------- | ---------------------------------- |
+| Categorizer| accuracy, macro F1, confusion matrix     | `python -m ml.evaluation` (part 1) |
+| Forecaster | walk-forward MAPE, RMSE (Prophet vs XGB) | `python -m ml.evaluation` (part 2) |
+| Anomaly    | precision, recall on injected charges    | `python -m ml.evaluation` (part 3) |
+| Agent      | tool-selection accuracy on 20 questions  | `python tests/test_questions.py`   |
+
+Key experiment for the report: "Only ML" vs "Agent + ML", and answer accuracy
+"before vs after" user confirmations.
+
+## Demo script (presentation)
+
+1. CSV upload (or demo dataset) -> auto-categorization summary.
+2. Dashboard -> metrics, donut, monthly trend, budget bars.
+3. Forecast tab -> actual vs predicted line, model comparison table.
+4. Anomalies tab -> red dots + reason table (planted outliers show up).
+5. Chat: "Why did I overspend in March?" -> open the Agent steps expander.
+6. Low-confidence popup -> confirm -> "Retrain with my corrections" -> model update.
+7. Chat: "Can I afford a 20000 Tk trip next month?" -> forecast + budget answer.
+
+## Testing
+
+```bash
+pytest -q tests/            # SQL guard unit tests
+python tests/test_questions.py   # 20-question agent evaluation
+```
+
+## Limitations and risks
+
+- **No real bank data** - everything ships with synthetic data; the generator
+  injects anomalies and duplicates so the detector has something to find.
+- **Optional heavy deps** - Prophet, XGBoost, transformers, langgraph and the
+  Claude API are all optional; graceful fallbacks keep the app running.
+- **Single-user demo** - SQLite, no auth; not production hardening.
+- **Currency** - formatted with the Taka sign; change `CURRENCY` in
+  `config.py` for rupees/dollars.
+
+## License
+
+Educational project - free to use and modify for coursework and demos.
