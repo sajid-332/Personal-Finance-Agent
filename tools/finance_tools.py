@@ -95,6 +95,14 @@ def categorize_transactions_tool() -> dict:
 # --- forecasting --------------------------------------------------------------------
 
 
+def _frame_without_anomalies(frame: pd.DataFrame) -> pd.DataFrame:
+    """Drop flagged anomalies so forecasts see the regular spending pattern."""
+    if frame.empty:
+        return frame
+    scored = anomaly.flag_anomalies(frame)
+    return frame[~scored["is_anomaly"].to_numpy()]
+
+
 def forecast_spending_tool(category: str | None = None) -> dict:
     """Next-month forecast for the total spend (and per top categories)."""
     frame = pd.DataFrame(fetch_transactions())
@@ -105,16 +113,20 @@ def forecast_spending_tool(category: str | None = None) -> dict:
             "summary": "No transactions available - upload data first.",
         }
 
-    total = forecaster.forecast_next_month(forecaster.monthly_series(frame, None))
+    # Flagged anomalies (huge planted charges, duplicates) would poison the
+    # monthly totals - exclude them from the forecast input, not from history.
+    clean = _frame_without_anomalies(frame)
+
+    total = forecaster.forecast_next_month(forecaster.monthly_series(clean, None))
 
     by_category: dict[str, dict] = {}
     if category:
-        series = forecaster.monthly_series(frame, category)
+        series = forecaster.monthly_series(clean, category)
         by_category[category] = forecaster.forecast_next_month(series)
     else:
-        top = frame["category"].dropna().value_counts().head(6).index
+        top = clean["category"].dropna().value_counts().head(6).index
         for cat in top:
-            series = forecaster.monthly_series(frame, cat)
+            series = forecaster.monthly_series(clean, cat)
             if len(series) >= 4:
                 by_category[cat] = {
                     "point": forecaster.forecast_next_month(series)["point"]
