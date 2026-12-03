@@ -83,6 +83,9 @@ def evaluate_agent(agent, income: float = 50000.0, verbose: bool = True) -> dict
 
 
 if __name__ == "__main__":
+    import db as database
+
     from agent.graph import PersonalFinanceAgent
 
+    database.init_db()  # ensure tables exist when run before the app
     evaluate_agent(PersonalFinanceAgent())
