@@ -5,14 +5,28 @@ can be tuned in one place.
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 # --- Paths -------------------------------------------------------------------
 ROOT_DIR = Path(__file__).resolve().parent
 DATA_DIR = ROOT_DIR / "data"
 MODELS_DIR = ROOT_DIR / "models"
-DB_PATH = DATA_DIR / "finance.db"
+
+# The database location can be redirected with FINANCE_AGENT_DB_PATH (used by
+# the test suite and headless runs so they never touch the user's data).
+DB_PATH = Path(os.environ.get("FINANCE_AGENT_DB_PATH") or DATA_DIR / "finance.db")
 RAW_CSV_PATH = DATA_DIR / "raw_transactions.csv"
+DEMO_DATA_DIR = DATA_DIR / "demo_datasets"
+# Same idea for saved models: tests redirect this so they never write into
+# the user's models/ directory.
+MODELS_DIR = Path(os.environ.get("FINANCE_AGENT_MODELS_DIR") or ROOT_DIR / "models")
+
+# --- Amount sign convention ----------------------------------------------------
+# amount > 0 : money out (an expense, the normal case)
+# amount < 0 : money in (a salary credit or a refund of a purchase)
+# Amounts are unsigned magnitudes for expenses - never store expenses negative.
+INCOME_CATEGORY = "Income"  # special label for salary-like rows; not a budget category
 
 # --- Expense categories -------------------------------------------------------
 CATEGORIES: list[str] = [
@@ -32,6 +46,14 @@ OTHER_CATEGORY = "Others"
 MAX_TOOL_CALLS = 5                 # hard cap per question
 LOW_CONFIDENCE_THRESHOLD = 0.70    # below this the agent asks the user
 MAX_SQL_ROWS = 200                 # safety cap for read-only queries
+
+# --- Privacy ---------------------------------------------------------------------
+# External LLM (Claude) use is disabled unless BOTH are true:
+#   1. ANTHROPIC_API_KEY is set in the environment, and
+#   2. FINANCE_AGENT_ENABLE_LLM=1 is set (explicit opt-in).
+# When enabled, the question text and tool observations (which can include
+# transaction descriptions and amounts) are sent to the Anthropic API.
+ENABLE_LLM_ENV = "FINANCE_AGENT_ENABLE_LLM"
 
 # --- ML parameters --------------------------------------------------------------
 ANOMALY_CONTAMINATION = 0.03       # expected anomaly fraction for Isolation Forest

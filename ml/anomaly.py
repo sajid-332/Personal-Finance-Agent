@@ -1,11 +1,17 @@
 """Anomaly detection: Isolation Forest, z-score baseline and duplicate checks.
 
-Each transaction gets:
+Each *expense* transaction (``amount > 0``) gets:
+
 * an Isolation Forest decision over engineered features,
 * a per-category z-score of its amount,
 * a duplicate flag when the same merchant + amount repeats within 24 hours,
 
-and a combined human-readable ``reason`` string for the UI.
+and a combined human-readable ``reason`` string for the UI. Money-in rows
+(salary credits, refunds) are never flagged: they are regular events, and
+scanning them would raise a false alarm on every pay day.
+
+An anomaly flag is a *review signal*, not proof of fraud - the UI and the
+agent say so explicitly.
 """
 from __future__ import annotations
 
@@ -60,30 +66,61 @@ def find_duplicates(
 
 
 def flag_anomalies(df: pd.DataFrame) -> pd.DataFrame:
-    """Return the frame with ``is_anomaly``, ``reason`` and intermediate flags."""
+    """Return the frame with ``is_anomaly``, ``reason`` and intermediate flags.
+
+    Only expense rows (``amount > 0``) are scored; money-in rows keep
+    ``is_anomaly = False`` with an explanatory reason. The returned frame is
+    a copy aligned 1:1 with the input rows (same order).
+    """
+    out = df.copy().reset_index(drop=True)
+    original_dates = out["date"]
     if df.empty:
-        out = df.copy()
         out["is_anomaly"] = pd.Series(dtype=bool)
         out["reason"] = pd.Series(dtype=object)
         return out
 
-    frame = add_stat_features(df)
-    frame["iforest_outlier"] = AnomalyDetector().fit_predict_features(frame) == -1
-    frame["z_outlier"] = frame["amount_z"].abs() > ZSCORE_THRESHOLD
-    frame["is_duplicate"] = find_duplicates(frame, DUPLICATE_WINDOW_HOURS)
+    expense_mask = (out["amount"] > 0).to_numpy()
+    out["is_anomaly"] = False
+    out["reason"] = ""
+    out.loc[~expense_mask, "reason"] = "money-in rows are not scanned for anomalies"
 
-    reasons: list[str] = []
-    for row in frame.itertuples():
-        parts: list[str] = []
-        if row.iforest_outlier:
-            parts.append("Isolation Forest outlier")
-        if row.z_outlier:
-            label = row.category if isinstance(row.category, str) and row.category else "category"
-            parts.append(f"Amount {row.amount_z:.1f} sigma above {label} average")
-        if row.is_duplicate:
-            parts.append("Duplicate charge within 24h")
-        reasons.append("; ".join(parts))
+    if expense_mask.any():
+        frame = add_stat_features(out.loc[expense_mask].copy())
+        frame["iforest_outlier"] = AnomalyDetector().fit_predict_features(frame) == -1
+        frame["z_outlier"] = frame["amount_z"].abs() > ZSCORE_THRESHOLD
+        frame["is_duplicate"] = find_duplicates(frame, DUPLICATE_WINDOW_HOURS)
 
-    frame["reason"] = reasons
-    frame["is_anomaly"] = frame[["iforest_outlier", "z_outlier", "is_duplicate"]].any(axis=1)
-    return frame
+        reasons: list[str] = []
+        for row in frame.itertuples():
+            parts: list[str] = []
+            if row.iforest_outlier:
+                parts.append("Isolation Forest outlier")
+            if row.z_outlier:
+                label = (
+                    row.category if isinstance(row.category, str) and row.category else "category"
+                )
+                parts.append(f"Amount {row.amount_z:.1f} sigma above {label} average")
+            if row.is_duplicate:
+                parts.append("Duplicate charge within 24h")
+            reasons.append("; ".join(parts))
+
+        out.loc[expense_mask, "reason"] = reasons
+        out.loc[expense_mask, "is_anomaly"] = frame[
+            ["iforest_outlier", "z_outlier", "is_duplicate"]
+        ].any(axis=1).to_numpy()
+
+    out["is_anomaly"] = out["is_anomaly"].astype(bool)
+    out["date"] = original_dates.to_numpy()  # keep the original date strings
+    return out
+
+
+def drop_flagged(frame: pd.DataFrame) -> pd.DataFrame:
+    """Remove anomaly-flagged rows so forecasts see the regular pattern.
+
+    This is the single anomaly filter used by production forecasts and by
+    the offline evaluation, so both always apply identical rules.
+    """
+    if frame.empty:
+        return frame
+    scored = flag_anomalies(frame)
+    return frame[~scored["is_anomaly"].to_numpy()]

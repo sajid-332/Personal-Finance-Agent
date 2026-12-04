@@ -1,0 +1,846 @@
+date,description,amount,category
+2024-01-01,Family CNG trip,295.62,Travel
+2024-01-02,Fish market morning buy,1656.57,Groceries
+2024-01-03,Fish market morning buy,1462.33,Groceries
+2024-01-04,Family clinic consultation,1002.2,Health
+2024-01-04,Fish market morning buy,1141.07,Groceries
+2024-01-04,Sylhet coach family booking,6891.35,Travel
+2024-01-04,Weekend biryani house,713.05,Food
+2024-01-05,Airport taxi van,1895.51,Travel
+2024-01-06,Family dinner restaurant,1721.74,Food
+2024-01-07,Satellite TV package,481.31,Bills
+2024-01-07,School canteen tab,777.11,Food
+2024-01-07,Vegetable wholesale trip,1296.06,Groceries
+2024-01-08,Family dinner restaurant,2363.39,Food
+2024-01-08,Vegetable wholesale trip,1440.21,Groceries
+2024-01-09,Family dinner restaurant,1654.31,Food
+2024-01-09,Vegetable wholesale trip,1583.05,Groceries
+2024-01-11,Community donation,776.41,Others
+2024-01-11,Satellite TV package,576.36,Bills
+2024-01-13,Family movie tickets,980.06,Entertainment
+2024-01-13,School tuition fee payment,4701.86,Others
+2024-01-14,Home appliance store,5580.71,Shopping
+2024-01-14,House rent - Dhanmondi duplex,35528.51,Rent
+2024-01-16,Vegetable wholesale trip,1708.35,Groceries
+2024-01-17,Satellite TV package,501.19,Bills
+2024-01-17,School tuition fee payment,4818.52,Others
+2024-01-18,Airport taxi van,2239.66,Travel
+2024-01-20,Weekend biryani house,1133.74,Food
+2024-01-21,Community donation,1029.81,Others
+2024-01-23,Home appliance store,5852.26,Shopping
+2024-01-23,Water & gas bill,935.07,Bills
+2024-01-26,Family movie tickets,876.64,Entertainment
+2024-01-26,Pathology lab panel,2477.4,Health
+2024-01-26,Sylhet coach family booking,6640.06,Travel
+2024-01-27,Monthly salary credit - Rahman Textile Mills,-94768.31,Income
+2024-01-27,Satellite TV package,639.84,Bills
+2024-01-28,Weekend biryani house,984.34,Food
+2024-02-01,Fish market morning buy,1623.95,Groceries
+2024-02-02,Family CNG trip,252.98,Travel
+2024-02-04,Home internet bill,1229.67,Bills
+2024-02-06,Electricity bill - family,3794.33,Bills
+2024-02-06,Weekend biryani house,1172.11,Food
+2024-02-07,Home appliance store,11579.21,Shopping
+2024-02-07,Satellite TV package,624.38,Bills
+2024-02-07,Weekend biryani house,1272.43,Food
+2024-02-08,School canteen tab,524.49,Food
+2024-02-09,School canteen tab,749.16,Food
+2024-02-11,Community donation,812.59,Others
+2024-02-11,Home internet bill,1301.75,Bills
+2024-02-12,Weekend biryani house,1184.21,Food
+2024-02-13,Family CNG trip,232.56,Travel
+2024-02-13,Family clinic consultation,1207.07,Health
+2024-02-13,Family clinic consultation,2838.61,Health
+2024-02-13,Super bazar monthly stock,5191.09,Groceries
+2024-02-16,Monthly salary credit - Rahman Textile Mills,-99804.6,Income
+2024-02-17,Water & gas bill,884.61,Bills
+2024-02-20,Family CNG trip,288.91,Travel
+2024-02-20,Home appliance store,9128.3,Shopping
+2024-02-21,Home appliance store,12367.42,Shopping
+2024-02-21,Sylhet coach family booking,7245.24,Travel
+2024-02-22,Amusement park day pass,3043.26,Entertainment
+2024-02-23,School canteen tab,616.0,Food
+2024-02-23,School tuition fee payment,4424.94,Others
+2024-02-23,Weekend biryani house,933.98,Food
+2024-02-24,Family movie tickets,773.44,Entertainment
+2024-02-24,School canteen tab,419.93,Food
+2024-02-24,Vegetable wholesale trip,1580.43,Groceries
+2024-02-25,Community donation,922.04,Others
+2024-02-27,House rent - Dhanmondi duplex,34723.74,Rent
+2024-02-27,Super bazar monthly stock,11754.57,Groceries
+2024-02-28,School tuition fee payment,4198.19,Others
+2024-02-28,Super bazar monthly stock,6804.57,Groceries
+2024-03-02,Family CNG trip,227.4,Travel
+2024-03-02,Family dinner restaurant,2216.62,Food
+2024-03-02,Vegetable wholesale trip,1771.82,Groceries
+2024-03-04,Super bazar monthly stock,8888.1,Groceries
+2024-03-05,Optician store bill,2187.21,Health
+2024-03-07,Family dinner restaurant,1432.78,Food
+2024-03-07,Monthly salary credit - Rahman Textile Mills,-100905.19,Income
+2024-03-07,Vegetable wholesale trip,2076.73,Groceries
+2024-03-08,Airport taxi van,1511.14,Travel
+2024-03-08,Family dinner restaurant,1908.3,Food
+2024-03-09,Family dinner restaurant,1120.28,Food
+2024-03-10,Home appliance store,10807.58,Shopping
+2024-03-14,Family dinner restaurant,1651.51,Food
+2024-03-14,Kids clothing mall haul,2835.12,Shopping
+2024-03-14,Kids clothing mall haul,5257.26,Shopping
+2024-03-15,Weekend biryani house,1127.48,Food
+2024-03-16,House rent - Dhanmondi duplex,36227.44,Rent
+2024-03-16,School canteen tab,666.91,Food
+2024-03-17,Amusement park day pass,2301.68,Entertainment
+2024-03-17,Fish market morning buy,2549.61,Groceries
+2024-03-17,School tuition fee payment,4676.67,Others
+2024-03-19,Satellite TV package,501.02,Bills
+2024-03-19,School tuition fee payment,4064.09,Others
+2024-03-20,Home internet bill,1305.73,Bills
+2024-03-22,Amusement park day pass,4277.1,Entertainment
+2024-03-22,Satellite TV package,690.36,Bills
+2024-03-23,School canteen tab,503.68,Food
+2024-03-24,Family clinic consultation,1532.82,Health
+2024-03-25,Pathology lab panel,3378.35,Health
+2024-03-25,Super bazar monthly stock,7521.33,Groceries
+2024-03-25,Weekend biryani house,1472.96,Food
+2024-03-26,Amusement park day pass,3995.41,Entertainment
+2024-03-26,Family dinner restaurant,1747.29,Food
+2024-03-28,Super bazar monthly stock,9382.94,Groceries
+2024-04-01,Water & gas bill,829.71,Bills
+2024-04-02,Family CNG trip,334.29,Travel
+2024-04-03,Family dinner restaurant,1710.46,Food
+2024-04-03,Home appliance store,4766.41,Shopping
+2024-04-04,Community donation,746.86,Others
+2024-04-05,Family clinic consultation,2466.14,Health
+2024-04-06,Amusement park day pass,2963.14,Entertainment
+2024-04-06,School canteen tab,622.66,Food
+2024-04-07,Super bazar monthly stock,8321.38,Groceries
+2024-04-09,Vegetable wholesale trip,1768.64,Groceries
+2024-04-09,Water & gas bill,1110.9,Bills
+2024-04-11,Electricity bill - family,3168.48,Bills
+2024-04-11,Fish market morning buy,1800.8,Groceries
+2024-04-11,School tuition fee payment,3523.59,Others
+2024-04-11,Vegetable wholesale trip,1438.71,Groceries
+2024-04-12,Family dinner restaurant,1691.19,Food
+2024-04-12,Optician store bill,2456.77,Health
+2024-04-12,School tuition fee payment,4675.19,Others
+2024-04-13,Water & gas bill,624.06,Bills
+2024-04-14,Airport taxi van,1888.86,Travel
+2024-04-14,Super bazar monthly stock,7858.74,Groceries
+2024-04-15,Super bazar monthly stock,5065.68,Groceries
+2024-04-16,House rent - Dhanmondi duplex,36119.15,Rent
+2024-04-16,Monthly salary credit - Rahman Textile Mills,-95182.97,Income
+2024-04-16,Vegetable wholesale trip,2052.72,Groceries
+2024-04-18,Fish market morning buy,1332.42,Groceries
+2024-04-19,Pathology lab panel,2537.34,Health
+2024-04-19,Weekend biryani house,783.1,Food
+2024-04-23,School canteen tab,553.87,Food
+2024-04-24,Amusement park day pass,2670.88,Entertainment
+2024-04-26,Sylhet coach family booking,5995.9,Travel
+2024-04-26,Weekend biryani house,1500.69,Food
+2024-04-27,Kids clothing mall haul,2589.54,Shopping
+2024-04-27,Weekend biryani house,1008.58,Food
+2024-04-27,Weekend biryani house,1041.93,Food
+2024-04-28,Airport taxi van,2064.49,Travel
+2024-04-28,Weekend biryani house,1154.33,Food
+2024-05-01,Family movie tickets,1011.18,Entertainment
+2024-05-01,Satellite TV package,545.33,Bills
+2024-05-02,Airport taxi van,2049.02,Travel
+2024-05-02,Family clinic consultation,2099.38,Health
+2024-05-02,Family dinner restaurant,1936.35,Food
+2024-05-02,Super bazar monthly stock,5764.31,Groceries
+2024-05-03,Fish market morning buy,1900.88,Groceries
+2024-05-04,Monthly salary credit - Rahman Textile Mills,-93459.28,Income
+2024-05-05,Family dinner restaurant,1610.87,Food
+2024-05-06,Electricity bill - family,4135.95,Bills
+2024-05-08,Family dinner restaurant,2050.58,Food
+2024-05-08,Optician store bill,3999.51,Health
+2024-05-08,School tuition fee payment,4249.95,Others
+2024-05-08,Super bazar monthly stock,7510.06,Groceries
+2024-05-09,Weekend biryani house,1252.73,Food
+2024-05-13,Airport taxi van,1827.79,Travel
+2024-05-15,Home appliance store,4167.95,Shopping
+2024-05-16,Amusement park day pass,2482.54,Entertainment
+2024-05-16,House rent - Dhanmondi duplex,33706.62,Rent
+2024-05-16,Weekend biryani house,1302.5,Food
+2024-05-17,Super bazar monthly stock,6471.35,Groceries
+2024-05-18,Family dinner restaurant,1518.0,Food
+2024-05-18,Home appliance store,7458.6,Shopping
+2024-05-18,Home internet bill,1178.05,Bills
+2024-05-18,School canteen tab,739.65,Food
+2024-05-20,Kids clothing mall haul,3652.43,Shopping
+2024-05-21,Home internet bill,1197.03,Bills
+2024-05-24,Community donation,672.73,Others
+2024-05-24,Family CNG trip,131.76,Travel
+2024-05-24,Weekend biryani house,1309.81,Food
+2024-05-25,Fish market morning buy,2735.29,Groceries
+2024-05-27,Optician store bill,2442.35,Health
+2024-05-27,Sylhet coach family booking,6514.19,Travel
+2024-06-01,Vegetable wholesale trip,2526.32,Groceries
+2024-06-02,Family dinner restaurant,1457.69,Food
+2024-06-02,Weekend biryani house,805.88,Food
+2024-06-03,Electricity bill - family,2411.33,Bills
+2024-06-03,Monthly salary credit - Rahman Textile Mills,-95010.9,Income
+2024-06-04,Family clinic consultation,1043.26,Health
+2024-06-04,Vegetable wholesale trip,1385.28,Groceries
+2024-06-05,Pathology lab panel,2601.35,Health
+2024-06-05,Weekend biryani house,1149.29,Food
+2024-06-06,Family CNG trip,180.53,Travel
+2024-06-06,School tuition fee payment,4047.62,Others
+2024-06-06,Weekend biryani house,929.03,Food
+2024-06-07,School canteen tab,384.6,Food
+2024-06-08,Home appliance store,6949.83,Shopping
+2024-06-09,Sylhet coach family booking,8931.9,Travel
+2024-06-11,Optician store bill,3112.39,Health
+2024-06-11,School canteen tab,530.58,Food
+2024-06-12,Amusement park day pass,3007.97,Entertainment
+2024-06-12,Community donation,505.68,Others
+2024-06-12,Electricity bill - family,2592.61,Bills
+2024-06-12,Family dinner restaurant,1704.67,Food
+2024-06-13,Home appliance store,8749.49,Shopping
+2024-06-14,Family movie tickets,1317.65,Entertainment
+2024-06-14,Vegetable wholesale trip,1566.91,Groceries
+2024-06-17,Weekend biryani house,1123.25,Food
+2024-06-18,Weekend biryani house,1390.86,Food
+2024-06-19,Weekend biryani house,1390.86,Food
+2024-06-21,Vegetable wholesale trip,1725.49,Groceries
+2024-06-22,Home appliance store,7211.71,Shopping
+2024-06-22,House rent - Dhanmondi duplex,36735.92,Rent
+2024-06-23,Family CNG trip,292.21,Travel
+2024-06-24,Fish market morning buy,1374.34,Groceries
+2024-06-24,Sylhet coach family booking,7005.99,Travel
+2024-06-24,Weekend biryani house,1053.53,Food
+2024-06-26,Super bazar monthly stock,6292.78,Groceries
+2024-06-27,Satellite TV package,601.76,Bills
+2024-07-01,Fish market morning buy,1110.94,Groceries
+2024-07-02,Family dinner restaurant,1311.71,Food
+2024-07-02,Family dinner restaurant,1204.77,Food
+2024-07-02,Optician store bill,2365.55,Health
+2024-07-03,Amusement park day pass,3027.05,Entertainment
+2024-07-03,Family clinic consultation,1713.24,Health
+2024-07-04,Amusement park day pass,3027.05,Entertainment
+2024-07-04,Home internet bill,1191.14,Bills
+2024-07-05,Electricity bill - family,3510.58,Bills
+2024-07-05,Home appliance store,8530.08,Shopping
+2024-07-05,Weekend biryani house,951.48,Food
+2024-07-06,Family CNG trip,128.23,Travel
+2024-07-06,School tuition fee payment,3809.98,Others
+2024-07-07,Electricity bill - family,3265.21,Bills
+2024-07-09,Community donation,523.97,Others
+2024-07-11,Vegetable wholesale trip,1947.57,Groceries
+2024-07-12,School canteen tab,604.1,Food
+2024-07-13,Airport taxi van,2537.78,Travel
+2024-07-13,Kids clothing mall haul,3003.51,Shopping
+2024-07-13,School canteen tab,527.48,Food
+2024-07-16,Pathology lab panel,3294.7,Health
+2024-07-17,Amusement park day pass,2894.42,Entertainment
+2024-07-17,Weekend biryani house,1690.37,Food
+2024-07-19,Home appliance store,12345.27,Shopping
+2024-07-20,House rent - Dhanmondi duplex,34598.6,Rent
+2024-07-20,Sylhet coach family booking,6858.61,Travel
+2024-07-21,Refund - kids clothing mall haul,-2603.59,Shopping
+2024-07-22,Fish market morning buy,2663.9,Groceries
+2024-07-23,Fish market morning buy,2804.7,Groceries
+2024-07-23,Weekend biryani house,1610.51,Food
+2024-07-25,Monthly salary credit - Rahman Textile Mills,-92641.41,Income
+2024-07-25,Vegetable wholesale trip,2680.79,Groceries
+2024-08-02,House rent - Dhanmondi duplex,34669.92,Rent
+2024-08-03,Family clinic consultation,1640.25,Health
+2024-08-04,School tuition fee payment,4603.27,Others
+2024-08-05,Family dinner restaurant,1693.2,Food
+2024-08-06,Electricity bill - family,2391.29,Bills
+2024-08-06,Refund - kids clothing mall haul,-1714.17,Shopping
+2024-08-07,Optician store bill,4557.1,Health
+2024-08-08,Family dinner restaurant,1962.76,Food
+2024-08-08,School tuition fee payment,4340.5,Others
+2024-08-09,Water & gas bill,878.1,Bills
+2024-08-11,Amusement park day pass,2518.72,Entertainment
+2024-08-11,Family dinner restaurant,1407.96,Food
+2024-08-11,Fish market morning buy,1256.76,Groceries
+2024-08-11,Pathology lab panel,2053.64,Health
+2024-08-11,School canteen tab,614.14,Food
+2024-08-12,School canteen tab,402.74,Food
+2024-08-13,Family dinner restaurant,1593.47,Food
+2024-08-13,Home internet bill,1217.73,Bills
+2024-08-13,Super bazar monthly stock,8083.78,Groceries
+2024-08-15,Vegetable wholesale trip,2296.83,Groceries
+2024-08-17,Community donation,960.61,Others
+2024-08-18,Airport taxi van,1724.95,Travel
+2024-08-20,Kids clothing mall haul,3478.79,Shopping
+2024-08-22,Kids clothing mall haul,5010.39,Shopping
+2024-08-22,Monthly salary credit - Rahman Textile Mills,-101119.54,Income
+2024-08-22,Super bazar monthly stock,6772.08,Groceries
+2024-08-24,Family CNG trip,340.3,Travel
+2024-08-24,Family CNG trip,309.33,Travel
+2024-08-24,Super bazar monthly stock,8135.7,Groceries
+2024-08-26,Amusement park day pass,3525.22,Entertainment
+2024-08-26,Vegetable wholesale trip,1826.78,Groceries
+2024-08-27,Home appliance store,4781.02,Shopping
+2024-08-28,Electricity bill - family,3427.98,Bills
+2024-08-28,Home appliance store,10236.19,Shopping
+2024-09-01,School canteen tab,555.54,Food
+2024-09-01,School tuition fee payment,4867.14,Others
+2024-09-01,Weekend biryani house,1274.6,Food
+2024-09-02,Kids clothing mall haul,3009.1,Shopping
+2024-09-03,Optician store bill,2799.78,Health
+2024-09-04,Family movie tickets,818.17,Entertainment
+2024-09-04,Monthly salary credit - Rahman Textile Mills,-95732.05,Income
+2024-09-04,Vegetable wholesale trip,2241.47,Groceries
+2024-09-07,Weekend biryani house,1308.8,Food
+2024-09-08,Family dinner restaurant,2080.45,Food
+2024-09-11,Family dinner restaurant,1993.4,Food
+2024-09-12,Home internet bill,1397.7,Bills
+2024-09-12,School tuition fee payment,4343.23,Others
+2024-09-14,Super bazar monthly stock,5994.37,Groceries
+2024-09-15,Family CNG trip,203.16,Travel
+2024-09-15,Family clinic consultation,2491.93,Health
+2024-09-15,Water & gas bill,952.54,Bills
+2024-09-16,Home internet bill,1232.92,Bills
+2024-09-17,House rent - Dhanmondi duplex,35953.96,Rent
+2024-09-18,Optician store bill,1518.23,Health
+2024-09-19,Fish market morning buy,2170.79,Groceries
+2024-09-20,School tuition fee payment,3980.88,Others
+2024-09-21,Refund - kids clothing mall haul,-1664.19,Shopping
+2024-09-21,Water & gas bill,929.5,Bills
+2024-09-22,Super bazar monthly stock,7506.24,Groceries
+2024-09-23,Family dinner restaurant,1497.11,Food
+2024-09-23,School tuition fee payment,4593.67,Others
+2024-09-24,Family movie tickets,1144.8,Entertainment
+2024-09-24,Fish market morning buy,1480.37,Groceries
+2024-09-24,Weekend biryani house,904.19,Food
+2024-09-24,Weekend biryani house,1233.08,Food
+2024-09-25,Family CNG trip,266.11,Travel
+2024-09-25,Kids clothing mall haul,3450.38,Shopping
+2024-09-26,Home internet bill,1173.45,Bills
+2024-09-27,Home appliance store,5312.14,Shopping
+2024-09-27,Vegetable wholesale trip,1728.2,Groceries
+2024-09-27,Weekend biryani house,1226.91,Food
+2024-10-01,Airport taxi van,2401.57,Travel
+2024-10-02,Kids clothing mall haul,4378.94,Shopping
+2024-10-03,Satellite TV package,656.35,Bills
+2024-10-03,Vegetable wholesale trip,1465.42,Groceries
+2024-10-04,Kids clothing mall haul,5497.75,Shopping
+2024-10-06,Fish market morning buy,1712.87,Groceries
+2024-10-06,Vegetable wholesale trip,1504.95,Groceries
+2024-10-07,Family clinic consultation,1243.18,Health
+2024-10-07,School tuition fee payment,4271.77,Others
+2024-10-08,Amusement park day pass,3199.15,Entertainment
+2024-10-08,Kids clothing mall haul,3504.65,Shopping
+2024-10-09,Community donation,456.96,Others
+2024-10-12,Electricity bill - family,2913.55,Bills
+2024-10-12,Fish market morning buy,969.86,Groceries
+2024-10-13,Weekend biryani house,1033.53,Food
+2024-10-14,Family dinner restaurant,1766.39,Food
+2024-10-14,Pathology lab panel,1889.65,Health
+2024-10-14,Pathology lab panel,2218.83,Health
+2024-10-15,Family dinner restaurant,1242.01,Food
+2024-10-15,School canteen tab,865.17,Food
+2024-10-17,Family dinner restaurant,1169.13,Food
+2024-10-17,Monthly salary credit - Rahman Textile Mills,-99674.48,Income
+2024-10-18,Family dinner restaurant,1479.08,Food
+2024-10-18,House rent - Dhanmondi duplex,36387.8,Rent
+2024-10-18,Super bazar monthly stock,7191.18,Groceries
+2024-10-19,Family dinner restaurant,1945.24,Food
+2024-10-20,Community donation,1141.7,Others
+2024-10-20,Family CNG trip,352.44,Travel
+2024-10-21,Vegetable wholesale trip,2316.97,Groceries
+2024-10-22,Pathology lab panel,1591.05,Health
+2024-10-22,Satellite TV package,588.45,Bills
+2024-10-23,Family movie tickets,1085.46,Entertainment
+2024-10-23,Sylhet coach family booking,6591.73,Travel
+2024-10-24,Weekend biryani house,993.97,Food
+2024-10-26,Fish market morning buy,1273.8,Groceries
+2024-10-26,Weekend biryani house,1461.53,Food
+2024-10-28,Super bazar monthly stock,9390.09,Groceries
+2024-11-01,Weekend biryani house,1529.75,Food
+2024-11-03,Airport taxi van,1868.28,Travel
+2024-11-03,Fish market morning buy,2488.03,Groceries
+2024-11-04,Satellite TV package,605.04,Bills
+2024-11-04,Weekend biryani house,1038.64,Food
+2024-11-06,Super bazar monthly stock,10262.25,Groceries
+2024-11-07,Weekend biryani house,947.5,Food
+2024-11-08,Community donation,965.91,Others
+2024-11-08,Home appliance store,8373.6,Shopping
+2024-11-08,Super bazar monthly stock,8768.21,Groceries
+2024-11-09,Amusement park day pass,3920.96,Entertainment
+2024-11-10,Family CNG trip,196.91,Travel
+2024-11-10,School tuition fee payment,3969.17,Others
+2024-11-16,Amusement park day pass,2313.61,Entertainment
+2024-11-17,Home appliance store,8718.7,Shopping
+2024-11-18,Family clinic consultation,1530.04,Health
+2024-11-19,Vegetable wholesale trip,1307.75,Groceries
+2024-11-20,Family CNG trip,330.64,Travel
+2024-11-20,Kids clothing mall haul,3762.44,Shopping
+2024-11-21,Home appliance store,7293.78,Shopping
+2024-11-21,House rent - Dhanmondi duplex,34274.74,Rent
+2024-11-21,Water & gas bill,895.7,Bills
+2024-11-21,Water & gas bill,870.69,Bills
+2024-11-22,Weekend biryani house,1465.38,Food
+2024-11-23,Kids clothing mall haul,3584.47,Shopping
+2024-11-23,Monthly salary credit - Rahman Textile Mills,-96611.44,Income
+2024-11-23,Pathology lab panel,3016.76,Health
+2024-11-23,Pathology lab panel,3680.24,Health
+2024-11-23,Vegetable wholesale trip,2423.1,Groceries
+2024-11-24,Vegetable wholesale trip,2868.55,Groceries
+2024-11-25,Water & gas bill,890.03,Bills
+2024-11-26,Electricity bill - family,2674.39,Bills
+2024-11-27,Family dinner restaurant,1430.73,Food
+2024-11-28,Family dinner restaurant,1837.38,Food
+2024-11-28,Super bazar monthly stock,10001.19,Groceries
+2024-12-03,Home appliance store,10094.58,Shopping
+2024-12-04,Family dinner restaurant,1125.76,Food
+2024-12-04,Weekend biryani house,1588.67,Food
+2024-12-06,Fish market morning buy,1123.11,Groceries
+2024-12-06,Kids clothing mall haul,4695.29,Shopping
+2024-12-06,Water & gas bill,780.06,Bills
+2024-12-07,Community donation,852.98,Others
+2024-12-07,Community donation,1328.72,Others
+2024-12-07,Monthly salary credit - Rahman Textile Mills,-103108.21,Income
+2024-12-11,Airport taxi van,2426.88,Travel
+2024-12-11,School canteen tab,618.37,Food
+2024-12-12,Family dinner restaurant,1705.74,Food
+2024-12-12,Optician store bill,3192.99,Health
+2024-12-12,School canteen tab,578.95,Food
+2024-12-13,Home appliance store,9902.06,Shopping
+2024-12-14,Family movie tickets,1414.25,Entertainment
+2024-12-14,School tuition fee payment,4896.71,Others
+2024-12-16,Weekend biryani house,1382.88,Food
+2024-12-17,Home appliance store,5248.39,Shopping
+2024-12-18,Family clinic consultation,1335.45,Health
+2024-12-18,Home appliance store,9396.25,Shopping
+2024-12-18,House rent - Dhanmondi duplex,34318.06,Rent
+2024-12-18,Vegetable wholesale trip,1680.67,Groceries
+2024-12-19,Family dinner restaurant,1659.4,Food
+2024-12-20,Airport taxi van,1463.07,Travel
+2024-12-20,Amusement park day pass,3417.79,Entertainment
+2024-12-21,Family dinner restaurant,1334.48,Food
+2024-12-21,Satellite TV package,561.79,Bills
+2024-12-22,Electricity bill - family,2364.82,Bills
+2024-12-23,Airport taxi van,2226.53,Travel
+2024-12-23,Home appliance store,7973.9,Shopping
+2024-12-23,Vegetable wholesale trip,1929.84,Groceries
+2024-12-23,Weekend biryani house,1034.44,Food
+2024-12-25,Family movie tickets,923.93,Entertainment
+2024-12-25,Optician store bill,2252.37,Health
+2024-12-28,Home appliance store,5810.43,Shopping
+2024-12-28,Super bazar monthly stock,9083.16,Groceries
+2025-01-01,Family dinner restaurant,958.15,Food
+2025-01-01,Family dinner restaurant,1860.41,Food
+2025-01-02,Monthly salary credit - Rahman Textile Mills,-96833.47,Income
+2025-01-03,School canteen tab,732.67,Food
+2025-01-03,Super bazar monthly stock,8808.71,Groceries
+2025-01-05,Family movie tickets,1087.72,Entertainment
+2025-01-06,Sylhet coach family booking,7437.57,Travel
+2025-01-06,Water & gas bill,950.2,Bills
+2025-01-07,Vegetable wholesale trip,1733.16,Groceries
+2025-01-08,Super bazar monthly stock,10129.53,Groceries
+2025-01-11,Airport taxi van,2062.91,Travel
+2025-01-11,Family CNG trip,157.76,Travel
+2025-01-11,Optician store bill,3123.1,Health
+2025-01-12,Home appliance store (flagship),308000.0,Shopping
+2025-01-12,School canteen tab,460.29,Food
+2025-01-13,Amusement park day pass,2378.9,Entertainment
+2025-01-14,School canteen tab,739.06,Food
+2025-01-16,Family CNG trip,310.39,Travel
+2025-01-16,Home appliance store,7243.15,Shopping
+2025-01-16,Weekend biryani house,908.51,Food
+2025-01-17,Family movie tickets,703.07,Entertainment
+2025-01-18,Optician store bill,2266.2,Health
+2025-01-20,Kids clothing mall haul,5841.56,Shopping
+2025-01-21,Community donation,1242.31,Others
+2025-01-22,Fish market morning buy,1182.7,Groceries
+2025-01-22,School tuition fee payment,4283.8,Others
+2025-01-23,Home appliance store,3667.1,Shopping
+2025-01-23,Super bazar monthly stock,8193.46,Groceries
+2025-01-24,Optician store bill,3759.9,Health
+2025-01-25,Community donation,700.41,Others
+2025-01-26,Airport taxi van,1307.63,Travel
+2025-01-26,Community donation,672.19,Others
+2025-01-26,Home internet bill,1565.93,Bills
+2025-01-26,House rent - Dhanmondi duplex,33277.14,Rent
+2025-01-27,Fish market morning buy,2084.77,Groceries
+2025-01-27,Satellite TV package,741.13,Bills
+2025-02-01,Home appliance store,7072.11,Shopping
+2025-02-02,Family dinner restaurant,1810.09,Food
+2025-02-03,Fish market morning buy,2069.68,Groceries
+2025-02-03,Water & gas bill,842.51,Bills
+2025-02-03,Weekend biryani house,866.54,Food
+2025-02-05,Monthly salary credit - Rahman Textile Mills,-100487.29,Income
+2025-02-06,Vegetable wholesale trip,1682.42,Groceries
+2025-02-07,Kids clothing mall haul,2663.69,Shopping
+2025-02-08,Community donation,635.42,Others
+2025-02-09,Family clinic consultation,2049.78,Health
+2025-02-09,Pathology lab panel,2248.88,Health
+2025-02-10,Satellite TV package,620.14,Bills
+2025-02-11,Pathology lab panel,2393.96,Health
+2025-02-11,Pathology lab panel,3806.85,Health
+2025-02-12,Family dinner restaurant,1241.48,Food
+2025-02-13,Weekend biryani house,1412.05,Food
+2025-02-14,Sylhet coach family booking,6681.28,Travel
+2025-02-14,Weekend biryani house,1261.5,Food
+2025-02-15,Amusement park day pass,2928.69,Entertainment
+2025-02-15,Vegetable wholesale trip,1847.07,Groceries
+2025-02-16,House rent - Dhanmondi duplex,33821.77,Rent
+2025-02-18,Weekend biryani house,916.3,Food
+2025-02-19,Weekend biryani house,1259.17,Food
+2025-02-21,Sylhet coach family booking,7643.84,Travel
+2025-02-21,Weekend biryani house,1129.76,Food
+2025-02-25,Family dinner restaurant,2157.81,Food
+2025-02-27,Community donation,857.1,Others
+2025-02-27,Family movie tickets,1360.25,Entertainment
+2025-02-27,School tuition fee payment,4677.01,Others
+2025-02-27,Vegetable wholesale trip,2113.23,Groceries
+2025-02-27,Weekend biryani house,1228.07,Food
+2025-02-28,Family CNG trip,390.28,Travel
+2025-02-28,Fish market morning buy,2188.73,Groceries
+2025-02-28,Water & gas bill,694.42,Bills
+2025-03-01,Family dinner restaurant,1601.01,Food
+2025-03-03,Super bazar monthly stock,7533.57,Groceries
+2025-03-04,Family dinner restaurant,1838.67,Food
+2025-03-04,Home appliance store,10891.09,Shopping
+2025-03-05,Family CNG trip,291.19,Travel
+2025-03-06,Community donation,1181.01,Others
+2025-03-07,Family clinic consultation,1143.96,Health
+2025-03-07,Optician store bill,2992.99,Health
+2025-03-07,School tuition fee payment,4445.53,Others
+2025-03-07,Weekend biryani house,1167.13,Food
+2025-03-08,School tuition fee payment,3996.7,Others
+2025-03-09,Electricity bill - family,2426.04,Bills
+2025-03-09,School tuition fee payment,4501.16,Others
+2025-03-09,Vegetable wholesale trip,2491.9,Groceries
+2025-03-10,Fish market morning buy,1424.23,Groceries
+2025-03-10,Monthly salary credit - Rahman Textile Mills,-98428.64,Income
+2025-03-11,Weekend biryani house,1053.94,Food
+2025-03-12,House rent - Dhanmondi duplex,34877.11,Rent
+2025-03-13,Home internet bill,1415.93,Bills
+2025-03-13,Water & gas bill,835.54,Bills
+2025-03-14,Amusement park day pass,2704.35,Entertainment
+2025-03-14,Sylhet coach family booking,7718.43,Travel
+2025-03-16,Family dinner restaurant,2129.6,Food
+2025-03-17,Fish market morning buy,2402.78,Groceries
+2025-03-18,Super bazar monthly stock,8109.17,Groceries
+2025-03-20,Home internet bill,1491.1,Bills
+2025-03-21,Family movie tickets,966.93,Entertainment
+2025-03-21,Refund - kids clothing mall haul,-1499.81,Shopping
+2025-03-21,Sylhet coach family booking,5283.22,Travel
+2025-03-21,Vegetable wholesale trip,1996.11,Groceries
+2025-03-22,Home appliance store,9513.8,Shopping
+2025-03-23,School canteen tab,565.79,Food
+2025-03-25,Airport taxi van,1779.15,Travel
+2025-03-26,Home appliance store,9529.82,Shopping
+2025-03-26,Weekend biryani house,1136.33,Food
+2025-03-27,Satellite TV package,561.24,Bills
+2025-03-28,Family dinner restaurant,1666.45,Food
+2025-04-01,Community donation,959.39,Others
+2025-04-01,Family dinner restaurant,1845.77,Food
+2025-04-01,School canteen tab,513.62,Food
+2025-04-02,School tuition fee payment,3630.28,Others
+2025-04-02,Super bazar monthly stock,9090.36,Groceries
+2025-04-04,Home appliance store,6718.14,Shopping
+2025-04-05,Family movie tickets,1330.43,Entertainment
+2025-04-05,Super bazar monthly stock,5952.88,Groceries
+2025-04-06,Pathology lab panel,1039.7,Health
+2025-04-06,Satellite TV package,650.85,Bills
+2025-04-07,Optician store bill,1606.03,Health
+2025-04-08,Fish market morning buy,1300.46,Groceries
+2025-04-08,Home internet bill,1310.41,Bills
+2025-04-09,Airport taxi van,1946.68,Travel
+2025-04-09,School canteen tab,495.47,Food
+2025-04-10,Fish market morning buy,2096.69,Groceries
+2025-04-11,Monthly salary credit - Rahman Textile Mills,-101309.2,Income
+2025-04-12,Home internet bill,1257.76,Bills
+2025-04-13,House rent - Dhanmondi duplex,35810.56,Rent
+2025-04-13,Vegetable wholesale trip,1155.65,Groceries
+2025-04-14,Home appliance store,13490.32,Shopping
+2025-04-15,Family CNG trip,328.4,Travel
+2025-04-15,Family dinner restaurant,2415.7,Food
+2025-04-16,Kids clothing mall haul,3331.93,Shopping
+2025-04-16,Super bazar monthly stock,9304.25,Groceries
+2025-04-18,Family movie tickets,1206.82,Entertainment
+2025-04-18,School canteen tab,657.8,Food
+2025-04-18,School canteen tab,548.3,Food
+2025-04-19,School canteen tab,479.36,Food
+2025-04-21,Super bazar monthly stock,7674.72,Groceries
+2025-04-23,Kids clothing mall haul,3311.7,Shopping
+2025-04-26,Community donation,847.6,Others
+2025-04-26,Family CNG trip,389.85,Travel
+2025-04-28,Home internet bill,1488.9,Bills
+2025-05-01,Amusement park day pass,2828.16,Entertainment
+2025-05-01,Super bazar monthly stock,10413.07,Groceries
+2025-05-03,Airport taxi van,1907.45,Travel
+2025-05-03,Family clinic consultation,2002.86,Health
+2025-05-03,Family dinner restaurant,1672.09,Food
+2025-05-03,School canteen tab,532.14,Food
+2025-05-04,School canteen tab,532.14,Food
+2025-05-06,Sylhet coach family booking,5057.27,Travel
+2025-05-06,Water & gas bill,809.37,Bills
+2025-05-08,School tuition fee payment,3747.9,Others
+2025-05-09,Electricity bill - family,3546.23,Bills
+2025-05-11,Fish market morning buy,1749.08,Groceries
+2025-05-11,House rent - Dhanmondi duplex,36936.26,Rent
+2025-05-11,Pathology lab panel,3771.7,Health
+2025-05-12,Kids clothing mall haul,4855.15,Shopping
+2025-05-12,School tuition fee payment,4875.03,Others
+2025-05-12,Weekend biryani house,1095.44,Food
+2025-05-14,Family movie tickets,747.87,Entertainment
+2025-05-15,Family movie tickets,747.87,Entertainment
+2025-05-16,Monthly salary credit - Rahman Textile Mills,-99999.33,Income
+2025-05-17,Community donation,453.56,Others
+2025-05-18,Vegetable wholesale trip,1171.15,Groceries
+2025-05-19,Super bazar monthly stock,7041.14,Groceries
+2025-05-20,Super bazar monthly stock,8167.53,Groceries
+2025-05-21,Kids clothing mall haul,4184.75,Shopping
+2025-05-21,Weekend biryani house,773.26,Food
+2025-05-24,Family movie tickets,728.28,Entertainment
+2025-05-24,School canteen tab,689.95,Food
+2025-05-24,Weekend biryani house,1246.32,Food
+2025-05-25,Fish market morning buy,1321.12,Groceries
+2025-05-25,Optician store bill,4621.47,Health
+2025-05-25,Vegetable wholesale trip,1208.01,Groceries
+2025-05-25,Water & gas bill,997.71,Bills
+2025-05-26,Family dinner restaurant,1599.96,Food
+2025-05-27,Fish market morning buy,1571.63,Groceries
+2025-05-27,Weekend biryani house,1343.55,Food
+2025-05-28,School tuition fee payment,4290.72,Others
+2025-06-01,Community donation,1161.29,Others
+2025-06-01,Weekend biryani house,1422.79,Food
+2025-06-02,Fish market morning buy,2210.43,Groceries
+2025-06-03,Fish market morning buy,1825.52,Groceries
+2025-06-03,Home appliance store,9474.43,Shopping
+2025-06-04,Airport taxi van,2221.05,Travel
+2025-06-05,Super bazar monthly stock,6759.41,Groceries
+2025-06-08,House rent - Dhanmondi duplex,36580.21,Rent
+2025-06-09,Community donation,791.76,Others
+2025-06-10,Family clinic consultation,2706.9,Health
+2025-06-12,Airport taxi van,1807.94,Travel
+2025-06-13,Home internet bill,1430.95,Bills
+2025-06-13,Pathology lab panel,3479.75,Health
+2025-06-14,Sylhet coach family booking,6502.06,Travel
+2025-06-15,Community donation,547.86,Others
+2025-06-15,Super bazar monthly stock,7978.67,Groceries
+2025-06-17,Amusement park day pass,3620.03,Entertainment
+2025-06-17,Kids clothing mall haul,3017.43,Shopping
+2025-06-17,Weekend biryani house,1459.38,Food
+2025-06-18,Sylhet coach family booking,7453.37,Travel
+2025-06-19,Home internet bill,1254.46,Bills
+2025-06-19,School canteen tab,533.56,Food
+2025-06-20,Family CNG trip,293.89,Travel
+2025-06-21,Family dinner restaurant,1576.11,Food
+2025-06-21,Kids clothing mall haul,2881.52,Shopping
+2025-06-21,School canteen tab,729.12,Food
+2025-06-22,Family clinic consultation,2310.91,Health
+2025-06-24,Fish market morning buy,2247.41,Groceries
+2025-06-24,School canteen tab,700.21,Food
+2025-06-25,Family movie tickets,996.31,Entertainment
+2025-06-27,Electricity bill - family,2189.16,Bills
+2025-06-27,Monthly salary credit - Rahman Textile Mills,-92605.24,Income
+2025-07-01,Electricity bill - family,3215.99,Bills
+2025-07-04,Electricity bill - family,2616.98,Bills
+2025-07-04,Family clinic consultation,1799.13,Health
+2025-07-05,Home internet bill,1460.69,Bills
+2025-07-06,Super bazar monthly stock,5748.03,Groceries
+2025-07-07,Vegetable wholesale trip,1593.68,Groceries
+2025-07-08,Family dinner restaurant,1545.05,Food
+2025-07-09,Optician store bill,3069.09,Health
+2025-07-10,Pathology lab panel,2146.12,Health
+2025-07-11,Amusement park day pass,2831.85,Entertainment
+2025-07-11,Fish market morning buy,1532.52,Groceries
+2025-07-11,Sylhet coach family booking,6988.23,Travel
+2025-07-11,Weekend biryani house,1182.19,Food
+2025-07-12,School canteen tab,705.07,Food
+2025-07-12,Super bazar monthly stock,6399.49,Groceries
+2025-07-13,Weekend biryani house,1139.39,Food
+2025-07-14,Family clinic consultation (flagship),96000.0,Health
+2025-07-14,Sylhet coach family booking,6695.63,Travel
+2025-07-15,House rent - Dhanmondi duplex,34188.63,Rent
+2025-07-16,Family dinner restaurant,1457.07,Food
+2025-07-16,Monthly salary credit - Rahman Textile Mills,-99946.58,Income
+2025-07-18,Family dinner restaurant,1085.68,Food
+2025-07-18,Fish market morning buy,1336.47,Groceries
+2025-07-18,Home appliance store,4603.14,Shopping
+2025-07-21,Home appliance store,5030.95,Shopping
+2025-07-21,Weekend biryani house,928.94,Food
+2025-07-22,Fish market morning buy,1372.5,Groceries
+2025-07-24,School tuition fee payment,4505.09,Others
+2025-07-25,Community donation,371.21,Others
+2025-07-25,Family movie tickets,1254.49,Entertainment
+2025-07-25,Satellite TV package,604.25,Bills
+2025-07-25,Super bazar monthly stock,7260.53,Groceries
+2025-07-27,Family dinner restaurant,1535.72,Food
+2025-07-28,Home appliance store,8404.57,Shopping
+2025-07-28,Optician store bill,2261.67,Health
+2025-08-02,Weekend biryani house,1325.72,Food
+2025-08-03,Weekend biryani house,1153.9,Food
+2025-08-04,School canteen tab,665.62,Food
+2025-08-05,Amusement park day pass,3647.85,Entertainment
+2025-08-05,Family dinner restaurant,1825.8,Food
+2025-08-05,Vegetable wholesale trip,2359.67,Groceries
+2025-08-06,Community donation,1060.15,Others
+2025-08-07,Super bazar monthly stock,6759.95,Groceries
+2025-08-07,Water & gas bill,682.29,Bills
+2025-08-09,Airport taxi van,1604.72,Travel
+2025-08-09,Community donation,1467.46,Others
+2025-08-09,Vegetable wholesale trip,1234.85,Groceries
+2025-08-12,School canteen tab,389.18,Food
+2025-08-12,Weekend biryani house,1218.24,Food
+2025-08-14,Family CNG trip,224.19,Travel
+2025-08-14,Home appliance store,6026.12,Shopping
+2025-08-14,Satellite TV package,547.03,Bills
+2025-08-15,Family dinner restaurant,2426.27,Food
+2025-08-15,Monthly salary credit - Rahman Textile Mills,-102041.84,Income
+2025-08-15,School tuition fee payment,3993.44,Others
+2025-08-16,School canteen tab,542.08,Food
+2025-08-17,Super bazar monthly stock,7493.5,Groceries
+2025-08-17,Vegetable wholesale trip,1710.01,Groceries
+2025-08-18,Family clinic consultation,1699.26,Health
+2025-08-18,Vegetable wholesale trip,1244.15,Groceries
+2025-08-19,Electricity bill - family,2816.95,Bills
+2025-08-22,Family clinic consultation,2379.1,Health
+2025-08-22,Home appliance store,10105.42,Shopping
+2025-08-22,Home internet bill,1506.57,Bills
+2025-08-22,Pathology lab panel,2441.31,Health
+2025-08-24,Weekend biryani house,1184.23,Food
+2025-08-25,Home appliance store,9764.3,Shopping
+2025-08-25,House rent - Dhanmondi duplex,35168.45,Rent
+2025-08-26,Super bazar monthly stock,7588.08,Groceries
+2025-09-01,Family CNG trip,238.7,Travel
+2025-09-01,Kids clothing mall haul,3323.77,Shopping
+2025-09-04,House rent - Dhanmondi duplex,33120.86,Rent
+2025-09-04,Weekend biryani house,1209.11,Food
+2025-09-05,Family CNG trip,273.87,Travel
+2025-09-07,Fish market morning buy,2042.89,Groceries
+2025-09-07,Water & gas bill,791.48,Bills
+2025-09-08,Family movie tickets,1146.11,Entertainment
+2025-09-09,Vegetable wholesale trip,2311.57,Groceries
+2025-09-11,Family dinner restaurant,1120.8,Food
+2025-09-11,Fish market morning buy,1528.83,Groceries
+2025-09-12,Kids clothing mall haul,3763.06,Shopping
+2025-09-13,Family CNG trip,282.0,Travel
+2025-09-13,Vegetable wholesale trip,1415.64,Groceries
+2025-09-16,Satellite TV package,515.24,Bills
+2025-09-16,Water & gas bill,1183.33,Bills
+2025-09-17,Family clinic consultation,2153.13,Health
+2025-09-17,Super bazar monthly stock,5452.73,Groceries
+2025-09-18,Family clinic consultation,2195.98,Health
+2025-09-18,Family clinic consultation,1723.68,Health
+2025-09-18,Weekend biryani house,1237.04,Food
+2025-09-20,School canteen tab,659.29,Food
+2025-09-20,School tuition fee payment,4471.1,Others
+2025-09-21,Family clinic consultation,1659.99,Health
+2025-09-23,Community donation,875.81,Others
+2025-09-23,Monthly salary credit - Rahman Textile Mills,-96495.15,Income
+2025-09-25,Fish market morning buy,1909.17,Groceries
+2025-09-25,School canteen tab,472.44,Food
+2025-09-26,Kids clothing mall haul,3001.53,Shopping
+2025-09-26,Vegetable wholesale trip,1762.91,Groceries
+2025-09-27,Amusement park day pass,3517.53,Entertainment
+2025-09-27,School canteen tab,681.06,Food
+2025-09-28,Airport taxi van,2193.43,Travel
+2025-09-28,Home appliance store,7172.83,Shopping
+2025-10-01,School canteen tab,661.45,Food
+2025-10-01,Super bazar monthly stock,10436.36,Groceries
+2025-10-01,Weekend biryani house,1075.46,Food
+2025-10-02,Monthly salary credit - Rahman Textile Mills,-95407.88,Income
+2025-10-02,School canteen tab,334.36,Food
+2025-10-04,Family dinner restaurant,1644.25,Food
+2025-10-04,House rent - Dhanmondi duplex,33416.46,Rent
+2025-10-04,Satellite TV package,558.22,Bills
+2025-10-05,Family dinner restaurant,1873.46,Food
+2025-10-06,Kids clothing mall haul,4926.61,Shopping
+2025-10-06,School canteen tab,414.56,Food
+2025-10-09,Weekend biryani house,726.86,Food
+2025-10-10,Super bazar monthly stock,8040.36,Groceries
+2025-10-12,Community donation,751.04,Others
+2025-10-12,Satellite TV package,575.36,Bills
+2025-10-13,Fish market morning buy,1085.96,Groceries
+2025-10-14,Fish market morning buy,2184.28,Groceries
+2025-10-14,Home internet bill,1207.01,Bills
+2025-10-15,Community donation,721.73,Others
+2025-10-16,Amusement park day pass,3268.45,Entertainment
+2025-10-18,Family movie tickets,667.94,Entertainment
+2025-10-18,Optician store bill,4139.84,Health
+2025-10-19,Airport taxi van,2708.0,Travel
+2025-10-19,Home appliance store,3353.77,Shopping
+2025-10-20,Family clinic consultation,1938.7,Health
+2025-10-23,Fish market morning buy,1128.26,Groceries
+2025-10-24,Family dinner restaurant,1460.78,Food
+2025-10-25,Fish market morning buy,1035.83,Groceries
+2025-10-26,Community donation,704.58,Others
+2025-10-26,Kids clothing mall haul,3680.18,Shopping
+2025-10-26,Satellite TV package,571.25,Bills
+2025-10-27,Family clinic consultation,3066.57,Health
+2025-10-28,Airport taxi van,2263.93,Travel
+2025-11-01,Monthly salary credit - Rahman Textile Mills,-99926.25,Income
+2025-11-02,Family dinner restaurant,1132.18,Food
+2025-11-02,Family movie tickets,791.64,Entertainment
+2025-11-02,Home appliance store,9671.02,Shopping
+2025-11-02,School canteen tab,595.2,Food
+2025-11-03,Home appliance store,7408.8,Shopping
+2025-11-04,Family dinner restaurant,2097.94,Food
+2025-11-04,School tuition fee payment,4323.49,Others
+2025-11-05,Fish market morning buy,2774.75,Groceries
+2025-11-06,Family movie tickets,1185.03,Entertainment
+2025-11-06,Satellite TV package,562.23,Bills
+2025-11-07,Optician store bill,4026.7,Health
+2025-11-08,Family clinic consultation,1126.2,Health
+2025-11-08,Sylhet coach family booking,6839.04,Travel
+2025-11-09,Home internet bill,1511.15,Bills
+2025-11-09,Pathology lab panel,1960.43,Health
+2025-11-10,School tuition fee payment,4599.28,Others
+2025-11-10,Weekend biryani house,1129.93,Food
+2025-11-11,House rent - Dhanmondi duplex,37204.72,Rent
+2025-11-11,School canteen tab,557.98,Food
+2025-11-11,Weekend biryani house,924.94,Food
+2025-11-13,Super bazar monthly stock,7507.84,Groceries
+2025-11-14,Super bazar monthly stock,10163.7,Groceries
+2025-11-14,Sylhet coach family booking,6651.14,Travel
+2025-11-15,Satellite TV package,586.32,Bills
+2025-11-15,School canteen tab,419.33,Food
+2025-11-17,Water & gas bill,910.52,Bills
+2025-11-19,Weekend biryani house,870.23,Food
+2025-11-22,Community donation,1461.26,Others
+2025-11-24,Community donation (flagship),39000.0,Others
+2025-11-24,Fish market morning buy,1713.76,Groceries
+2025-11-24,Fish market morning buy,1988.0,Groceries
+2025-11-24,Home appliance store,9867.02,Shopping
+2025-11-28,Family CNG trip,288.5,Travel
+2025-11-28,Vegetable wholesale trip,1271.17,Groceries
+2025-12-01,School tuition fee payment,4873.45,Others
+2025-12-03,Sylhet coach family booking,5114.93,Travel
+2025-12-04,Fish market morning buy,1569.2,Groceries
+2025-12-04,School canteen tab,653.15,Food
+2025-12-05,School canteen tab,602.67,Food
+2025-12-08,Family movie tickets,1153.41,Entertainment
+2025-12-08,Fish market morning buy,1662.13,Groceries
+2025-12-09,Super bazar monthly stock,10016.78,Groceries
+2025-12-09,Sylhet coach family booking,6367.97,Travel
+2025-12-10,Family dinner restaurant,1470.85,Food
+2025-12-10,Home appliance store,6864.92,Shopping
+2025-12-10,Vegetable wholesale trip,1909.47,Groceries
+2025-12-11,Community donation,1176.39,Others
+2025-12-12,Family movie tickets,884.17,Entertainment
+2025-12-12,Kids clothing mall haul,2933.98,Shopping
+2025-12-13,Optician store bill,3597.7,Health
+2025-12-14,Vegetable wholesale trip,1612.95,Groceries
+2025-12-15,Electricity bill - family,2304.34,Bills
+2025-12-15,Family clinic consultation,1868.23,Health
+2025-12-15,Fish market morning buy,1322.89,Groceries
+2025-12-16,Home appliance store,2641.63,Shopping
+2025-12-17,Family clinic consultation,2545.7,Health
+2025-12-17,Family movie tickets,1201.94,Entertainment
+2025-12-17,Satellite TV package,519.23,Bills
+2025-12-17,Weekend biryani house,786.22,Food
+2025-12-19,Family clinic consultation,1149.14,Health
+2025-12-19,School canteen tab,706.76,Food
+2025-12-20,Weekend biryani house,1659.83,Food
+2025-12-21,Family dinner restaurant,2427.92,Food
+2025-12-22,Family CNG trip,191.68,Travel
+2025-12-22,Fish market morning buy,2018.66,Groceries
+2025-12-23,House rent - Dhanmondi duplex,32856.01,Rent
+2025-12-24,Family dinner restaurant,2312.61,Food
+2025-12-24,Weekend biryani house,1009.62,Food
+2025-12-25,Fish market morning buy,1993.41,Groceries
+2025-12-25,Kids clothing mall haul,3031.88,Shopping
+2025-12-25,Weekend biryani house,1456.02,Food
+2025-12-27,Weekend biryani house,1148.62,Food
+2025-12-28,Community donation,821.79,Others
+2025-12-28,Electricity bill - family,3750.96,Bills
+2025-12-28,Monthly salary credit - Rahman Textile Mills,-99320.07,Income

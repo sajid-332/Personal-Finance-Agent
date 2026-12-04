@@ -11,11 +11,17 @@ from db import (
     fetch_agent_logs,
     fetch_budgets,
     fetch_corrections,
+    init_db,
     save_correction,
     upsert_budget,
 )
 
 # --- long-term memory (SQLite backed) ------------------------------------------
+
+
+def ensure_schema() -> None:
+    """Create tables when missing (idempotent; respects the active test DB)."""
+    init_db()
 
 
 def remember_correction(description: str, correct_category: str, date: str | None = None) -> None:

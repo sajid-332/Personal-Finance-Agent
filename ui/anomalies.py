@@ -5,6 +5,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+WIDTH = "stretch"  # replaces the deprecated use_container_width=True
+
 
 def render_anomalies(scored: pd.DataFrame) -> None:
     """Red dots = flagged transactions; blue-grey dots = normal."""
@@ -26,6 +28,12 @@ def render_anomalies(scored: pd.DataFrame) -> None:
         shown = scored
 
     st.metric("Suspicious transactions", len(anomalies))
+    st.caption(
+        "A flag is a **review signal, not proof of fraud**. Duplicate-charge flags repeat "
+        "the same merchant + amount within 24h - two legitimate purchases can look "
+        "identical, so check each one before acting. Re-importing the same statement "
+        "never creates new duplicate alerts (imports are idempotent)."
+    )
 
     plot_df = shown.copy()
     plot_df["date"] = pd.to_datetime(plot_df["date"])
@@ -42,7 +50,7 @@ def render_anomalies(scored: pd.DataFrame) -> None:
         labels={"amount": "Amount", "date": "Date"},
     )
     fig.update_layout(margin=dict(t=10, b=10, l=10, r=10), legend_title_text="")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width=WIDTH)
 
     st.markdown("#### Why they were flagged")
     if anomalies.empty:
@@ -51,4 +59,4 @@ def render_anomalies(scored: pd.DataFrame) -> None:
         table = anomalies[["date", "description", "amount", "category", "reason"]].sort_values(
             "amount", ascending=False
         )
-        st.dataframe(table, use_container_width=True, hide_index=True)
+        st.dataframe(table, width=WIDTH, hide_index=True)

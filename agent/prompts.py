@@ -33,7 +33,8 @@ Available tools:
 - categorize_transactions
 - forecast_spending      {{"category": "Food"}}          (category optional)
 - detect_anomalies
-- create_budget          {{"category": "Food", "monthly_limit": 6000}}
+- estimate_affordability {{"amount": 20000, "category": "Travel", "income": 45000}}  (read-only, never saves a budget)
+- create_budget          {{"category": "Food", "monthly_limit": 6000}}  (only when the user asks to set/change a budget)
 - ask_user_confirmation  {{"question": "...", "options": ["...", "..."]}}
 
 Use "answer" when the observations above already contain everything needed.

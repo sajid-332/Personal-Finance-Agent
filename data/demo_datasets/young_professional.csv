@@ -1,0 +1,664 @@
+date,description,amount,category
+2024-07-02,Electronics webstore order,3044.42,Shopping
+2024-07-02,Intercity coach booking,1246.25,Travel
+2024-07-05,Bistro lunch set,474.05,Food
+2024-07-07,Gift wrapping studio,303.91,Others
+2024-07-09,Coffee roastery cup,243.91,Food
+2024-07-11,Domestic flight e-ticket,7174.36,Travel
+2024-07-11,Fiber broadband invoice,1308.72,Bills
+2024-07-11,Organic green grocery,1649.01,Groceries
+2024-07-11,Streaming bundle fee,533.37,Entertainment
+2024-07-14,Organic green grocery,1735.23,Groceries
+2024-07-15,Dental clinic visit,1270.43,Health
+2024-07-15,Fiber broadband invoice,1223.82,Bills
+2024-07-15,Power utility bill,1620.86,Bills
+2024-07-17,Sushi bar dinner,2337.71,Food
+2024-07-18,Electronics webstore order,3751.97,Shopping
+2024-07-18,Rideshare uberX trip,214.31,Travel
+2024-07-18,Sneaker store drop,3088.19,Shopping
+2024-07-19,Streaming bundle fee,515.18,Entertainment
+2024-07-20,Coffee roastery cup,271.15,Food
+2024-07-20,Gym membership charge,2096.52,Health
+2024-07-20,Intercity coach booking,1412.35,Travel
+2024-07-22,Concert e-ticket,2490.86,Entertainment
+2024-07-22,Fresh Mart weekly basket,2357.92,Groceries
+2024-07-23,Apartment rent - Green Road flat,20056.75,Rent
+2024-07-23,Rideshare uberX trip,485.95,Travel
+2024-07-24,Cloud kitchen order,517.4,Food
+2024-07-24,Fresh Mart weekly basket,2190.13,Groceries
+2024-07-24,Gift wrapping studio,443.9,Others
+2024-07-24,Sneaker store drop,5889.45,Shopping
+2024-07-24,Sushi bar dinner,2108.52,Food
+2024-07-25,Bistro lunch set,728.96,Food
+2024-07-25,Rideshare uberX trip,479.75,Travel
+2024-07-27,Mobile postpaid bill,645.56,Bills
+2024-07-27,Monthly salary credit - NovaTech Ltd,-60914.39,Income
+2024-08-01,Coffee roastery cup,288.98,Food
+2024-08-02,Fresh Mart weekly basket,2465.72,Groceries
+2024-08-02,Rideshare uberX trip,401.12,Travel
+2024-08-03,Organic green grocery,1464.36,Groceries
+2024-08-03,Streaming bundle fee,475.78,Entertainment
+2024-08-04,Apartment rent - Green Road flat,18797.34,Rent
+2024-08-04,Coffee roastery cup,338.4,Food
+2024-08-04,Rideshare uberX trip,382.29,Travel
+2024-08-08,Bowling alley night,664.93,Entertainment
+2024-08-08,Cloud kitchen order,527.68,Food
+2024-08-08,Concert e-ticket,2855.86,Entertainment
+2024-08-08,Intercity coach booking,1353.44,Travel
+2024-08-08,Sushi bar dinner,1557.97,Food
+2024-08-09,Mobile postpaid bill,700.67,Bills
+2024-08-10,Coffee roastery cup,345.33,Food
+2024-08-12,Mobile postpaid bill,788.36,Bills
+2024-08-13,Gym membership charge,2197.81,Health
+2024-08-14,Gym membership charge,1792.33,Health
+2024-08-15,Sushi bar dinner,1657.02,Food
+2024-08-17,Fresh Mart weekly basket,2648.04,Groceries
+2024-08-17,Gift wrapping studio,449.19,Others
+2024-08-18,Coffee roastery cup,337.72,Food
+2024-08-18,Fiber broadband invoice,1204.03,Bills
+2024-08-19,Coffee roastery cup,338.64,Food
+2024-08-20,Bistro lunch set,658.72,Food
+2024-08-20,Sneaker store drop,3553.31,Shopping
+2024-08-21,Electronics webstore order,2875.58,Shopping
+2024-08-24,Bowling alley night,686.67,Entertainment
+2024-08-26,Fresh Mart weekly basket,1910.98,Groceries
+2024-08-27,Cloud kitchen order,409.61,Food
+2024-08-27,Electronics webstore order,5344.17,Shopping
+2024-08-27,Monthly salary credit - NovaTech Ltd,-62522.07,Income
+2024-08-27,Rideshare uberX trip,377.0,Travel
+2024-09-02,Lifestyle brand outlet,2045.58,Shopping
+2024-09-02,Mobile postpaid bill,697.83,Bills
+2024-09-05,Courier service fee,251.47,Others
+2024-09-06,Cloud kitchen order,516.17,Food
+2024-09-07,Intercity coach booking,1712.14,Travel
+2024-09-08,Bistro lunch set,663.78,Food
+2024-09-08,Domestic flight e-ticket,7451.12,Travel
+2024-09-09,Lifestyle brand outlet,3103.47,Shopping
+2024-09-10,Refund - electronics webstore order,-1902.84,Shopping
+2024-09-12,Dental clinic visit,1201.31,Health
+2024-09-12,Monthly salary credit - NovaTech Ltd,-61342.38,Income
+2024-09-12,Streaming bundle fee,690.56,Entertainment
+2024-09-14,Electronics webstore order,5156.89,Shopping
+2024-09-14,Fresh Mart weekly basket,1914.54,Groceries
+2024-09-14,Power utility bill,2023.54,Bills
+2024-09-15,Coffee roastery cup,297.19,Food
+2024-09-15,Gym membership charge,2059.63,Health
+2024-09-16,Apartment rent - Green Road flat,20348.77,Rent
+2024-09-16,Coffee roastery cup,366.7,Food
+2024-09-17,Sushi bar dinner,1770.45,Food
+2024-09-18,Sushi bar dinner,1626.99,Food
+2024-09-20,Bowling alley night,1099.34,Entertainment
+2024-09-21,Courier service fee,208.24,Others
+2024-09-22,Cloud kitchen order,500.82,Food
+2024-09-22,Sneaker store drop,3913.38,Shopping
+2024-09-23,Fresh Mart weekly basket,3436.89,Groceries
+2024-09-24,Fiber broadband invoice,1137.26,Bills
+2024-09-24,Organic green grocery,1759.08,Groceries
+2024-09-25,Intercity coach booking,1695.98,Travel
+2024-09-27,Domestic flight e-ticket,7023.94,Travel
+2024-10-01,Dental clinic visit,3362.9,Health
+2024-10-01,Gift wrapping studio,710.08,Others
+2024-10-02,Bowling alley night,1054.51,Entertainment
+2024-10-02,Power utility bill,1724.72,Bills
+2024-10-06,Cloud kitchen order,431.06,Food
+2024-10-06,Cloud kitchen order,568.36,Food
+2024-10-08,Lifestyle brand outlet,4270.69,Shopping
+2024-10-09,Fresh Mart weekly basket,1885.99,Groceries
+2024-10-10,Gift wrapping studio,343.3,Others
+2024-10-11,Bistro lunch set,821.09,Food
+2024-10-11,Rideshare uberX trip,421.91,Travel
+2024-10-11,Rideshare uberX trip,337.09,Travel
+2024-10-12,Power utility bill,1423.75,Bills
+2024-10-13,Mobile postpaid bill,804.73,Bills
+2024-10-15,Gym membership charge,1930.25,Health
+2024-10-17,Bistro lunch set,592.42,Food
+2024-10-17,Electronics webstore order,4017.99,Shopping
+2024-10-18,Fresh Mart weekly basket,2530.22,Groceries
+2024-10-19,Domestic flight e-ticket,8746.33,Travel
+2024-10-20,Cloud kitchen order,561.59,Food
+2024-10-20,Monthly salary credit - NovaTech Ltd,-59888.79,Income
+2024-10-21,Electronics webstore order,997.11,Shopping
+2024-10-22,Rideshare uberX trip,377.23,Travel
+2024-10-23,Bistro lunch set,505.05,Food
+2024-10-23,Bowling alley night,649.01,Entertainment
+2024-10-23,Coffee roastery cup,297.69,Food
+2024-10-23,Sneaker store drop,3591.98,Shopping
+2024-10-24,Bistro lunch set,504.56,Food
+2024-10-24,Intercity coach booking,1600.46,Travel
+2024-10-25,Cloud kitchen order,533.8,Food
+2024-10-26,Organic green grocery,789.69,Groceries
+2024-10-27,Apartment rent - Green Road flat,19501.39,Rent
+2024-10-28,Cloud kitchen order,460.53,Food
+2024-10-28,Organic green grocery,2013.13,Groceries
+2024-11-02,Bistro lunch set,443.15,Food
+2024-11-02,Lifestyle brand outlet,2414.48,Shopping
+2024-11-03,Coffee roastery cup,308.77,Food
+2024-11-03,Courier service fee,268.77,Others
+2024-11-04,Coffee roastery cup,244.35,Food
+2024-11-04,Monthly salary credit - NovaTech Ltd,-56440.08,Income
+2024-11-05,Bistro lunch set,535.42,Food
+2024-11-08,Organic green grocery,1435.84,Groceries
+2024-11-08,Sneaker store drop,6047.14,Shopping
+2024-11-09,Fresh Mart weekly basket,1763.33,Groceries
+2024-11-10,Dental clinic visit,3493.06,Health
+2024-11-11,Electronics webstore order,1388.88,Shopping
+2024-11-11,Sushi bar dinner,2140.77,Food
+2024-11-12,Power utility bill,2065.17,Bills
+2024-11-13,Bowling alley night,1242.11,Entertainment
+2024-11-14,Bistro lunch set,730.2,Food
+2024-11-14,Domestic flight e-ticket,5767.74,Travel
+2024-11-14,Organic green grocery,2045.4,Groceries
+2024-11-16,Rideshare uberX trip,286.69,Travel
+2024-11-17,Coffee roastery cup,350.59,Food
+2024-11-18,Apartment rent - Green Road flat,19034.83,Rent
+2024-11-19,Fiber broadband invoice,1114.73,Bills
+2024-11-21,Cloud kitchen order,687.3,Food
+2024-11-22,Domestic flight e-ticket,6197.78,Travel
+2024-11-23,Sushi bar dinner,1330.94,Food
+2024-11-25,Courier service fee,312.93,Others
+2024-11-26,Bowling alley night,1287.92,Entertainment
+2024-11-26,Rideshare uberX trip,436.56,Travel
+2024-11-27,Dental clinic visit,1691.25,Health
+2024-11-27,Power utility bill,1650.28,Bills
+2024-11-27,Sneaker store drop,5338.26,Shopping
+2024-11-28,Fiber broadband invoice,1204.54,Bills
+2024-12-01,Cloud kitchen order,299.46,Food
+2024-12-02,Cloud kitchen order,727.44,Food
+2024-12-02,Concert e-ticket,3023.85,Entertainment
+2024-12-03,Cloud kitchen order,727.44,Food
+2024-12-03,Coffee roastery cup,282.32,Food
+2024-12-03,Gym membership charge,2164.81,Health
+2024-12-04,Domestic flight e-ticket,6565.32,Travel
+2024-12-04,Electronics webstore order,2036.92,Shopping
+2024-12-05,Bistro lunch set,622.4,Food
+2024-12-05,Bistro lunch set,528.85,Food
+2024-12-05,Electronics webstore order,2671.0,Shopping
+2024-12-06,Bistro lunch set,586.22,Food
+2024-12-06,Cloud kitchen order,386.14,Food
+2024-12-06,Dental clinic visit,3786.56,Health
+2024-12-08,Electronics webstore order,3064.33,Shopping
+2024-12-08,Fresh Mart weekly basket,2341.77,Groceries
+2024-12-08,Gym membership charge,2124.88,Health
+2024-12-08,Monthly salary credit - NovaTech Ltd,-59996.17,Income
+2024-12-09,Apartment rent - Green Road flat,18498.11,Rent
+2024-12-10,Fresh Mart weekly basket,2912.44,Groceries
+2024-12-11,Domestic flight e-ticket,8891.15,Travel
+2024-12-11,Mobile postpaid bill,728.96,Bills
+2024-12-12,Coffee roastery cup,281.07,Food
+2024-12-13,Concert e-ticket,1875.18,Entertainment
+2024-12-13,Mobile postpaid bill,670.54,Bills
+2024-12-14,Sneaker store drop,4118.93,Shopping
+2024-12-17,Bistro lunch set,572.06,Food
+2024-12-17,Electronics webstore order,1573.05,Shopping
+2024-12-18,Gift wrapping studio,463.96,Others
+2024-12-19,Mobile postpaid bill,788.21,Bills
+2024-12-19,Rideshare uberX trip,419.48,Travel
+2024-12-20,Bowling alley night,617.28,Entertainment
+2024-12-21,Sneaker store drop,4544.76,Shopping
+2024-12-21,Sneaker store drop,4098.83,Shopping
+2024-12-22,Fresh Mart weekly basket,1588.43,Groceries
+2024-12-22,Refund - electronics webstore order,-1980.26,Shopping
+2024-12-22,Sneaker store drop,3103.84,Shopping
+2024-12-23,Coffee roastery cup,296.75,Food
+2024-12-23,Organic green grocery,957.93,Groceries
+2024-12-23,Rideshare uberX trip,520.19,Travel
+2024-12-26,Bistro lunch set,463.75,Food
+2024-12-26,Gift wrapping studio,706.95,Others
+2024-12-26,Streaming bundle fee,614.6,Entertainment
+2024-12-27,Bowling alley night,1104.26,Entertainment
+2024-12-27,Cloud kitchen order,490.87,Food
+2024-12-27,Coffee roastery cup,272.45,Food
+2024-12-27,Domestic flight e-ticket,7720.5,Travel
+2024-12-27,Organic green grocery,864.79,Groceries
+2024-12-28,Electronics webstore order,4813.45,Shopping
+2024-12-28,Mobile postpaid bill,739.45,Bills
+2025-01-01,Power utility bill,1491.66,Bills
+2025-01-03,Cloud kitchen order,476.61,Food
+2025-01-04,Sushi bar dinner,1359.9,Food
+2025-01-05,Organic green grocery,742.28,Groceries
+2025-01-05,Sushi bar dinner,1573.17,Food
+2025-01-06,Lifestyle brand outlet,2746.01,Shopping
+2025-01-08,Bowling alley night,928.95,Entertainment
+2025-01-09,Domestic flight e-ticket,7432.92,Travel
+2025-01-09,Gym membership charge,2149.91,Health
+2025-01-09,Rideshare uberX trip,412.27,Travel
+2025-01-11,Cloud kitchen order,415.79,Food
+2025-01-11,Sushi bar dinner,1068.78,Food
+2025-01-12,Apartment rent - Green Road flat,20590.73,Rent
+2025-01-12,Intercity coach booking,1300.81,Travel
+2025-01-12,Organic green grocery,904.65,Groceries
+2025-01-12,Power utility bill,1790.9,Bills
+2025-01-13,Electronics webstore order,3624.02,Shopping
+2025-01-14,Intercity coach booking,1266.57,Travel
+2025-01-14,Lifestyle brand outlet,3214.28,Shopping
+2025-01-14,Monthly salary credit - NovaTech Ltd,-59774.52,Income
+2025-01-15,Electronics webstore order,2166.09,Shopping
+2025-01-15,Streaming bundle fee,500.59,Entertainment
+2025-01-16,Domestic flight e-ticket,5537.98,Travel
+2025-01-16,Lifestyle brand outlet,1988.9,Shopping
+2025-01-16,Organic green grocery,1485.51,Groceries
+2025-01-16,Power utility bill,2114.44,Bills
+2025-01-17,Bistro lunch set,671.97,Food
+2025-01-20,Intercity coach booking,1712.06,Travel
+2025-01-21,Bistro lunch set,837.51,Food
+2025-01-22,Intercity coach booking,1749.47,Travel
+2025-01-23,Intercity coach booking,1613.26,Travel
+2025-01-23,Streaming bundle fee,624.16,Entertainment
+2025-01-24,Sushi bar dinner,2420.63,Food
+2025-01-25,Fresh Mart weekly basket,3172.17,Groceries
+2025-01-25,Gift wrapping studio,477.79,Others
+2025-01-26,Fresh Mart weekly basket,2697.03,Groceries
+2025-01-26,Gift wrapping studio,455.97,Others
+2025-02-02,Fiber broadband invoice,1303.9,Bills
+2025-02-02,Rideshare uberX trip,388.03,Travel
+2025-02-04,Fresh Mart weekly basket,2593.41,Groceries
+2025-02-04,Fresh Mart weekly basket,1341.23,Groceries
+2025-02-05,Coffee roastery cup,380.29,Food
+2025-02-05,Courier service fee,190.86,Others
+2025-02-05,Intercity coach booking,1481.2,Travel
+2025-02-05,Monthly salary credit - NovaTech Ltd,-60315.4,Income
+2025-02-05,Streaming bundle fee,513.09,Entertainment
+2025-02-07,Coffee roastery cup,307.63,Food
+2025-02-08,Intercity coach booking,1364.41,Travel
+2025-02-08,Mobile postpaid bill,659.95,Bills
+2025-02-09,Fiber broadband invoice,1371.12,Bills
+2025-02-09,Sushi bar dinner,2214.04,Food
+2025-02-10,Dental clinic visit,1273.1,Health
+2025-02-10,Lifestyle brand outlet,3143.64,Shopping
+2025-02-11,Coffee roastery cup,205.57,Food
+2025-02-11,Sushi bar dinner,1596.82,Food
+2025-02-12,Sneaker store drop,3721.99,Shopping
+2025-02-14,Coffee roastery cup,317.99,Food
+2025-02-14,Fresh Mart weekly basket,1972.3,Groceries
+2025-02-14,Lifestyle brand outlet,2789.01,Shopping
+2025-02-14,Sushi bar dinner,2045.6,Food
+2025-02-16,Domestic flight e-ticket,6576.21,Travel
+2025-02-18,Concert e-ticket,2315.06,Entertainment
+2025-02-20,Organic green grocery,1218.23,Groceries
+2025-02-22,Bistro lunch set,443.79,Food
+2025-02-22,Sushi bar dinner,1566.85,Food
+2025-02-23,Courier service fee,174.04,Others
+2025-02-23,Rideshare uberX trip,487.06,Travel
+2025-02-24,Bistro lunch set,728.2,Food
+2025-02-25,Bowling alley night,862.21,Entertainment
+2025-02-26,Dental clinic visit,1823.63,Health
+2025-02-28,Apartment rent - Green Road flat,20080.85,Rent
+2025-03-01,Apartment rent - Green Road flat,19562.79,Rent
+2025-03-02,Bowling alley night,683.32,Entertainment
+2025-03-02,Cloud kitchen order,681.27,Food
+2025-03-02,Coffee roastery cup,216.48,Food
+2025-03-03,Rideshare uberX trip,423.69,Travel
+2025-03-05,Bistro lunch set,656.26,Food
+2025-03-06,Electronics webstore order,4188.33,Shopping
+2025-03-06,Electronics webstore order,3745.3,Shopping
+2025-03-06,Sneaker store drop,3102.33,Shopping
+2025-03-06,Sushi bar dinner,1657.02,Food
+2025-03-08,Bistro lunch set,723.17,Food
+2025-03-08,Cloud kitchen order,360.25,Food
+2025-03-08,Fiber broadband invoice,1339.46,Bills
+2025-03-08,Intercity coach booking,1465.93,Travel
+2025-03-08,Rideshare uberX trip,356.82,Travel
+2025-03-09,Intercity coach booking,1436.66,Travel
+2025-03-09,Rideshare uberX trip,459.18,Travel
+2025-03-10,Cloud kitchen order,680.38,Food
+2025-03-10,Concert e-ticket,1972.85,Entertainment
+2025-03-10,Fresh Mart weekly basket,2327.42,Groceries
+2025-03-11,Coffee roastery cup,319.57,Food
+2025-03-14,Sneaker store drop,3989.2,Shopping
+2025-03-15,Courier service fee,166.25,Others
+2025-03-16,Coffee roastery cup,265.54,Food
+2025-03-16,Gift wrapping studio,370.18,Others
+2025-03-18,Courier service fee,129.88,Others
+2025-03-18,Mobile postpaid bill,526.29,Bills
+2025-03-20,Fresh Mart weekly basket,2496.89,Groceries
+2025-03-22,Monthly salary credit - NovaTech Ltd,-57723.22,Income
+2025-03-23,Bistro lunch set,599.3,Food
+2025-03-23,Fiber broadband invoice,1320.16,Bills
+2025-03-23,Streaming bundle fee,590.49,Entertainment
+2025-03-25,Sushi bar dinner,1508.77,Food
+2025-03-26,Electronics webstore order (flagship),162500.0,Shopping
+2025-03-26,Fresh Mart weekly basket,2847.48,Groceries
+2025-03-27,Coffee roastery cup,412.54,Food
+2025-03-28,Dental clinic visit,1699.95,Health
+2025-03-28,Gym membership charge,2214.67,Health
+2025-03-28,Sushi bar dinner,1690.22,Food
+2025-04-01,Lifestyle brand outlet,3392.24,Shopping
+2025-04-02,Bistro lunch set,581.63,Food
+2025-04-02,Rideshare uberX trip,449.03,Travel
+2025-04-03,Fresh Mart weekly basket,2781.44,Groceries
+2025-04-04,Sneaker store drop,5574.67,Shopping
+2025-04-05,Sushi bar dinner,1818.63,Food
+2025-04-06,Apartment rent - Green Road flat,20322.88,Rent
+2025-04-06,Dental clinic visit,2831.8,Health
+2025-04-06,Rideshare uberX trip,357.39,Travel
+2025-04-06,Streaming bundle fee,469.99,Entertainment
+2025-04-07,Domestic flight e-ticket,7410.69,Travel
+2025-04-08,Courier service fee,162.72,Others
+2025-04-08,Fiber broadband invoice,1103.11,Bills
+2025-04-12,Electronics webstore order,5034.16,Shopping
+2025-04-12,Gym membership charge,1842.63,Health
+2025-04-13,Rideshare uberX trip,489.45,Travel
+2025-04-13,Sushi bar dinner,1194.79,Food
+2025-04-14,Cloud kitchen order,537.34,Food
+2025-04-16,Coffee roastery cup,413.3,Food
+2025-04-16,Electronics webstore order,5163.29,Shopping
+2025-04-18,Coffee roastery cup,270.72,Food
+2025-04-19,Intercity coach booking,1267.72,Travel
+2025-04-19,Streaming bundle fee,511.21,Entertainment
+2025-04-19,Sushi bar dinner,1989.33,Food
+2025-04-20,Bistro lunch set,736.44,Food
+2025-04-20,Power utility bill,1570.12,Bills
+2025-04-21,Gift wrapping studio,687.64,Others
+2025-04-21,Mobile postpaid bill,708.64,Bills
+2025-04-21,Organic green grocery,1626.12,Groceries
+2025-04-22,Fiber broadband invoice,1244.02,Bills
+2025-04-22,Fresh Mart weekly basket,2310.16,Groceries
+2025-04-22,Lifestyle brand outlet,3872.22,Shopping
+2025-04-23,Bistro lunch set,550.06,Food
+2025-04-23,Intercity coach booking,1588.05,Travel
+2025-04-23,Streaming bundle fee,449.58,Entertainment
+2025-04-26,Monthly salary credit - NovaTech Ltd,-67058.62,Income
+2025-04-27,Sushi bar dinner,1353.74,Food
+2025-05-02,Cloud kitchen order,501.78,Food
+2025-05-03,Domestic flight e-ticket,7357.93,Travel
+2025-05-05,Rideshare uberX trip,203.54,Travel
+2025-05-06,Sneaker store drop,4956.04,Shopping
+2025-05-07,Sneaker store drop,4745.32,Shopping
+2025-05-08,Bistro lunch set,542.45,Food
+2025-05-08,Bistro lunch set,423.72,Food
+2025-05-08,Cloud kitchen order,596.0,Food
+2025-05-08,Streaming bundle fee,628.87,Entertainment
+2025-05-08,Sushi bar dinner,1044.84,Food
+2025-05-09,Bistro lunch set,547.18,Food
+2025-05-09,Sushi bar dinner,1300.89,Food
+2025-05-11,Apartment rent - Green Road flat,20064.22,Rent
+2025-05-12,Fiber broadband invoice,1265.66,Bills
+2025-05-12,Organic green grocery,1070.94,Groceries
+2025-05-13,Bistro lunch set,653.15,Food
+2025-05-13,Courier service fee,286.43,Others
+2025-05-14,Rideshare uberX trip,371.41,Travel
+2025-05-15,Lifestyle brand outlet,3476.01,Shopping
+2025-05-15,Power utility bill,2251.68,Bills
+2025-05-16,Gym membership charge,1778.68,Health
+2025-05-17,Monthly salary credit - NovaTech Ltd,-57255.63,Income
+2025-05-19,Bistro lunch set,616.67,Food
+2025-05-20,Domestic flight e-ticket,9041.98,Travel
+2025-05-20,Organic green grocery,1625.53,Groceries
+2025-05-20,Power utility bill,2133.67,Bills
+2025-05-20,Sushi bar dinner,1568.41,Food
+2025-05-23,Lifestyle brand outlet,4213.15,Shopping
+2025-05-24,Coffee roastery cup,330.71,Food
+2025-05-25,Domestic flight e-ticket,7190.66,Travel
+2025-05-25,Organic green grocery,1367.54,Groceries
+2025-05-26,Bowling alley night,832.89,Entertainment
+2025-05-27,Bowling alley night,939.68,Entertainment
+2025-05-27,Mobile postpaid bill,682.58,Bills
+2025-05-28,Courier service fee,209.99,Others
+2025-06-01,Intercity coach booking,1461.17,Travel
+2025-06-01,Sushi bar dinner,1666.36,Food
+2025-06-02,Coffee roastery cup,396.84,Food
+2025-06-02,Gym membership charge,1777.68,Health
+2025-06-02,Sushi bar dinner,1666.36,Food
+2025-06-03,Organic green grocery,733.9,Groceries
+2025-06-03,Power utility bill,1578.24,Bills
+2025-06-04,Domestic flight e-ticket,8961.81,Travel
+2025-06-05,Sushi bar dinner,1502.65,Food
+2025-06-06,Apartment rent - Green Road flat,20734.51,Rent
+2025-06-07,Electronics webstore order,5387.47,Shopping
+2025-06-07,Rideshare uberX trip,250.01,Travel
+2025-06-08,Domestic flight e-ticket,4970.81,Travel
+2025-06-08,Electronics webstore order,2765.23,Shopping
+2025-06-08,Power utility bill,1654.63,Bills
+2025-06-11,Coffee roastery cup,363.08,Food
+2025-06-12,Bowling alley night,1129.1,Entertainment
+2025-06-12,Sushi bar dinner,1942.76,Food
+2025-06-14,Rideshare uberX trip,382.16,Travel
+2025-06-15,Bistro lunch set,636.8,Food
+2025-06-15,Coffee roastery cup,279.65,Food
+2025-06-15,Organic green grocery,1607.17,Groceries
+2025-06-17,Concert e-ticket,3285.57,Entertainment
+2025-06-17,Courier service fee,187.24,Others
+2025-06-17,Domestic flight e-ticket,5833.56,Travel
+2025-06-17,Electronics webstore order,3778.51,Shopping
+2025-06-17,Gym membership charge,1994.76,Health
+2025-06-18,Courier service fee,293.07,Others
+2025-06-18,Refund - electronics webstore order,-1779.7,Shopping
+2025-06-19,Fresh Mart weekly basket,1403.93,Groceries
+2025-06-19,Sushi bar dinner,1727.08,Food
+2025-06-20,Cloud kitchen order,459.36,Food
+2025-06-20,Domestic flight e-ticket,5883.53,Travel
+2025-06-20,Streaming bundle fee,474.09,Entertainment
+2025-06-21,Cloud kitchen order,564.25,Food
+2025-06-22,Cloud kitchen order,407.5,Food
+2025-06-24,Monthly salary credit - NovaTech Ltd,-57473.18,Income
+2025-06-26,Bistro lunch set,392.61,Food
+2025-06-26,Lifestyle brand outlet,2845.66,Shopping
+2025-06-26,Organic green grocery,1234.65,Groceries
+2025-06-26,Sneaker store drop,3965.54,Shopping
+2025-06-27,Fiber broadband invoice,1177.26,Bills
+2025-06-27,Organic green grocery,1828.49,Groceries
+2025-07-01,Courier service fee,252.54,Others
+2025-07-02,Coffee roastery cup,378.66,Food
+2025-07-02,Concert e-ticket,2549.99,Entertainment
+2025-07-02,Organic green grocery,1694.92,Groceries
+2025-07-02,Sneaker store drop,4672.54,Shopping
+2025-07-04,Courier service fee,71.57,Others
+2025-07-04,Fresh Mart weekly basket,3222.04,Groceries
+2025-07-04,Organic green grocery,878.75,Groceries
+2025-07-04,Sushi bar dinner,1707.75,Food
+2025-07-05,Cloud kitchen order,405.75,Food
+2025-07-06,Bowling alley night,883.61,Entertainment
+2025-07-06,Cloud kitchen order,578.39,Food
+2025-07-10,Bistro lunch set,482.36,Food
+2025-07-10,Cloud kitchen order,589.01,Food
+2025-07-11,Monthly salary credit - NovaTech Ltd,-65667.19,Income
+2025-07-11,Sneaker store drop,4148.39,Shopping
+2025-07-11,Sushi bar dinner,1246.06,Food
+2025-07-12,Coffee roastery cup,263.9,Food
+2025-07-12,Fiber broadband invoice,1205.3,Bills
+2025-07-14,Concert e-ticket,3623.51,Entertainment
+2025-07-15,Sushi bar dinner,1225.24,Food
+2025-07-19,Domestic flight e-ticket,6730.48,Travel
+2025-07-19,Intercity coach booking,1751.41,Travel
+2025-07-20,Power utility bill,1839.77,Bills
+2025-07-22,Apartment rent - Green Road flat,20226.72,Rent
+2025-07-23,Cloud kitchen order,560.24,Food
+2025-07-23,Gym membership charge,1980.53,Health
+2025-07-23,Lifestyle brand outlet,3933.2,Shopping
+2025-07-24,Rideshare uberX trip,349.38,Travel
+2025-07-24,Sushi bar dinner,1503.61,Food
+2025-07-26,Domestic flight e-ticket,8327.24,Travel
+2025-07-27,Sneaker store drop,3146.5,Shopping
+2025-07-27,Sushi bar dinner,2225.45,Food
+2025-07-28,Coffee roastery cup,317.4,Food
+2025-07-28,Fiber broadband invoice,1162.51,Bills
+2025-07-28,Fresh Mart weekly basket,2289.92,Groceries
+2025-08-02,Coffee roastery cup,307.92,Food
+2025-08-02,Fiber broadband invoice,1246.61,Bills
+2025-08-02,Gym membership charge,1780.91,Health
+2025-08-03,Intercity coach booking (flagship),39600.0,Travel
+2025-08-04,Apartment rent - Green Road flat,19654.71,Rent
+2025-08-04,Coffee roastery cup,288.57,Food
+2025-08-04,Power utility bill,1831.93,Bills
+2025-08-04,Rideshare uberX trip,623.04,Travel
+2025-08-05,Bistro lunch set,782.32,Food
+2025-08-05,Monthly salary credit - NovaTech Ltd,-65811.56,Income
+2025-08-06,Fresh Mart weekly basket,2248.69,Groceries
+2025-08-06,Rideshare uberX trip,302.42,Travel
+2025-08-07,Electronics webstore order,6160.35,Shopping
+2025-08-07,Gym membership charge,1802.43,Health
+2025-08-08,Cloud kitchen order,440.79,Food
+2025-08-09,Fresh Mart weekly basket,2178.05,Groceries
+2025-08-10,Coffee roastery cup,342.64,Food
+2025-08-11,Bistro lunch set,586.67,Food
+2025-08-14,Fresh Mart weekly basket,1931.07,Groceries
+2025-08-15,Concert e-ticket,2459.96,Entertainment
+2025-08-17,Coffee roastery cup,339.1,Food
+2025-08-17,Intercity coach booking,917.8,Travel
+2025-08-19,Domestic flight e-ticket,7709.44,Travel
+2025-08-20,Coffee roastery cup,279.58,Food
+2025-08-22,Bowling alley night,888.03,Entertainment
+2025-08-22,Domestic flight e-ticket,8719.93,Travel
+2025-08-23,Coffee roastery cup,378.97,Food
+2025-08-23,Courier service fee,171.06,Others
+2025-08-23,Streaming bundle fee,511.16,Entertainment
+2025-08-24,Electronics webstore order,1559.85,Shopping
+2025-08-25,Intercity coach booking,1597.33,Travel
+2025-08-25,Sneaker store drop,5805.82,Shopping
+2025-08-26,Mobile postpaid bill,449.08,Bills
+2025-08-26,Organic green grocery,1138.84,Groceries
+2025-08-27,Sneaker store drop,5267.35,Shopping
+2025-08-28,Gift wrapping studio,330.53,Others
+2025-09-01,Cloud kitchen order,523.01,Food
+2025-09-03,Sneaker store drop,5315.51,Shopping
+2025-09-04,Cloud kitchen order,715.96,Food
+2025-09-05,Organic green grocery,1404.46,Groceries
+2025-09-06,Dental clinic visit,3173.1,Health
+2025-09-06,Domestic flight e-ticket,7043.86,Travel
+2025-09-07,Bistro lunch set,609.86,Food
+2025-09-10,Concert e-ticket,2868.79,Entertainment
+2025-09-10,Concert e-ticket,1639.26,Entertainment
+2025-09-12,Organic green grocery,1611.58,Groceries
+2025-09-14,Apartment rent - Green Road flat,18712.19,Rent
+2025-09-14,Fresh Mart weekly basket,2438.57,Groceries
+2025-09-15,Organic green grocery,1626.19,Groceries
+2025-09-18,Domestic flight e-ticket,5437.61,Travel
+2025-09-18,Lifestyle brand outlet,2172.08,Shopping
+2025-09-19,Coffee roastery cup,253.31,Food
+2025-09-19,Lifestyle brand outlet,3444.89,Shopping
+2025-09-20,Intercity coach booking,1958.02,Travel
+2025-09-20,Sushi bar dinner,2268.73,Food
+2025-09-21,Fiber broadband invoice,1334.21,Bills
+2025-09-21,Gift wrapping studio,836.88,Others
+2025-09-21,Monthly salary credit - NovaTech Ltd,-63321.04,Income
+2025-09-21,Rideshare uberX trip,452.19,Travel
+2025-09-21,Sushi bar dinner,2350.01,Food
+2025-09-22,Concert e-ticket,2818.72,Entertainment
+2025-09-22,Courier service fee,240.04,Others
+2025-09-23,Dental clinic visit,2645.12,Health
+2025-09-23,Gift wrapping studio,631.2,Others
+2025-09-24,Cloud kitchen order,681.57,Food
+2025-09-24,Fiber broadband invoice,1134.11,Bills
+2025-09-25,Domestic flight e-ticket,7137.53,Travel
+2025-09-25,Electronics webstore order,3190.19,Shopping
+2025-09-26,Cloud kitchen order,578.46,Food
+2025-09-26,Sushi bar dinner,2003.2,Food
+2025-09-28,Rideshare uberX trip,381.45,Travel
+2025-10-02,Rideshare uberX trip,408.45,Travel
+2025-10-03,Sushi bar dinner,1650.82,Food
+2025-10-04,Bistro lunch set,643.36,Food
+2025-10-04,Sushi bar dinner,2029.85,Food
+2025-10-08,Cloud kitchen order,478.98,Food
+2025-10-08,Courier service fee,198.45,Others
+2025-10-09,Intercity coach booking,900.27,Travel
+2025-10-10,Bistro lunch set,559.26,Food
+2025-10-11,Organic green grocery,1467.63,Groceries
+2025-10-12,Monthly salary credit - NovaTech Ltd,-58150.37,Income
+2025-10-12,Sneaker store drop,4069.48,Shopping
+2025-10-13,Coffee roastery cup,336.04,Food
+2025-10-13,Power utility bill,1296.37,Bills
+2025-10-14,Fiber broadband invoice,1186.77,Bills
+2025-10-14,Sushi bar dinner,1475.49,Food
+2025-10-15,Coffee roastery cup,271.66,Food
+2025-10-16,Bistro lunch set,525.03,Food
+2025-10-16,Dental clinic visit,1212.21,Health
+2025-10-17,Gift wrapping studio,645.95,Others
+2025-10-17,Intercity coach booking,1445.77,Travel
+2025-10-18,Electronics webstore order,4238.93,Shopping
+2025-10-19,Bowling alley night,775.86,Entertainment
+2025-10-19,Cloud kitchen order (flagship),28000.0,Food
+2025-10-20,Apartment rent - Green Road flat,20170.24,Rent
+2025-10-20,Electronics webstore order,2902.59,Shopping
+2025-10-20,Fresh Mart weekly basket,2263.25,Groceries
+2025-10-20,Streaming bundle fee,518.21,Entertainment
+2025-10-23,Gym membership charge,1743.66,Health
+2025-10-23,Mobile postpaid bill,665.76,Bills
+2025-10-24,Coffee roastery cup,395.41,Food
+2025-10-25,Cloud kitchen order,356.69,Food
+2025-10-26,Streaming bundle fee,583.1,Entertainment
+2025-10-27,Cloud kitchen order,398.07,Food
+2025-10-27,Cloud kitchen order,473.53,Food
+2025-10-27,Domestic flight e-ticket,5107.37,Travel
+2025-10-27,Fresh Mart weekly basket,2639.13,Groceries
+2025-10-27,Organic green grocery,1437.69,Groceries
+2025-10-28,Cloud kitchen order,398.07,Food
+2025-11-01,Fresh Mart weekly basket,2527.81,Groceries
+2025-11-02,Cloud kitchen order,395.18,Food
+2025-11-02,Courier service fee,161.07,Others
+2025-11-02,Fiber broadband invoice,1173.68,Bills
+2025-11-02,Rideshare uberX trip,217.82,Travel
+2025-11-05,Fiber broadband invoice,1073.53,Bills
+2025-11-06,Coffee roastery cup,195.4,Food
+2025-11-07,Sushi bar dinner,2405.48,Food
+2025-11-08,Coffee roastery cup,270.49,Food
+2025-11-09,Apartment rent - Green Road flat,19680.56,Rent
+2025-11-09,Streaming bundle fee,607.78,Entertainment
+2025-11-10,Sneaker store drop,3762.42,Shopping
+2025-11-11,Power utility bill,1808.18,Bills
+2025-11-12,Intercity coach booking,1259.38,Travel
+2025-11-12,Monthly salary credit - NovaTech Ltd,-60783.0,Income
+2025-11-12,Sushi bar dinner,1440.52,Food
+2025-11-13,Cloud kitchen order,367.33,Food
+2025-11-13,Fresh Mart weekly basket,2591.11,Groceries
+2025-11-13,Fresh Mart weekly basket,2505.9,Groceries
+2025-11-13,Gift wrapping studio,377.24,Others
+2025-11-14,Sushi bar dinner,2035.33,Food
+2025-11-15,Concert e-ticket,1880.54,Entertainment
+2025-11-15,Sneaker store drop,3196.21,Shopping
+2025-11-18,Cloud kitchen order,707.27,Food
+2025-11-20,Rideshare uberX trip,529.75,Travel
+2025-11-20,Sneaker store drop,3640.38,Shopping
+2025-11-22,Dental clinic visit,3161.43,Health
+2025-11-22,Organic green grocery,1147.48,Groceries
+2025-11-24,Intercity coach booking,1683.55,Travel
+2025-11-24,Intercity coach booking,1401.88,Travel
+2025-11-25,Bistro lunch set,778.12,Food
+2025-11-26,Domestic flight e-ticket,6380.28,Travel
+2025-11-28,Electronics webstore order,4574.79,Shopping
+2025-11-28,Gym membership charge,2136.54,Health
+2025-11-28,Lifestyle brand outlet,3870.67,Shopping
+2025-11-29,Electronics webstore order,4574.79,Shopping
+2025-12-01,Concert e-ticket,2623.09,Entertainment
+2025-12-01,Intercity coach booking,1721.95,Travel
+2025-12-02,Intercity coach booking,1554.77,Travel
+2025-12-02,Mobile postpaid bill,714.83,Bills
+2025-12-03,Sneaker store drop,4010.54,Shopping
+2025-12-03,Sushi bar dinner,1266.81,Food
+2025-12-04,Fresh Mart weekly basket,2853.07,Groceries
+2025-12-04,Sushi bar dinner,1824.51,Food
+2025-12-05,Intercity coach booking,1814.34,Travel
+2025-12-06,Gift wrapping studio,665.56,Others
+2025-12-06,Sneaker store drop,3169.55,Shopping
+2025-12-08,Coffee roastery cup,217.91,Food
+2025-12-08,Gift wrapping studio,595.9,Others
+2025-12-09,Electronics webstore order,5418.62,Shopping
+2025-12-10,Mobile postpaid bill,459.37,Bills
+2025-12-12,Cloud kitchen order,366.99,Food
+2025-12-12,Gym membership charge,1942.04,Health
+2025-12-12,Monthly salary credit - NovaTech Ltd,-65898.08,Income
+2025-12-12,Organic green grocery,1739.88,Groceries
+2025-12-13,Electronics webstore order,4384.71,Shopping
+2025-12-14,Domestic flight e-ticket,7237.22,Travel
+2025-12-15,Electronics webstore order,1289.22,Shopping
+2025-12-16,Bowling alley night,639.2,Entertainment
+2025-12-16,Sushi bar dinner,1071.98,Food
+2025-12-17,Rideshare uberX trip,360.68,Travel
+2025-12-17,Streaming bundle fee,507.46,Entertainment
+2025-12-18,Apartment rent - Green Road flat,19248.51,Rent
+2025-12-18,Power utility bill,1994.54,Bills
+2025-12-18,Sushi bar dinner,1328.9,Food
+2025-12-19,Domestic flight e-ticket,7116.87,Travel
+2025-12-19,Sneaker store drop,5984.47,Shopping
+2025-12-19,Streaming bundle fee,630.86,Entertainment
+2025-12-21,Bowling alley night,618.53,Entertainment
+2025-12-22,Bistro lunch set,695.08,Food
+2025-12-22,Fresh Mart weekly basket,3089.56,Groceries
+2025-12-22,Fresh Mart weekly basket,3323.36,Groceries
+2025-12-23,Lifestyle brand outlet,2014.55,Shopping
+2025-12-23,Rideshare uberX trip,591.36,Travel
+2025-12-23,Sneaker store drop,6435.29,Shopping
+2025-12-24,Dental clinic visit,1849.83,Health
+2025-12-26,Cloud kitchen order,657.42,Food
+2025-12-27,Rideshare uberX trip,242.42,Travel
+2025-12-28,Bistro lunch set,650.89,Food
+2025-12-28,Electronics webstore order,2733.98,Shopping

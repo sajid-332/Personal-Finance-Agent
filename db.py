@@ -1,12 +1,21 @@
 """SQLite persistence layer for the Personal Finance Agent.
 
-All state lives in ``data/finance.db`` across four tables: transactions,
-corrections (user feedback), budgets and agent_logs. Every helper opens a
-short-lived connection and accepts an optional ``db_path`` so tests can run
-against a temporary database.
+State lives in ``data/finance.db`` (override the location with the
+``FINANCE_AGENT_DB_PATH`` environment variable) across six tables:
+transactions, import_batches, corrections, budgets, agent_logs.
+
+Every helper opens a short-lived connection and accepts an optional
+``db_path`` so tests can run against a temporary database. Tools and the
+agent normally omit ``db_path``; tests then redirect *all* of them at once
+with :func:`use_db`, so a test run can never touch the user's database.
+
+Amount sign convention: ``amount > 0`` is money out (expense), ``amount < 0``
+is money in (salary credit or refund).
 """
 from __future__ import annotations
 
+import contextvars
+import hashlib
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
@@ -16,20 +25,32 @@ from config import DB_PATH
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS transactions (
-    id           INTEGER PRIMARY KEY AUTOINCREMENT,
-    date         TEXT    NOT NULL,
-    description  TEXT    NOT NULL,
-    amount       REAL    NOT NULL,
-    category     TEXT,
-    confidence   REAL,
-    is_confirmed INTEGER NOT NULL DEFAULT 0
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    date            TEXT    NOT NULL,
+    description     TEXT    NOT NULL,
+    amount          REAL    NOT NULL,
+    category        TEXT,
+    confidence      REAL,
+    is_confirmed    INTEGER NOT NULL DEFAULT 0,
+    import_batch_id INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS import_batches (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    fingerprint   TEXT    NOT NULL UNIQUE,
+    filename      TEXT,
+    row_count     INTEGER NOT NULL,
+    rows_inserted INTEGER NOT NULL,
+    rows_skipped  INTEGER NOT NULL,
+    imported_at   TEXT    DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS corrections (
     id               INTEGER PRIMARY KEY AUTOINCREMENT,
     description      TEXT NOT NULL,
     correct_category TEXT NOT NULL,
-    date             TEXT
+    date             TEXT,
+    transaction_id   INTEGER
 );
 
 CREATE TABLE IF NOT EXISTS budgets (
@@ -47,12 +68,44 @@ CREATE TABLE IF NOT EXISTS agent_logs (
 );
 """
 
+# Columns added after the first release; older databases get them via a
+# purely additive ALTER TABLE (no row is ever modified or removed).
+_ADDED_COLUMNS = {
+    "transactions": {"import_batch_id": "INTEGER"},
+    "corrections": {"transaction_id": "INTEGER"},
+}
+
+# --- active-database override (tests / headless runs) ----------------------------
+
+_ACTIVE_DB: contextvars.ContextVar[Path | None] = contextvars.ContextVar(
+    "finance_active_db", default=None
+)
+
+
+def set_active_db(path: Path | str | None):
+    """Redirect every ``db_path=None`` call to ``path``. Returns a reset token."""
+    return _ACTIVE_DB.set(Path(path) if path else None)
+
+
+def reset_active_db(token) -> None:
+    _ACTIVE_DB.reset(token)
+
+
+@contextmanager
+def use_db(path: Path | str) -> Iterator[Path]:
+    """Context manager: all implicit DB access inside the block hits ``path``."""
+    token = set_active_db(path)
+    try:
+        yield Path(path)
+    finally:
+        reset_active_db(token)
+
 
 def connect(db_path: Path | str | None = None) -> sqlite3.Connection:
     """Open a connection with dict-style row access."""
-    path = Path(db_path) if db_path else DB_PATH
-    path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(path))
+    resolved = Path(db_path) if db_path else (_ACTIVE_DB.get() or DB_PATH)
+    resolved.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(resolved))
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -69,24 +122,67 @@ def open_db(db_path: Path | str | None = None) -> Iterator[sqlite3.Connection]:
 
 
 def init_db(db_path: Path | str | None = None) -> None:
-    """Create all tables if they do not exist yet."""
+    """Create all tables if they do not exist yet and add missing columns.
+
+    Schema changes are additive only (new tables / new nullable columns);
+    no existing row is ever rewritten, so re-running on an existing database
+    is safe.
+    """
     with open_db(db_path) as conn:
         conn.executescript(SCHEMA)
+        _add_missing_columns(conn)
+
+
+def _table_columns(conn: sqlite3.Connection, table: str) -> set[str]:
+    """Column names of a table (works on databases created by any release)."""
+    return {row["name"] for row in conn.execute(f"PRAGMA table_info({table})")}
+
+
+def _add_missing_columns(conn: sqlite3.Connection) -> None:
+    """ALTER TABLE for columns added after the first release (idempotent)."""
+    for table, columns in _ADDED_COLUMNS.items():
+        existing = _table_columns(conn, table)
+        if not existing:
+            continue
+        for column, decl in columns.items():
+            if column not in existing:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {decl}")
 
 
 # --- transactions -------------------------------------------------------------
 
 
-def insert_transactions(rows: Sequence[dict], db_path: Path | str | None = None) -> int:
-    """Insert raw transactions (category is filled later by the classifier)."""
-    payload = [
-        (str(r["date"]), str(r["description"]), float(r["amount"]))
-        for r in rows
-    ]
+def insert_transactions(
+    rows: Sequence[dict],
+    db_path: Path | str | None = None,
+    import_batch_id: int | None = None,
+) -> int:
+    """Insert raw transactions (category is filled later by the classifier).
+
+    Rows may carry an explicit ``category`` (labelled CSVs, fixtures); when
+    absent the category is stored as NULL for the classifier. Prefer
+    :func:`tools.importer.import_rows` for anything a user uploads - it is
+    idempotent, while this helper always appends.
+    """
+    with_category = any("category" in r and r["category"] is not None for r in rows)
     with open_db(db_path) as conn:
+        has_batch_column = "import_batch_id" in _table_columns(conn, "transactions")
+        payload = []
+        for r in rows:
+            base = [str(r["date"]), str(r["description"]), float(r["amount"])]
+            if with_category:
+                base.append(r.get("category"))
+            if import_batch_id is not None and has_batch_column:
+                base.append(int(import_batch_id))
+            payload.append(tuple(base))
+        if not payload:
+            return 0
+        columns = "date, description, amount" + (", category" if with_category else "")
+        if import_batch_id is not None and has_batch_column:
+            columns += ", import_batch_id"
+        placeholders = ", ".join("?" for _ in payload[0])
         conn.executemany(
-            "INSERT INTO transactions (date, description, amount) VALUES (?, ?, ?)",
-            payload,
+            f"INSERT INTO transactions ({columns}) VALUES ({placeholders})", payload
         )
     return len(payload)
 
@@ -117,7 +213,11 @@ def fetch_transactions(
 
 
 def fetch_uncategorized(db_path: Path | str | None = None) -> list[dict]:
-    """Rows still waiting for a category prediction."""
+    """Rows still waiting for a category prediction.
+
+    Rows the user has manually confirmed (``is_confirmed = 1``) are never
+    returned, so a re-categorization run cannot overwrite them.
+    """
     with open_db(db_path) as conn:
         rows = conn.execute(
             "SELECT id, date, description, amount FROM transactions "
@@ -154,6 +254,76 @@ def count_transactions(db_path: Path | str | None = None) -> int:
         return int(conn.execute("SELECT COUNT(*) FROM transactions").fetchone()[0])
 
 
+def transaction_key_counts(
+    keys: Sequence[tuple[str, str, float]], db_path: Path | str | None = None
+) -> dict[tuple[str, str, float], int]:
+    """How many stored transactions match each (date, description, amount) key."""
+    counts: dict[tuple[str, str, float], int] = {k: 0 for k in keys}
+    if not keys:
+        return counts
+    with open_db(db_path) as conn:
+        for date, description, amount in set(keys):
+            row = conn.execute(
+                "SELECT COUNT(*) FROM transactions "
+                "WHERE date = ? AND description = ? AND ROUND(amount, 2) = ?",
+                (date, description, round(float(amount), 2)),
+            ).fetchone()
+            counts[(date, description, round(float(amount), 2))] = int(row[0])
+    return counts
+
+
+# --- import batches ------------------------------------------------------------
+
+
+def compute_fingerprint(rows: Sequence[dict]) -> str:
+    """Stable SHA-256 over the normalized (date, description, amount) rows.
+
+    Row order is preserved: the same file always yields the same
+    fingerprint, so re-uploading it is detected even if the filename differs.
+    """
+    canon = "\n".join(
+        f"{str(r['date']).strip()}|{str(r['description']).strip()}|{round(float(r['amount']), 2):.2f}"
+        for r in rows
+    )
+    return hashlib.sha256(canon.encode("utf-8")).hexdigest()
+
+
+def fingerprint_seen(fingerprint: str, db_path: Path | str | None = None) -> bool:
+    with open_db(db_path) as conn:
+        row = conn.execute(
+            "SELECT 1 FROM import_batches WHERE fingerprint = ?", (fingerprint,)
+        ).fetchone()
+    return row is not None
+
+
+def record_import_batch(
+    fingerprint: str,
+    filename: str | None,
+    row_count: int,
+    rows_inserted: int,
+    rows_skipped: int,
+    db_path: Path | str | None = None,
+) -> int:
+    """Store one completed import; returns its batch id."""
+    with open_db(db_path) as conn:
+        cursor = conn.execute(
+            "INSERT INTO import_batches (fingerprint, filename, row_count, rows_inserted, "
+            "rows_skipped) VALUES (?, ?, ?, ?, ?)",
+            (fingerprint, filename, int(row_count), int(rows_inserted), int(rows_skipped)),
+        )
+        return int(cursor.lastrowid)
+
+
+def fetch_import_batches(limit: int = 20, db_path: Path | str | None = None) -> list[dict]:
+    with open_db(db_path) as conn:
+        rows = conn.execute(
+            "SELECT id, fingerprint, filename, row_count, rows_inserted, rows_skipped, "
+            "imported_at FROM import_batches ORDER BY id DESC LIMIT ?",
+            (int(limit),),
+        ).fetchall()
+    return [dict(row) for row in rows]
+
+
 # --- corrections --------------------------------------------------------------
 
 
@@ -161,20 +331,69 @@ def save_correction(
     description: str,
     correct_category: str,
     date: str | None = None,
+    transaction_id: int | None = None,
     db_path: Path | str | None = None,
 ) -> None:
-    """Persist a user correction so the categorizer can learn from it."""
+    """Persist a user correction so the categorizer can learn from it.
+
+    Corrections are append-only history. Attach ``transaction_id`` when the
+    correction is about a specific stored row; the active-label query in
+    :func:`fetch_active_corrections` then groups by transaction first and by
+    normalized description otherwise. On databases created before that
+    column existed the id is stored without it (description keying applies).
+    """
     with open_db(db_path) as conn:
+        has_tid = "transaction_id" in _table_columns(conn, "corrections")
+        if transaction_id is not None and not has_tid:
+            transaction_id = None  # graceful degradation on old schemas
         conn.execute(
-            "INSERT INTO corrections (description, correct_category, date) VALUES (?, ?, ?)",
-            (str(description), str(correct_category), date),
+            "INSERT INTO corrections (description, correct_category, date"
+            + (", transaction_id" if has_tid else "")
+            + ") VALUES (?, ?, ?" + (", ?" if has_tid else "") + ")",
+            (str(description), str(correct_category), date, transaction_id)
+            if has_tid
+            else (str(description), str(correct_category), date),
         )
 
 
+def _correction_select(conn: sqlite3.Connection) -> str:
+    """SELECT clause for corrections that works with and without the tid column."""
+    has_tid = "transaction_id" in _table_columns(conn, "corrections")
+    tid_expr = "transaction_id" if has_tid else "NULL AS transaction_id"
+    return (
+        f"SELECT id, description, correct_category, date, {tid_expr} FROM corrections"
+    )
+
+
 def fetch_corrections(db_path: Path | str | None = None) -> list[dict]:
+    """Full append-only correction history (for display / audit)."""
     with open_db(db_path) as conn:
+        select = _correction_select(conn)
+        rows = conn.execute(select + " ORDER BY id DESC").fetchall()
+    return [dict(row) for row in rows]
+
+
+def fetch_active_corrections(db_path: Path | str | None = None) -> list[dict]:
+    """Only the *active* correction per transaction / description key.
+
+    Users can correct the same description several times; the newest
+    correction (highest id) wins and older, superseded ones must not be
+    treated as current labels during training. History is preserved - this
+    is a view, nothing is deleted.
+    """
+    with open_db(db_path) as conn:
+        has_tid = "transaction_id" in _table_columns(conn, "corrections")
+        key_expr = (
+            "COALESCE(CAST(transaction_id AS TEXT), 'd:' || lower(trim(description)))"
+            if has_tid
+            else "'d:' || lower(trim(description))"
+        )
+        select = _correction_select(conn)
         rows = conn.execute(
-            "SELECT id, description, correct_category, date FROM corrections ORDER BY id DESC"
+            select
+            + " WHERE id IN ("
+            "  SELECT MAX(id) FROM corrections GROUP BY " + key_expr +
+            ") ORDER BY id"
         ).fetchall()
     return [dict(row) for row in rows]
 

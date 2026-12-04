@@ -14,6 +14,18 @@ GREETING = (
 def render_chat(agent, income: float) -> None:
     """Chat UI with an 'Agent steps' expander and confirmation flow."""
     st.subheader("Chat with your finances")
+    if agent.llm_enabled:
+        st.warning(
+            "**External LLM enabled.** Questions and tool observations (which can include "
+            "transaction descriptions and amounts) are sent to the Anthropic Claude API. "
+            "To keep everything local, remove `ANTHROPIC_API_KEY` or unset "
+            "`FINANCE_AGENT_ENABLE_LLM` and restart the app."
+        )
+    else:
+        st.caption(
+            "Running fully offline with the rule-based planner - no transaction data "
+            "leaves this machine."
+        )
     if "chat_messages" not in st.session_state:
         st.session_state.chat_messages = [{"role": "assistant", "content": GREETING}]
 

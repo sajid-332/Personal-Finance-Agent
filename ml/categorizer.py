@@ -17,8 +17,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 from sklearn.pipeline import Pipeline
 
-from config import RAW_CSV_PATH
-from db import fetch_corrections
+from config import DEMO_DATA_DIR, RAW_CSV_PATH
+from db import fetch_active_corrections
 from ml import model_store
 
 MODEL_FILE = "categorizer.joblib"
@@ -49,6 +49,11 @@ class ExpenseCategorizer:
 
     def __init__(self, pipeline: Pipeline | None = None) -> None:
         self.pipeline = pipeline or build_pipeline()
+        # Training metadata (filled by the training entry points, persisted
+        # with the model so the UI can show what the model was trained on).
+        self.trained_rows: int | None = None
+        self.trained_at: str | None = None
+        self.training_source: str | None = None
 
     # --- training -------------------------------------------------------
 
@@ -98,11 +103,34 @@ class ExpenseCategorizer:
 # --- dataset helpers ----------------------------------------------------------
 
 
-def load_training_frame(csv_path: Path | str | None = None) -> pd.DataFrame:
-    """Labelled rows = committed CSV ground truth + every user correction."""
+def demo_csv_paths() -> list[Path]:
+    """The four synthetic demo datasets in ``data/demo_datasets/``."""
+    if not DEMO_DATA_DIR.exists():
+        return []
+    return sorted(DEMO_DATA_DIR.glob("*.csv"))
+
+
+def load_training_frame(
+    csv_path: Path | str | None = None,
+    include_demo: bool = False,
+) -> pd.DataFrame:
+    """Labelled rows = committed CSV ground truth + every *active* correction.
+
+    ``include_demo=True`` explicitly folds in the synthetic demo datasets
+    from ``data/demo_datasets/``. It is opt-in so evaluation rows can never
+    sneak into a normal training run by accident. Superseded corrections are
+    excluded - only the newest label per transaction/description key counts
+    (see ``db.fetch_active_corrections``).
+    """
     path = Path(csv_path) if csv_path else RAW_CSV_PATH
-    frame = pd.read_csv(path, usecols=["description", "category"]).dropna()
-    corrections = pd.DataFrame(fetch_corrections())
+    frames = [pd.read_csv(path, usecols=["description", "category"]).dropna()]
+    if include_demo:
+        for demo_path in demo_csv_paths():
+            frames.append(
+                pd.read_csv(demo_path, usecols=["description", "category"]).dropna()
+            )
+    frame = pd.concat(frames, ignore_index=True)
+    corrections = pd.DataFrame(fetch_active_corrections())
     if not corrections.empty:
         corrections = corrections.rename(columns={"correct_category": "category"})
         corrections = corrections[["description", "category"]]

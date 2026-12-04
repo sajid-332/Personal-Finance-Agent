@@ -3,8 +3,19 @@
 Every tool returns a plain dict with a ``tool`` name, an ``ok`` flag and a
 short ``summary`` the agent can quote verbatim - the agent never invents
 numbers, it only reads them from these payloads.
+
+Read/write discipline:
+
+* categorize / forecast / anomalies / affordability / SQL are read-only
+  (affordability never touches budgets - only an explicit "set a budget"
+  request does),
+* the only write tools are ``create_budget`` (explicit request),
+  ``categorize_transactions`` (fills empty categories, never overwrites
+  confirmed ones) and ``import_rows``.
 """
 from __future__ import annotations
+
+from datetime import datetime, timezone
 
 import pandas as pd
 
@@ -30,19 +41,35 @@ def _get_model() -> ExpenseCategorizer:
     return _cached_model
 
 
-def retrain_categorizer() -> dict:
-    """(Re)train on the committed CSV labels plus every stored correction."""
+def retrain_categorizer(include_demo: bool = False) -> dict:
+    """(Re)train on the committed CSV labels plus every *active* correction.
+
+    Superseded corrections (the same description corrected several times)
+    are excluded - only the newest label per key is trained on. Set
+    ``include_demo=True`` to also fold in the synthetic demo datasets in
+    ``data/demo_datasets/``; this is an explicit choice, never a default.
+    """
     global _cached_model
-    frame = load_training_frame()
+    frame = load_training_frame(include_demo=include_demo)
     model = ExpenseCategorizer()
     model.fit(frame["description"].tolist(), frame["category"].tolist())
+    model.trained_rows = int(len(frame))
+    model.trained_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    model.training_source = "csv+active-corrections" + ("+demo-datasets" if include_demo else "")
     model.save()
     _cached_model = model
     return {
         "tool": "retrain_categorizer",
         "ok": True,
-        "rows": len(frame),
-        "summary": f"Retrained on {len(frame)} labelled rows (CSV ground truth + corrections).",
+        "rows": int(len(frame)),
+        "trained_at": model.trained_at,
+        "source": model.training_source,
+        "model_file": str(model_store.model_path(MODEL_FILE)),
+        "summary": (
+            f"Retrained on {len(frame)} labelled rows "
+            f"({model.training_source}, active corrections only) at {model.trained_at}. "
+            "Existing transaction rows are not changed by a retrain."
+        ),
     }
 
 
@@ -50,7 +77,11 @@ def retrain_categorizer() -> dict:
 
 
 def categorize_transactions_tool() -> dict:
-    """Predict categories for every uncategorized row and store them."""
+    """Predict categories for every uncategorized row and store them.
+
+    Only rows with ``category IS NULL`` are processed, so user-confirmed
+    categories are never overwritten by the model.
+    """
     pending = fetch_uncategorized()
     if not pending:
         return {
@@ -95,16 +126,13 @@ def categorize_transactions_tool() -> dict:
 # --- forecasting --------------------------------------------------------------------
 
 
-def _frame_without_anomalies(frame: pd.DataFrame) -> pd.DataFrame:
-    """Drop flagged anomalies so forecasts see the regular spending pattern."""
-    if frame.empty:
-        return frame
-    scored = anomaly.flag_anomalies(frame)
-    return frame[~scored["is_anomaly"].to_numpy()]
-
-
 def forecast_spending_tool(category: str | None = None) -> dict:
-    """Next-month forecast for the total spend (and per top categories)."""
+    """Next-month forecast for the total spend (and per top categories).
+
+    Flagged anomalies (huge planted charges, duplicate charges) are excluded
+    from the forecast input with the same ``drop_flagged`` rule the offline
+    evaluation uses.
+    """
     frame = pd.DataFrame(fetch_transactions())
     if frame.empty or "amount" not in frame.columns:
         return {
@@ -113,9 +141,7 @@ def forecast_spending_tool(category: str | None = None) -> dict:
             "summary": "No transactions available - upload data first.",
         }
 
-    # Flagged anomalies (huge planted charges, duplicates) would poison the
-    # monthly totals - exclude them from the forecast input, not from history.
-    clean = _frame_without_anomalies(frame)
+    clean = anomaly.drop_flagged(frame)
 
     total = forecaster.forecast_next_month(forecaster.monthly_series(clean, None))
 
@@ -145,11 +171,80 @@ def forecast_spending_tool(category: str | None = None) -> dict:
     }
 
 
+# --- affordability (read-only) ---------------------------------------------------------
+
+
+def estimate_affordability_tool(amount: float, category: str | None, income: float | None) -> dict:
+    """Read-only 'can I afford this?' check. Never creates or changes budgets.
+
+    Compares the purchase price with next month's forecast (anomaly-filtered,
+    like every forecast) and the user's stated monthly income. Setting or
+    changing a saved budget is a separate, explicit user action.
+    """
+    try:
+        price = float(amount)
+    except (TypeError, ValueError):
+        return {
+            "tool": "estimate_affordability",
+            "ok": False,
+            "summary": "I could not parse the purchase amount - please state a number.",
+        }
+    if price <= 0:
+        return {
+            "tool": "estimate_affordability",
+            "ok": False,
+            "summary": "The purchase amount must be a positive number.",
+        }
+
+    frame = pd.DataFrame(fetch_transactions())
+    if frame.empty:
+        forecast_point = 0.0
+        model = "no-data"
+    else:
+        clean = anomaly.drop_flagged(frame)
+        forecast = forecaster.forecast_next_month(forecaster.monthly_series(clean, None))
+        forecast_point = float(forecast["point"])
+        model = forecast["model"]
+
+    income_val = float(income) if income else 0.0
+    leftover = income_val - forecast_point - price
+    verdict = "yes" if leftover >= 0 else "probably not"
+
+    if income_val > 0:
+        summary = (
+            f"Affordability check (read-only, no budget saved): income {income_val:,.0f} "
+            f"- next month forecast {forecast_point:,.0f} ({model}) "
+            f"- purchase {price:,.0f} leaves {leftover:,.0f}. Verdict: {verdict}."
+        )
+    else:
+        summary = (
+            f"Read-only check: purchase {price:,.0f} vs next month forecast "
+            f"{forecast_point:,.0f} ({model}). Set your monthly income in the sidebar "
+            "for a full affordability verdict."
+        )
+
+    return {
+        "tool": "estimate_affordability",
+        "ok": True,
+        "purchase_amount": price,
+        "category": category or "unspecified",
+        "income": income_val,
+        "forecast_total": forecast_point,
+        "leftover": round(leftover, 2),
+        "verdict": verdict,
+        "read_only": True,
+        "summary": summary,
+    }
+
+
 # --- anomalies -----------------------------------------------------------------------
 
 
 def detect_anomalies_tool() -> dict:
-    """Flag suspicious transactions and explain each reason."""
+    """Flag suspicious transactions and explain each reason.
+
+    Flags are review signals, not proof of fraud.
+    """
     frame = pd.DataFrame(fetch_transactions())
     if frame.empty or "amount" not in frame.columns:
         return {
@@ -173,7 +268,8 @@ def detect_anomalies_tool() -> dict:
             }
         )
     summary = (
-        f"Found {len(items)} suspicious transaction(s)."
+        f"Found {len(items)} suspicious transaction(s) - review each one; a flag is a "
+        "signal, not proof of fraud."
         if items
         else "No suspicious transactions found."
     )
@@ -190,7 +286,11 @@ def detect_anomalies_tool() -> dict:
 
 
 def create_budget_tool(category: str, monthly_limit: float) -> dict:
-    """Insert or update the monthly limit for one category."""
+    """Insert or update the monthly limit for one category.
+
+    Only called when the user explicitly asks to set or change a budget -
+    affordability questions use the read-only ``estimate_affordability``.
+    """
     category = _normalise_category(category)
     try:
         amount = float(monthly_limit)

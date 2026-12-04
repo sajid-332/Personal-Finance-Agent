@@ -2,9 +2,11 @@
 
 Each monthly series is evaluated with walk-forward validation (MAPE / RMSE)
 over the last ``FORECAST_VALIDATION_MONTHS`` months and the better model is
-used for the next-month prediction. Prophet and XGBoost are optional imports;
-without them the module degrades gracefully to sklearn's GradientBoosting or
-a simple mean-based naive forecast.
+used for the next-month prediction. A naive baseline (repeat the previous
+month) is always reported next to the models so the user can see when the
+fancy model is not actually better. Prophet and XGBoost are optional
+imports; without xgboost the module degrades to sklearn's GradientBoosting
+and every report says ``sklearn-gbr`` - it is never labelled "XGBoost".
 """
 from __future__ import annotations
 
@@ -33,6 +35,11 @@ except ImportError:
     HAS_XGB = False
 
 from sklearn.ensemble import GradientBoostingRegressor  # fallback when xgboost is missing
+
+
+def gb_engine_name() -> str:
+    """Actual engine behind XGBForecaster: 'xgboost' or 'sklearn-gbr'."""
+    return "xgboost" if HAS_XGB else "sklearn-gbr"
 
 
 # --- series preparation ---------------------------------------------------------
@@ -146,44 +153,89 @@ def _predict_one(series: pd.Series, kind: str) -> dict | None:
     return {"point": model.predict_next(series), "low": None, "high": None}
 
 
+def _score_steps(errors: list[tuple[float, float]]) -> dict:
+    """MAPE/RMSE from (actual, prediction) pairs.
+
+    Months with an actual of 0 are excluded from MAPE (percentage error is
+    undefined at zero and would explode the metric) but stay in RMSE; the
+    result notes how many months were skipped.
+    """
+    nonzero = [(a, p) for a, p in errors if abs(a) > 1e-9]
+    mape = (
+        round(100 * float(np.mean([abs(a - p) / abs(a) for a, p in nonzero])), 2)
+        if nonzero
+        else None
+    )
+    rmse = round(math.sqrt(float(np.mean([(a - p) ** 2 for a, p in errors]))), 2)
+    skipped = len(errors) - len(nonzero)
+    note = f"{skipped} zero-actual month(s) excluded from MAPE" if skipped else None
+    return {"mape": mape, "rmse": rmse, **({"note": note} if note else {})}
+
+
 def _walk_forward(series: pd.Series, kind: str) -> dict:
     """Hold out the last N months and score one-step-ahead predictions."""
     holdout = FORECAST_VALIDATION_MONTHS
     if len(series) < holdout + 4:
         return {"mape": None, "rmse": None, "note": "not enough history"}
-    abs_pct_errors: list[float] = []
-    squared_errors: list[float] = []
+    errors: list[tuple[float, float]] = []
     for cut in range(len(series) - holdout, len(series)):
         prediction = _predict_one(series.iloc[:cut], kind)
         if prediction is None:
             return {"mape": None, "rmse": None, "note": "model unavailable"}
-        actual = float(series.iloc[cut])
-        point = prediction["point"]
-        abs_pct_errors.append(abs(actual - point) / max(abs(actual), 1.0))
-        squared_errors.append((actual - point) ** 2)
-    return {
-        "mape": round(100 * float(np.mean(abs_pct_errors)), 2),
-        "rmse": round(math.sqrt(float(np.mean(squared_errors))), 2),
-    }
+        errors.append((float(series.iloc[cut]), float(prediction["point"])))
+    return _score_steps(errors)
+
+
+def _walk_forward_naive(series: pd.Series) -> dict:
+    """Same holdout as the models, scored with a naive 'repeat last month'."""
+    holdout = FORECAST_VALIDATION_MONTHS
+    if len(series) < holdout + 2:
+        return {"mape": None, "rmse": None, "note": "not enough history"}
+    errors: list[tuple[float, float]] = []
+    for cut in range(len(series) - holdout, len(series)):
+        errors.append((float(series.iloc[cut]), float(series.iloc[cut - 1])))
+    return _score_steps(errors)
 
 
 def compare_forecasters(series: pd.Series) -> dict:
-    """MAPE/RMSE per available model plus the winner under ``best``."""
+    """MAPE/RMSE per available model plus the naive baseline and the winner.
+
+    ``best`` only considers the real models; the naive baseline is reported
+    next to them (``naive`` key) so reports can say honestly when a simple
+    'repeat last month' would have been as good or better. The engine name
+    is the *actual* engine (``sklearn-gbr`` when xgboost is not installed).
+    """
+    engine = gb_engine_name()
     results: dict[str, dict] = {}
     if HAS_PROPHET:
         results["prophet"] = _walk_forward(series, "prophet")
-    results["xgboost"] = _walk_forward(series, "xgboost")
+    results[engine] = _walk_forward(series, "xgboost")
+    results["naive"] = _walk_forward_naive(series)
 
-    scored = {k: v for k, v in results.items() if v.get("mape") is not None}
+    scored = {
+        k: v
+        for k, v in results.items()
+        if k != "naive" and v.get("mape") is not None
+    }
     if scored:
         results["best"] = min(scored, key=lambda k: scored[k]["mape"])
     else:
-        results["best"] = "xgboost" if "xgboost" in results else "prophet"
+        results["best"] = engine if engine in results else "prophet"
+    naive = results.get("naive", {})
+    results["baseline_beats_model"] = bool(
+        naive.get("mape") is not None
+        and scored
+        and naive["mape"] <= min(v["mape"] for v in scored.values())
+    )
     return results
 
 
 def forecast_next_month(series: pd.Series) -> dict:
-    """Next-month forecast with an interval, using the best available model."""
+    """Next-month forecast with an interval, using the best available model.
+
+    Short or sparse histories are labelled explicitly instead of pretending
+    the number is reliable.
+    """
     if len(series) < 4:
         base = float(series.mean()) if len(series) else 0.0
         return {
@@ -191,6 +243,7 @@ def forecast_next_month(series: pd.Series) -> dict:
             "low": round(0.9 * base, 2),
             "high": round(1.1 * base, 2),
             "model": "naive-mean",
+            "months": int(len(series)),
             "metrics": {"note": "simple average - need 4+ months for the real models"},
         }
     comparison = compare_forecasters(series)
@@ -202,10 +255,16 @@ def forecast_next_month(series: pd.Series) -> dict:
     if low is None or high is None:
         spread = comparison.get(best, {}).get("rmse") or max(abs(point) * 0.1, 1.0)
         low, high = point - 1.28 * spread, point + 1.28 * spread  # ~80% interval
+    metrics = dict(comparison.get(best, {}))
+    if len(series) < 6:
+        metrics["note"] = f"only {len(series)} months of history - treat with caution"
+    if comparison.get("baseline_beats_model"):
+        metrics["note"] = (metrics.get("note", "") + " naive baseline is as good or better").strip()
     return {
         "point": round(float(point), 2),
         "low": round(float(low), 2),
         "high": round(float(high), 2),
         "model": best,
-        "metrics": comparison.get(best, {}),
+        "months": int(len(series)),
+        "metrics": metrics,
     }

@@ -1,0 +1,487 @@
+date,description,amount,category
+2025-01-01,Hostel wifi share,214.63,Bills
+2025-01-01,Mobile accessories stall,300.59,Shopping
+2025-01-01,Rickshaw fare,84.47,Travel
+2025-01-01,Stationery box,231.39,Others
+2025-01-02,Budget bites delivery,85.26,Food
+2025-01-02,Cinema student ticket,232.93,Entertainment
+2025-01-03,Campus cafeteria lunch,59.04,Food
+2025-01-05,Board game cafe hour,134.1,Entertainment
+2025-01-05,Campus convenience store,292.29,Groceries
+2025-01-05,Noodle bar special,211.29,Food
+2025-01-05,Rickshaw fare,103.83,Travel
+2025-01-06,Campus cafeteria lunch,103.42,Food
+2025-01-07,Campus cafeteria lunch,124.24,Food
+2025-01-07,Hostel wifi share,254.79,Bills
+2025-01-07,Mobile accessories stall,388.44,Shopping
+2025-01-08,Budget bites delivery,94.65,Food
+2025-01-11,Stationery box,167.98,Others
+2025-01-12,Leguna shared ride,41.01,Travel
+2025-01-13,Stationery box,119.07,Others
+2025-01-13,Street pharmacy purchase,174.01,Health
+2025-01-14,Budget bites delivery,107.06,Food
+2025-01-14,Campus cafeteria lunch,112.01,Food
+2025-01-15,Hostel mess & seat rent,3767.87,Rent
+2025-01-17,Noodle bar special,163.32,Food
+2025-01-17,Rickshaw fare,74.44,Travel
+2025-01-18,Rickshaw fare,93.84,Travel
+2025-01-19,Bazar early-morning run,288.44,Groceries
+2025-01-19,Rickshaw fare,66.66,Travel
+2025-01-19,Tutoring stipend credit,-7502.18,Income
+2025-01-20,Campus cafeteria lunch,104.13,Food
+2025-01-20,Noodle bar special,173.9,Food
+2025-01-22,Bazar early-morning run,333.4,Groceries
+2025-01-23,Cricket match ticket,433.72,Entertainment
+2025-01-24,Budget bites delivery,172.15,Food
+2025-01-25,Board game cafe hour,138.15,Entertainment
+2025-01-26,Rickshaw fare,79.68,Travel
+2025-01-28,Noodle bar special,132.27,Food
+2025-01-28,Rickshaw fare,101.37,Travel
+2025-02-01,Campus cafeteria lunch,146.37,Food
+2025-02-01,Rickshaw fare,92.79,Travel
+2025-02-02,Leguna shared ride,69.07,Travel
+2025-02-02,Noodle bar special,193.94,Food
+2025-02-02,Noodle bar special,112.26,Food
+2025-02-03,Prepaid mobile topup,102.54,Bills
+2025-02-04,Cricket match ticket,371.79,Entertainment
+2025-02-04,Street pharmacy purchase,97.28,Health
+2025-02-07,Cricket match ticket,396.65,Entertainment
+2025-02-07,Prepaid mobile topup,150.77,Bills
+2025-02-08,Cinema student ticket,283.26,Entertainment
+2025-02-08,Noodle bar special,135.4,Food
+2025-02-08,Photocopy & print shop,46.1,Others
+2025-02-09,Campus convenience store,224.0,Groceries
+2025-02-10,Campus cafeteria lunch,98.42,Food
+2025-02-12,Campus cafeteria lunch,97.37,Food
+2025-02-13,Bus fare card topup,49.5,Travel
+2025-02-13,Cinema student ticket,230.03,Entertainment
+2025-02-14,Budget bites delivery,147.23,Food
+2025-02-14,Campus convenience store,256.75,Groceries
+2025-02-14,Hostel mess & seat rent,4072.63,Rent
+2025-02-14,Rickshaw fare,57.15,Travel
+2025-02-15,Budget bites delivery,100.63,Food
+2025-02-15,Leguna shared ride,57.07,Travel
+2025-02-15,Noodle bar special,162.46,Food
+2025-02-18,Campus convenience store,280.7,Groceries
+2025-02-18,Rickshaw fare,55.94,Travel
+2025-02-20,Campus cafeteria lunch,116.67,Food
+2025-02-21,Tutoring stipend credit,-8242.54,Income
+2025-02-22,Campus cafeteria lunch,65.74,Food
+2025-02-22,Mobile accessories stall,203.99,Shopping
+2025-02-23,Noodle bar special,188.64,Food
+2025-02-23,Photocopy & print shop,73.85,Others
+2025-02-25,Budget bites delivery,109.26,Food
+2025-02-26,Budget bites delivery,168.39,Food
+2025-02-26,Bus fare card topup,63.02,Travel
+2025-02-26,Noodle bar special,145.45,Food
+2025-02-26,Secondhand book shop,311.55,Shopping
+2025-02-28,Noodle bar special,183.38,Food
+2025-03-01,Budget bites delivery,171.12,Food
+2025-03-01,Rickshaw fare,100.68,Travel
+2025-03-02,Campus cafeteria lunch,112.99,Food
+2025-03-03,Bus fare card topup,47.14,Travel
+2025-03-03,Hostel wifi share,241.02,Bills
+2025-03-04,Budget bites delivery,100.26,Food
+2025-03-04,Noodle bar special,220.09,Food
+2025-03-05,Hostel wifi share,229.33,Bills
+2025-03-06,Board game cafe hour,196.73,Entertainment
+2025-03-06,Leguna shared ride,70.84,Travel
+2025-03-07,Noodle bar special,131.75,Food
+2025-03-08,Rickshaw fare,60.43,Travel
+2025-03-09,Secondhand book shop,261.1,Shopping
+2025-03-10,Budget bites delivery,146.7,Food
+2025-03-10,Bus fare card topup,60.9,Travel
+2025-03-10,Campus convenience store,178.43,Groceries
+2025-03-11,Noodle bar special,158.35,Food
+2025-03-12,Campus cafeteria lunch,79.68,Food
+2025-03-14,Bazar early-morning run,506.93,Groceries
+2025-03-14,Campus cafeteria lunch,125.0,Food
+2025-03-14,Campus medical center fee,359.06,Health
+2025-03-15,Campus cafeteria lunch,61.69,Food
+2025-03-15,Hostel mess & seat rent,3908.78,Rent
+2025-03-17,Budget bites delivery,85.56,Food
+2025-03-17,Leguna shared ride,53.76,Travel
+2025-03-19,Bus fare card topup,63.58,Travel
+2025-03-20,Budget bites delivery,117.45,Food
+2025-03-20,Campus cafeteria lunch,112.09,Food
+2025-03-20,Photocopy & print shop,72.83,Others
+2025-03-21,Rickshaw fare,60.54,Travel
+2025-03-22,Campus cafeteria lunch,114.04,Food
+2025-03-23,Campus cafeteria lunch,100.81,Food
+2025-03-23,Cinema student ticket,235.22,Entertainment
+2025-03-23,Cricket match ticket,291.92,Entertainment
+2025-03-23,Mobile accessories stall,263.91,Shopping
+2025-03-23,Noodle bar special,129.79,Food
+2025-03-23,Stationery box,159.65,Others
+2025-03-23,Stationery box,197.02,Others
+2025-03-24,Board game cafe hour,275.31,Entertainment
+2025-03-25,Board game cafe hour,275.31,Entertainment
+2025-03-25,Tutoring stipend credit,-8555.89,Income
+2025-03-26,Bus fare card topup,35.67,Travel
+2025-03-26,Campus convenience store,390.3,Groceries
+2025-03-27,Campus cafeteria lunch,54.7,Food
+2025-03-28,Photocopy & print shop,49.13,Others
+2025-04-01,Campus cafeteria lunch,134.53,Food
+2025-04-04,Hostel wifi share,186.11,Bills
+2025-04-05,Campus cafeteria lunch,109.14,Food
+2025-04-07,Hostel mess & seat rent,3778.96,Rent
+2025-04-08,Budget bites delivery,149.85,Food
+2025-04-08,Leguna shared ride,51.91,Travel
+2025-04-08,Rickshaw fare,67.7,Travel
+2025-04-10,Campus cafeteria lunch,108.44,Food
+2025-04-10,Rickshaw fare,56.71,Travel
+2025-04-11,Noodle bar special,143.13,Food
+2025-04-12,Stationery box,138.24,Others
+2025-04-14,Budget bites delivery,96.79,Food
+2025-04-14,Campus convenience store,226.24,Groceries
+2025-04-14,Photocopy & print shop,41.32,Others
+2025-04-15,Cricket match ticket,476.91,Entertainment
+2025-04-16,Bazar early-morning run,481.73,Groceries
+2025-04-16,Campus cafeteria lunch,80.54,Food
+2025-04-17,Campus medical center fee,195.33,Health
+2025-04-17,Leguna shared ride,56.24,Travel
+2025-04-17,Photocopy & print shop,38.03,Others
+2025-04-18,Budget bites delivery,93.51,Food
+2025-04-18,Campus cafeteria lunch,68.31,Food
+2025-04-18,Mobile accessories stall,356.28,Shopping
+2025-04-18,Prepaid mobile topup,180.8,Bills
+2025-04-21,Campus cafeteria lunch,125.47,Food
+2025-04-21,Cricket match ticket,430.29,Entertainment
+2025-04-21,Rickshaw fare,80.88,Travel
+2025-04-22,Noodle bar special,132.51,Food
+2025-04-23,Board game cafe hour,247.88,Entertainment
+2025-04-23,Tutoring stipend credit,-8382.82,Income
+2025-04-27,Mobile accessories stall,296.47,Shopping
+2025-04-27,Rickshaw fare,70.76,Travel
+2025-04-28,Board game cafe hour,220.64,Entertainment
+2025-05-01,Hostel mess & seat rent,4081.56,Rent
+2025-05-03,Bazar early-morning run,428.28,Groceries
+2025-05-03,Campus cafeteria lunch,81.41,Food
+2025-05-03,Cinema student ticket,228.26,Entertainment
+2025-05-03,Rickshaw fare,116.22,Travel
+2025-05-04,Bus fare card topup,40.09,Travel
+2025-05-04,Campus medical center fee,167.68,Health
+2025-05-06,Campus cafeteria lunch,108.5,Food
+2025-05-06,Rickshaw fare,102.52,Travel
+2025-05-07,Campus cafeteria lunch,105.06,Food
+2025-05-07,Noodle bar special,204.76,Food
+2025-05-07,Noodle bar special,170.36,Food
+2025-05-08,Budget bites delivery,113.93,Food
+2025-05-09,Budget bites delivery,153.12,Food
+2025-05-09,Noodle bar special,204.59,Food
+2025-05-09,Stationery box,96.62,Others
+2025-05-10,Budget bites delivery,153.12,Food
+2025-05-10,Campus convenience store,370.76,Groceries
+2025-05-12,Campus cafeteria lunch,126.5,Food
+2025-05-13,Noodle bar special,172.83,Food
+2025-05-14,Budget bites delivery,166.7,Food
+2025-05-14,Budget bites delivery,125.21,Food
+2025-05-14,Leguna shared ride,57.5,Travel
+2025-05-14,Mobile accessories stall,234.26,Shopping
+2025-05-14,Prepaid mobile topup,79.89,Bills
+2025-05-14,Secondhand book shop (flagship),19500.0,Shopping
+2025-05-16,Leguna shared ride,58.89,Travel
+2025-05-16,Rickshaw fare,100.89,Travel
+2025-05-16,Tutoring stipend credit,-8466.69,Income
+2025-05-18,Stationery box,224.32,Others
+2025-05-20,Bus fare card topup,30.23,Travel
+2025-05-20,Campus convenience store,164.56,Groceries
+2025-05-20,Cricket match ticket,230.83,Entertainment
+2025-05-21,Cricket match ticket,375.89,Entertainment
+2025-05-21,Leguna shared ride,55.58,Travel
+2025-05-22,Secondhand book shop,326.27,Shopping
+2025-05-24,Budget bites delivery,153.95,Food
+2025-05-25,Board game cafe hour,259.07,Entertainment
+2025-05-26,Leguna shared ride,60.02,Travel
+2025-05-27,Budget bites delivery,179.27,Food
+2025-05-28,Campus cafeteria lunch,72.22,Food
+2025-05-28,Noodle bar special,156.16,Food
+2025-05-28,Prepaid mobile topup,122.93,Bills
+2025-06-02,Board game cafe hour,165.26,Entertainment
+2025-06-02,Leguna shared ride,64.16,Travel
+2025-06-03,Noodle bar special,151.49,Food
+2025-06-04,Campus cafeteria lunch,114.72,Food
+2025-06-04,Mobile accessories stall,433.75,Shopping
+2025-06-05,Noodle bar special,129.31,Food
+2025-06-07,Noodle bar special,192.01,Food
+2025-06-08,Board game cafe hour,144.55,Entertainment
+2025-06-08,Noodle bar special,153.01,Food
+2025-06-08,Rickshaw fare,65.29,Travel
+2025-06-08,Street pharmacy purchase,163.1,Health
+2025-06-09,Noodle bar special,222.26,Food
+2025-06-11,Noodle bar special,171.99,Food
+2025-06-12,Bus fare card topup,36.9,Travel
+2025-06-12,Cricket match ticket,409.45,Entertainment
+2025-06-14,Budget bites delivery,125.1,Food
+2025-06-14,Campus cafeteria lunch,121.31,Food
+2025-06-14,Noodle bar special,197.46,Food
+2025-06-14,Prepaid mobile topup,262.79,Bills
+2025-06-16,Prepaid mobile topup,171.64,Bills
+2025-06-16,Rickshaw fare,69.89,Travel
+2025-06-16,Stationery box,109.12,Others
+2025-06-17,Budget bites delivery,122.23,Food
+2025-06-19,Stationery box,132.69,Others
+2025-06-20,Campus convenience store,336.7,Groceries
+2025-06-20,Tutoring stipend credit,-8317.22,Income
+2025-06-21,Campus cafeteria lunch,137.41,Food
+2025-06-21,Campus convenience store,201.24,Groceries
+2025-06-22,Rickshaw fare,57.73,Travel
+2025-06-23,Bazar early-morning run,333.02,Groceries
+2025-06-23,Photocopy & print shop,52.74,Others
+2025-06-24,Bus fare card topup,62.71,Travel
+2025-06-25,Budget bites delivery,84.77,Food
+2025-06-25,Bus fare card topup,46.95,Travel
+2025-06-25,Hostel mess & seat rent,4061.71,Rent
+2025-06-26,Secondhand book shop,424.73,Shopping
+2025-06-27,Campus cafeteria lunch,65.16,Food
+2025-06-28,Leguna shared ride,42.15,Travel
+2025-07-01,Campus cafeteria lunch,118.11,Food
+2025-07-01,Noodle bar special,128.21,Food
+2025-07-02,Campus cafeteria lunch,111.98,Food
+2025-07-02,Noodle bar special,158.55,Food
+2025-07-03,Campus convenience store,244.97,Groceries
+2025-07-03,Cricket match ticket,392.53,Entertainment
+2025-07-03,Noodle bar special,198.81,Food
+2025-07-05,Cinema student ticket,215.57,Entertainment
+2025-07-06,Campus cafeteria lunch,93.31,Food
+2025-07-06,Rickshaw fare,97.06,Travel
+2025-07-07,Secondhand book shop,288.24,Shopping
+2025-07-08,Campus cafeteria lunch,125.23,Food
+2025-07-08,Campus convenience store,376.35,Groceries
+2025-07-09,Leguna shared ride,52.59,Travel
+2025-07-10,Stationery box,203.99,Others
+2025-07-11,Secondhand book shop,266.41,Shopping
+2025-07-14,Leguna shared ride,55.97,Travel
+2025-07-15,Hostel mess & seat rent,3944.93,Rent
+2025-07-15,Leguna shared ride,42.98,Travel
+2025-07-15,Street pharmacy purchase,156.99,Health
+2025-07-15,Tutoring stipend credit,-8368.84,Income
+2025-07-16,Leguna shared ride,61.07,Travel
+2025-07-17,Budget bites delivery,179.29,Food
+2025-07-17,Budget bites delivery,184.6,Food
+2025-07-17,Cricket match ticket,410.93,Entertainment
+2025-07-18,Stationery box,204.42,Others
+2025-07-20,Leguna shared ride,56.0,Travel
+2025-07-20,Rickshaw fare,67.29,Travel
+2025-07-21,Budget bites delivery,124.76,Food
+2025-07-21,Cinema student ticket,234.44,Entertainment
+2025-07-21,Prepaid mobile topup,161.04,Bills
+2025-07-21,Rickshaw fare,85.35,Travel
+2025-07-22,Hostel wifi share,234.38,Bills
+2025-07-23,Campus cafeteria lunch,96.36,Food
+2025-07-23,Campus convenience store,235.76,Groceries
+2025-07-24,Noodle bar special,128.97,Food
+2025-07-24,Rickshaw fare,85.34,Travel
+2025-07-25,Budget bites delivery,156.35,Food
+2025-07-26,Noodle bar special,235.24,Food
+2025-08-02,Prepaid mobile topup,214.28,Bills
+2025-08-03,Board game cafe hour,253.27,Entertainment
+2025-08-03,Bus fare card topup,46.26,Travel
+2025-08-03,Leguna shared ride,40.74,Travel
+2025-08-03,Prepaid mobile topup,111.74,Bills
+2025-08-04,Cricket match ticket,474.66,Entertainment
+2025-08-07,Campus cafeteria lunch,74.47,Food
+2025-08-07,Noodle bar special,184.27,Food
+2025-08-07,Secondhand book shop,369.26,Shopping
+2025-08-08,Bazar early-morning run,217.6,Groceries
+2025-08-08,Hostel mess & seat rent,4258.05,Rent
+2025-08-08,Stationery box,53.36,Others
+2025-08-09,Campus medical center fee,291.31,Health
+2025-08-10,Budget bites delivery,86.59,Food
+2025-08-11,Bazar early-morning run,466.86,Groceries
+2025-08-11,Cricket match ticket,333.31,Entertainment
+2025-08-11,Noodle bar special,119.99,Food
+2025-08-11,Stationery box,114.17,Others
+2025-08-13,Bus fare card topup,51.5,Travel
+2025-08-14,Campus cafeteria lunch,77.81,Food
+2025-08-14,Photocopy & print shop,14.49,Others
+2025-08-15,Leguna shared ride,32.4,Travel
+2025-08-15,Mobile accessories stall,374.07,Shopping
+2025-08-16,Budget bites delivery,106.49,Food
+2025-08-17,Noodle bar special,141.01,Food
+2025-08-18,Budget bites delivery,83.68,Food
+2025-08-18,Campus cafeteria lunch,112.31,Food
+2025-08-18,Rickshaw fare,45.58,Travel
+2025-08-18,Tutoring stipend credit,-8566.23,Income
+2025-08-20,Budget bites delivery,104.67,Food
+2025-08-21,Budget bites delivery,194.28,Food
+2025-08-23,Budget bites delivery,160.19,Food
+2025-08-23,Campus cafeteria lunch,78.07,Food
+2025-08-23,Cinema student ticket,321.65,Entertainment
+2025-08-23,Hostel wifi share,245.53,Bills
+2025-08-24,Campus convenience store,183.8,Groceries
+2025-08-24,Noodle bar special,176.66,Food
+2025-08-26,Campus convenience store,308.97,Groceries
+2025-08-27,Bus fare card topup,84.4,Travel
+2025-08-28,Budget bites delivery,172.86,Food
+2025-08-28,Secondhand book shop,255.63,Shopping
+2025-08-28,Stationery box,126.17,Others
+2025-09-01,Campus cafeteria lunch,106.86,Food
+2025-09-01,Noodle bar special,109.53,Food
+2025-09-03,Photocopy & print shop,45.22,Others
+2025-09-04,Stationery box (flagship),11250.0,Others
+2025-09-07,Leguna shared ride,39.66,Travel
+2025-09-07,Noodle bar special,116.25,Food
+2025-09-08,Cinema student ticket,253.25,Entertainment
+2025-09-09,Campus medical center fee,113.75,Health
+2025-09-10,Prepaid mobile topup,164.58,Bills
+2025-09-10,Tutoring stipend credit,-8014.98,Income
+2025-09-11,Campus cafeteria lunch,78.45,Food
+2025-09-11,Noodle bar special,133.19,Food
+2025-09-12,Board game cafe hour,184.83,Entertainment
+2025-09-12,Budget bites delivery,128.88,Food
+2025-09-12,Noodle bar special,216.84,Food
+2025-09-13,Mobile accessories stall,358.89,Shopping
+2025-09-15,Noodle bar special,181.94,Food
+2025-09-16,Campus cafeteria lunch,94.08,Food
+2025-09-16,Refund - secondhand book shop,-203.52,Shopping
+2025-09-17,Budget bites delivery,146.35,Food
+2025-09-17,Budget bites delivery,152.84,Food
+2025-09-19,Hostel mess & seat rent,3719.13,Rent
+2025-09-20,Bus fare card topup,42.12,Travel
+2025-09-22,Budget bites delivery,187.7,Food
+2025-09-22,Bus fare card topup,58.63,Travel
+2025-09-22,Campus convenience store,313.41,Groceries
+2025-09-24,Campus convenience store,263.9,Groceries
+2025-09-25,Budget bites delivery,187.95,Food
+2025-09-25,Campus convenience store,481.61,Groceries
+2025-09-25,Secondhand book shop,398.5,Shopping
+2025-09-26,Hostel wifi share,204.41,Bills
+2025-09-27,Cinema student ticket,223.66,Entertainment
+2025-09-27,Leguna shared ride,53.93,Travel
+2025-09-27,Photocopy & print shop,43.25,Others
+2025-09-28,Bus fare card topup,63.87,Travel
+2025-09-28,Leguna shared ride,56.11,Travel
+2025-10-01,Budget bites delivery,186.57,Food
+2025-10-01,Campus cafeteria lunch,117.2,Food
+2025-10-02,Bazar early-morning run,292.61,Groceries
+2025-10-02,Board game cafe hour,188.21,Entertainment
+2025-10-02,Hostel wifi share,240.23,Bills
+2025-10-02,Noodle bar special,149.82,Food
+2025-10-02,Rickshaw fare,73.59,Travel
+2025-10-02,Rickshaw fare,61.62,Travel
+2025-10-03,Budget bites delivery,155.4,Food
+2025-10-03,Campus cafeteria lunch,105.46,Food
+2025-10-03,Leguna shared ride,32.68,Travel
+2025-10-04,Rickshaw fare,75.77,Travel
+2025-10-05,Mobile accessories stall,221.42,Shopping
+2025-10-06,Noodle bar special,173.43,Food
+2025-10-07,Campus cafeteria lunch,105.62,Food
+2025-10-08,Budget bites delivery,130.96,Food
+2025-10-08,Hostel wifi share,219.92,Bills
+2025-10-08,Leguna shared ride,58.01,Travel
+2025-10-08,Stationery box,127.82,Others
+2025-10-08,Tutoring stipend credit,-8005.93,Income
+2025-10-09,Campus convenience store,284.06,Groceries
+2025-10-10,Noodle bar special,191.67,Food
+2025-10-11,Budget bites delivery,98.14,Food
+2025-10-11,Stationery box,145.3,Others
+2025-10-12,Bazar early-morning run,440.93,Groceries
+2025-10-14,Photocopy & print shop,32.54,Others
+2025-10-15,Bazar early-morning run,392.91,Groceries
+2025-10-16,Noodle bar special,114.39,Food
+2025-10-17,Board game cafe hour,165.93,Entertainment
+2025-10-18,Board game cafe hour,148.56,Entertainment
+2025-10-19,Bus fare card topup,30.96,Travel
+2025-10-19,Hostel mess & seat rent,4330.41,Rent
+2025-10-21,Board game cafe hour,154.47,Entertainment
+2025-10-21,Campus medical center fee,68.7,Health
+2025-10-22,Campus cafeteria lunch,64.68,Food
+2025-10-22,Mobile accessories stall,433.48,Shopping
+2025-10-22,Photocopy & print shop,69.01,Others
+2025-10-24,Campus cafeteria lunch,93.81,Food
+2025-10-25,Campus cafeteria lunch,93.81,Food
+2025-11-01,Cricket match ticket,318.36,Entertainment
+2025-11-01,Noodle bar special,149.06,Food
+2025-11-02,Campus convenience store,253.6,Groceries
+2025-11-02,Secondhand book shop,294.53,Shopping
+2025-11-04,Bazar early-morning run,262.99,Groceries
+2025-11-04,Campus cafeteria lunch,73.31,Food
+2025-11-05,Prepaid mobile topup,120.46,Bills
+2025-11-06,Prepaid mobile topup,197.75,Bills
+2025-11-07,Campus cafeteria lunch,83.31,Food
+2025-11-07,Hostel mess & seat rent,3999.4,Rent
+2025-11-08,Stationery box,89.97,Others
+2025-11-10,Budget bites delivery,161.34,Food
+2025-11-10,Campus cafeteria lunch,86.6,Food
+2025-11-11,Campus cafeteria lunch,113.72,Food
+2025-11-11,Photocopy & print shop,32.54,Others
+2025-11-12,Campus cafeteria lunch,47.98,Food
+2025-11-12,Noodle bar special,222.95,Food
+2025-11-13,Bus fare card topup,41.3,Travel
+2025-11-14,Budget bites delivery,96.82,Food
+2025-11-14,Rickshaw fare,75.35,Travel
+2025-11-15,Campus medical center fee,204.39,Health
+2025-11-15,Cricket match ticket,373.79,Entertainment
+2025-11-15,Mobile accessories stall,257.64,Shopping
+2025-11-15,Secondhand book shop,450.93,Shopping
+2025-11-16,Bus fare card topup,44.7,Travel
+2025-11-18,Campus convenience store,182.18,Groceries
+2025-11-18,Leguna shared ride,43.57,Travel
+2025-11-19,Bus fare card topup,40.93,Travel
+2025-11-20,Budget bites delivery,116.09,Food
+2025-11-20,Noodle bar special,108.82,Food
+2025-11-21,Bus fare card topup,63.78,Travel
+2025-11-22,Noodle bar special,109.16,Food
+2025-11-25,Cinema student ticket,233.29,Entertainment
+2025-11-25,Cricket match ticket,364.54,Entertainment
+2025-11-25,Leguna shared ride,39.82,Travel
+2025-11-25,Rickshaw fare,59.59,Travel
+2025-11-25,Stationery box,107.0,Others
+2025-11-26,Budget bites delivery,85.61,Food
+2025-11-27,Campus convenience store,335.35,Groceries
+2025-11-28,Campus cafeteria lunch,117.33,Food
+2025-11-28,Tutoring stipend credit,-7264.97,Income
+2025-12-01,Board game cafe hour,204.13,Entertainment
+2025-12-01,Campus cafeteria lunch,99.9,Food
+2025-12-01,Leguna shared ride,29.11,Travel
+2025-12-03,Noodle bar special,174.2,Food
+2025-12-04,Budget bites delivery,81.31,Food
+2025-12-04,Campus cafeteria lunch,121.29,Food
+2025-12-04,Refund - secondhand book shop,-293.1,Shopping
+2025-12-04,Secondhand book shop,315.27,Shopping
+2025-12-05,Board game cafe hour,239.16,Entertainment
+2025-12-05,Campus cafeteria lunch,110.69,Food
+2025-12-06,Budget bites delivery,158.5,Food
+2025-12-06,Secondhand book shop,553.91,Shopping
+2025-12-07,Bus fare card topup,44.04,Travel
+2025-12-07,Noodle bar special,185.12,Food
+2025-12-08,Bus fare card topup,43.4,Travel
+2025-12-08,Cinema student ticket,292.91,Entertainment
+2025-12-09,Budget bites delivery,116.19,Food
+2025-12-09,Budget bites delivery,70.63,Food
+2025-12-10,Board game cafe hour,130.57,Entertainment
+2025-12-10,Campus cafeteria lunch,114.66,Food
+2025-12-10,Cinema student ticket,260.7,Entertainment
+2025-12-11,Budget bites delivery,109.8,Food
+2025-12-11,Mobile accessories stall,273.97,Shopping
+2025-12-12,Campus cafeteria lunch,76.99,Food
+2025-12-12,Leguna shared ride,52.9,Travel
+2025-12-12,Mobile accessories stall,295.38,Shopping
+2025-12-14,Bazar early-morning run,526.16,Groceries
+2025-12-14,Budget bites delivery,121.21,Food
+2025-12-14,Rickshaw fare,51.16,Travel
+2025-12-15,Campus cafeteria lunch,63.66,Food
+2025-12-16,Stationery box,126.14,Others
+2025-12-17,Budget bites delivery,172.89,Food
+2025-12-17,Budget bites delivery,145.6,Food
+2025-12-17,Campus convenience store,236.49,Groceries
+2025-12-18,Street pharmacy purchase,293.39,Health
+2025-12-19,Bus fare card topup,52.01,Travel
+2025-12-20,Bus fare card topup,56.97,Travel
+2025-12-20,Photocopy & print shop,24.36,Others
+2025-12-22,Budget bites delivery,122.01,Food
+2025-12-23,Campus cafeteria lunch,111.43,Food
+2025-12-23,Cricket match ticket,447.57,Entertainment
+2025-12-25,Budget bites delivery,195.15,Food
+2025-12-25,Stationery box,81.1,Others
+2025-12-26,Bazar early-morning run,585.12,Groceries
+2025-12-26,Budget bites delivery,182.83,Food
+2025-12-26,Hostel wifi share,239.37,Bills
+2025-12-26,Noodle bar special,143.19,Food
+2025-12-26,Prepaid mobile topup,246.67,Bills
+2025-12-27,Budget bites delivery,128.48,Food
+2025-12-27,Campus convenience store,341.27,Groceries
+2025-12-27,Tutoring stipend credit,-7861.67,Income
+2025-12-28,Hostel mess & seat rent,3790.47,Rent
+2025-12-28,Leguna shared ride,57.65,Travel

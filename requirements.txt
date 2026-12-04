@@ -1,5 +1,5 @@
 # --- Core app ---------------------------------------------------------------
-streamlit>=1.36
+streamlit>=1.49        # width='stretch' API (use_container_width removed)
 pandas>=2.0
 numpy>=1.26
 plotly>=5.20

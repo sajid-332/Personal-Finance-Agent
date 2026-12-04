@@ -1,12 +1,20 @@
-"""Dashboard page: metric cards, donut chart, monthly trend and transactions."""
+"""Dashboard page: metric cards, donut chart, monthly trend and transactions.
+
+All totals carry an explicit period label (Fix 5): a multi-month total is
+never presented next to a one-month number without saying so. Money-in rows
+(negative amounts) are shown as income/refunds, separate from gross spend.
+"""
 from __future__ import annotations
 
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+import analytics
 from config import CATEGORIES, CURRENCY
 from db import save_correction, update_transaction_category
+
+WIDTH = "stretch"  # replaces the deprecated use_container_width=True
 
 
 def render_dashboard(
@@ -22,38 +30,69 @@ def render_dashboard(
         st.warning("No transactions in this period - upload a CSV or load the demo dataset.")
         return
 
-    total = float(df["amount"].sum())
-    months_active = max(1, df["date"].str[:7].nunique())
-    spend_by_cat = df.groupby("category")["amount"].sum().sort_values(ascending=False)
+    period = analytics.period_label(df)
+    months = analytics.months_in_period(df)
+    spent = analytics.total_spent(df)
+    inflow = analytics.total_inflow(df)
+    refunds = analytics.refund_total(df)
+    net = inflow - spent
+
+    spend_by_cat = (
+        analytics.expense_rows(df).groupby("category")["amount"].sum().sort_values(ascending=False)
+    )
     top_cat = spend_by_cat.index[0] if not spend_by_cat.empty else "-"
     suspicious = int(scored["is_anomaly"].sum()) if not scored.empty else 0
 
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Total spent", f"{CURRENCY}{total:,.0f}")
-    m2.metric("Monthly average", f"{CURRENCY}{total / months_active:,.0f}")
-    m3.metric("Top category", top_cat, f"{CURRENCY}{spend_by_cat.iloc[0]:,.0f}")
+    m1.metric(f"Total spent ({period})", f"{CURRENCY}{spent:,.0f}")
+    m2.metric(f"Monthly average (over {months} months)", f"{CURRENCY}{analytics.monthly_average_spent(df):,.0f}")
+    m3.metric("Top expense category", top_cat, f"{CURRENCY}{spend_by_cat.iloc[0]:,.0f}")
     m4.metric("Suspicious charges", suspicious)
+
+    c1, c2 = st.columns(2)
+    c1.metric(
+        f"Income & refunds received ({period})",
+        f"{CURRENCY}{inflow:,.0f}",
+        f"incl. {CURRENCY}{refunds:,.0f} refunds",
+    )
+    c2.metric(f"Net over the period ({period})", f"{CURRENCY}{net:,.0f}")
 
     left, right = st.columns([1, 1.4])
     with left:
-        donut = px.pie(
-            values=spend_by_cat.values,
-            names=spend_by_cat.index,
-            hole=0.45,
-            color_discrete_sequence=px.colors.sequential.Emrld,
-        )
-        donut.update_layout(margin=dict(t=10, b=10, l=10, r=10), showlegend=False)
-        st.plotly_chart(donut, use_container_width=True)
+        if not spend_by_cat.empty:
+            donut = px.pie(
+                values=spend_by_cat.values,
+                names=spend_by_cat.index,
+                hole=0.45,
+                color_discrete_sequence=px.colors.sequential.Emrld,
+            )
+            donut.update_layout(margin=dict(t=10, b=10, l=10, r=10), showlegend=False)
+            st.plotly_chart(donut, width=WIDTH)
+        else:
+            st.info("No expense rows in this period.")
     with right:
-        monthly = df.assign(month=df["date"].str[:7]).groupby("month")["amount"].sum()
+        monthly_spend = analytics.monthly_spend_series(df)
+        monthly_in = analytics.monthly_inflow_series(df)
+        trend_df = pd.DataFrame(
+            {
+                "Spent": monthly_spend,
+                "Income & refunds": monthly_in.reindex(monthly_spend.index).fillna(0.0),
+            }
+        )
         trend = px.line(
-            x=monthly.index,
-            y=monthly.values,
+            trend_df,
+            x=trend_df.index,
+            y=["Spent", "Income & refunds"],
             markers=True,
-            labels={"x": "Month", "y": f"Spent ({CURRENCY})"},
+            labels={"x": "Month", "value": f"Amount ({CURRENCY})", "variable": ""},
         )
         trend.update_layout(margin=dict(t=10, b=10, l=10, r=10))
-        st.plotly_chart(trend, use_container_width=True)
+        st.plotly_chart(trend, width=WIDTH)
+
+    st.caption(
+        "Spending totals are gross expenses (amount > 0); salary credits and refunds "
+        "(amount < 0) are shown separately and are excluded from forecasts."
+    )
 
     _render_budget_bars(df, budgets)
     _render_transaction_editor(df)
@@ -62,14 +101,14 @@ def render_dashboard(
 
 def _render_budget_bars(df: pd.DataFrame, budgets: list[dict]) -> None:
     """Progress bar per budget against the latest month in the period."""
-    st.markdown("#### Budget usage (latest month)")
+    st.markdown("#### Budget usage (latest month in the period only)")
     if not budgets:
         st.caption("No budgets yet - ask the chat agent, e.g. 'Set a monthly limit of 6000 for Food'.")
         return
     current_month = df["date"].max()[:7]
     for budget in budgets:
         mask = (df["category"] == budget["category"]) & (df["date"].str.startswith(current_month))
-        spent = float(df[mask]["amount"].sum())
+        spent = float(df[mask]["amount"].clip(lower=0).sum())
         limit = float(budget["monthly_limit"])
         ratio = min(1.0, spent / limit) if limit > 0 else 0.0
         st.write(f"**{budget['category']}** - {CURRENCY}{spent:,.0f} of {CURRENCY}{limit:,.0f}")
@@ -83,8 +122,8 @@ def _render_transaction_editor(df: pd.DataFrame) -> None:
         view["category"] = view["category"].fillna("(uncategorized)")
         edited = st.data_editor(
             view,
+            width=WIDTH,
             hide_index=True,
-            use_container_width=True,
             column_config={
                 "category": st.column_config.SelectboxColumn(
                     "Category", options=["(uncategorized)"] + CATEGORIES
@@ -102,7 +141,7 @@ def _render_transaction_editor(df: pd.DataFrame) -> None:
             saved = 0
             for row in changed.itertuples():
                 update_transaction_category(int(row.id), row.category, 1.0, 1)
-                save_correction(row.description, row.category, row.date)
+                save_correction(row.description, row.category, row.date, transaction_id=int(row.id))
                 saved += 1
             if saved:
                 st.cache_data.clear()
@@ -136,6 +175,6 @@ def _render_low_confidence_review(rows: list[dict]) -> None:
             )
             if col_button.button("Confirm", key=f"ok-{row['id']}"):
                 update_transaction_category(int(row["id"]), choice, 1.0, 1)
-                save_correction(row["description"], choice, row["date"])
+                save_correction(row["description"], choice, row["date"], transaction_id=int(row["id"]))
                 st.cache_data.clear()
                 st.rerun()

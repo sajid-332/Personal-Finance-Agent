@@ -1,0 +1,429 @@
+date,description,amount,category
+2024-10-02,Courier & logistics charge,1683.76,Others
+2024-10-02,Printing & stationery bulk,2003.24,Others
+2024-10-04,Executive lunch catering,4639.01,Food
+2024-10-06,Emergency pharmacy invoice,1567.79,Health
+2024-10-06,Wholesale pantry supplier,8266.77,Groceries
+2024-10-07,Legal retainer fee,8267.51,Others
+2024-10-08,Business class air booking,23359.0,Travel
+2024-10-09,Office furniture outlet,18080.98,Shopping
+2024-10-10,Hotel invoice - outbound trip,8426.92,Travel
+2024-10-10,Team iftar bulk order,6537.05,Food
+2024-10-12,Bulk electronics procurement,14447.81,Shopping
+2024-10-12,Team iftar bulk order,6832.66,Food
+2024-10-13,Team outing expense,5563.03,Entertainment
+2024-10-14,Client dinner - grill house,5762.5,Food
+2024-10-16,Business payout - owner drawings,-127598.08,Income
+2024-10-16,Commercial electricity bill,5406.42,Bills
+2024-10-16,Printing & stationery bulk,2054.69,Others
+2024-10-17,Client visit cab day-hire,2225.45,Travel
+2024-10-18,Business class air booking,15959.67,Travel
+2024-10-18,Business payout - owner drawings,-95228.8,Income
+2024-10-23,Commercial electricity bill,6382.42,Bills
+2024-10-23,Legal retainer fee,9581.72,Others
+2024-10-24,Client dinner - grill house,4577.26,Food
+2024-10-24,Client hospitality - golf club,5840.5,Entertainment
+2024-10-26,Commercial electricity bill,6638.27,Bills
+2024-10-26,Wholesale pantry supplier,7241.32,Groceries
+2024-10-27,Client dinner - grill house,2671.57,Food
+2024-10-27,Office space rent - Banani floor,47234.28,Rent
+2024-11-02,Printing & stationery bulk,1674.41,Others
+2024-11-03,Client dinner - grill house,3429.59,Food
+2024-11-03,Client hospitality - golf club,8017.82,Entertainment
+2024-11-03,Office furniture outlet,19756.44,Shopping
+2024-11-03,Office space rent - Banani floor,48121.88,Rent
+2024-11-03,Team outing expense,4853.66,Entertainment
+2024-11-04,Client dinner - grill house,4711.57,Food
+2024-11-04,Hotel invoice - outbound trip,13836.52,Travel
+2024-11-05,Printing & stationery bulk,1855.97,Others
+2024-11-07,Business payout - owner drawings,-132772.51,Income
+2024-11-07,Client dinner - grill house,3952.95,Food
+2024-11-09,Courier & logistics charge,1913.39,Others
+2024-11-10,Commercial electricity bill,7025.34,Bills
+2024-11-11,Office fiber lease line,5243.24,Bills
+2024-11-11,Team outing expense,4168.67,Entertainment
+2024-11-12,Legal retainer fee,7139.65,Others
+2024-11-12,Office fiber lease line,4605.62,Bills
+2024-11-13,Executive lunch catering,4866.02,Food
+2024-11-13,Hotel invoice - outbound trip,13246.42,Travel
+2024-11-13,Wholesale pantry supplier,9895.54,Groceries
+2024-11-15,Client visit cab day-hire,1597.79,Travel
+2024-11-17,Business class air booking,19864.91,Travel
+2024-11-18,Hotel invoice - outbound trip,17603.03,Travel
+2024-11-21,Executive lunch catering,5092.66,Food
+2024-11-23,Corporate health checkup,6398.72,Health
+2024-11-24,Office furniture outlet,25529.67,Shopping
+2024-11-26,Business class air booking,15221.05,Travel
+2024-11-26,Client dinner - grill house,2231.65,Food
+2024-11-27,Office fiber lease line,4839.83,Bills
+2024-12-04,Client dinner - grill house,2575.82,Food
+2024-12-04,Office fiber lease line,5031.49,Bills
+2024-12-04,Office furniture outlet,10744.76,Shopping
+2024-12-07,Bulk electronics procurement,28622.35,Shopping
+2024-12-07,Business class air booking,12833.69,Travel
+2024-12-07,Client hospitality - golf club,7118.33,Entertainment
+2024-12-07,Wholesale pantry supplier,7189.02,Groceries
+2024-12-08,Executive lunch catering,5447.75,Food
+2024-12-09,Business payout - owner drawings,-125264.77,Income
+2024-12-09,Client visit cab day-hire,1303.98,Travel
+2024-12-10,Client dinner - grill house,4001.76,Food
+2024-12-12,Client dinner - grill house,4171.05,Food
+2024-12-12,Courier & logistics charge,2070.07,Others
+2024-12-12,Executive lunch catering,5152.39,Food
+2024-12-14,Client visit cab day-hire,2244.39,Travel
+2024-12-14,Legal retainer fee,8231.26,Others
+2024-12-16,Business class air booking,16649.36,Travel
+2024-12-16,Client dinner - grill house,4354.45,Food
+2024-12-16,Corporate health checkup,7489.24,Health
+2024-12-16,Legal retainer fee,10120.36,Others
+2024-12-16,Office space rent - Banani floor,45938.18,Rent
+2024-12-16,Wholesale pantry supplier,8193.99,Groceries
+2024-12-18,Client dinner - grill house,5186.48,Food
+2024-12-19,Business payout - owner drawings,-106644.57,Income
+2024-12-19,Courier & logistics charge,1755.49,Others
+2024-12-21,Hotel invoice - outbound trip,19300.72,Travel
+2024-12-21,Team outing expense,3872.8,Entertainment
+2024-12-27,Bulk electronics procurement,21395.98,Shopping
+2024-12-28,Office fiber lease line,4466.98,Bills
+2025-01-01,Team iftar bulk order,7964.68,Food
+2025-01-04,Client visit cab day-hire,1566.36,Travel
+2025-01-04,Printing & stationery bulk,2025.77,Others
+2025-01-05,Executive lunch catering,6955.43,Food
+2025-01-06,Bulk electronics procurement,23550.35,Shopping
+2025-01-06,Business class air booking,18927.95,Travel
+2025-01-06,Client visit cab day-hire,2709.32,Travel
+2025-01-07,Business payout - owner drawings,-98648.85,Income
+2025-01-07,Emergency pharmacy invoice,2196.19,Health
+2025-01-08,Client dinner - grill house,3599.81,Food
+2025-01-09,Warehouse utility bill,2351.36,Bills
+2025-01-10,Team iftar bulk order,7268.87,Food
+2025-01-11,Team iftar bulk order,7297.79,Food
+2025-01-11,Team iftar bulk order,7268.87,Food
+2025-01-12,Courier & logistics charge,2180.8,Others
+2025-01-12,Office space rent - Banani floor,45412.88,Rent
+2025-01-15,Business payout - owner drawings,-107322.54,Income
+2025-01-15,Warehouse utility bill,3539.88,Bills
+2025-01-16,Wholesale pantry supplier,4280.06,Groceries
+2025-01-18,Client dinner - grill house,5584.0,Food
+2025-01-19,Legal retainer fee,6430.65,Others
+2025-01-21,Client visit cab day-hire,2379.32,Travel
+2025-01-21,Courier & logistics charge,730.57,Others
+2025-01-22,Business class air booking,16440.18,Travel
+2025-01-22,Executive lunch catering,4713.08,Food
+2025-01-22,Hotel invoice - outbound trip,15737.6,Travel
+2025-01-22,Team outing expense,2893.85,Entertainment
+2025-01-24,Office furniture outlet,10482.9,Shopping
+2025-01-25,Hotel invoice - outbound trip,14098.99,Travel
+2025-01-25,Team outing expense,2621.2,Entertainment
+2025-01-26,Team outing expense,2621.2,Entertainment
+2025-01-28,Team iftar bulk order,4677.78,Food
+2025-02-01,Client hospitality - golf club,4444.16,Entertainment
+2025-02-03,Commercial electricity bill,7502.26,Bills
+2025-02-03,Courier & logistics charge,1923.33,Others
+2025-02-07,Office furniture outlet,12583.12,Shopping
+2025-02-07,Printing & stationery bulk,925.19,Others
+2025-02-08,Client dinner - grill house,3501.61,Food
+2025-02-09,Executive lunch catering,4539.01,Food
+2025-02-10,Office fiber lease line,4919.75,Bills
+2025-02-10,Team iftar bulk order,8674.14,Food
+2025-02-11,Business class air booking,17339.91,Travel
+2025-02-11,Corporate health checkup,5153.57,Health
+2025-02-11,Legal retainer fee,7807.17,Others
+2025-02-12,Office space rent - Banani floor,49414.07,Rent
+2025-02-13,Business payout - owner drawings,-109050.15,Income
+2025-02-13,Business payout - owner drawings,-97613.02,Income
+2025-02-14,Courier & logistics charge,2167.27,Others
+2025-02-15,Wholesale pantry supplier,8748.99,Groceries
+2025-02-16,Client dinner - grill house,2132.94,Food
+2025-02-17,Commercial electricity bill,7032.95,Bills
+2025-02-17,Team iftar bulk order,7476.34,Food
+2025-02-18,Client dinner - grill house,5095.75,Food
+2025-02-19,Client hospitality - golf club,4022.21,Entertainment
+2025-02-19,Hotel invoice - outbound trip,11981.94,Travel
+2025-02-20,Hotel invoice - outbound trip,12750.33,Travel
+2025-02-21,Office furniture outlet,16778.17,Shopping
+2025-02-26,Hotel invoice - outbound trip,11820.22,Travel
+2025-02-27,Wholesale pantry supplier,5568.35,Groceries
+2025-03-01,Business class air booking,19999.21,Travel
+2025-03-02,Client dinner - grill house,4525.1,Food
+2025-03-02,Wholesale pantry supplier,5541.53,Groceries
+2025-03-06,Client hospitality - golf club,4526.64,Entertainment
+2025-03-06,Emergency pharmacy invoice,1156.28,Health
+2025-03-07,Business class air booking,17888.65,Travel
+2025-03-07,Commercial electricity bill,7212.82,Bills
+2025-03-08,Client dinner - grill house,4607.88,Food
+2025-03-08,Wholesale pantry supplier,8853.52,Groceries
+2025-03-11,Executive lunch catering,5202.73,Food
+2025-03-11,Executive lunch catering,5047.38,Food
+2025-03-11,Office space rent - Banani floor,46172.76,Rent
+2025-03-11,Team iftar bulk order,10199.89,Food
+2025-03-15,Business payout - owner drawings,-96862.74,Income
+2025-03-17,Executive lunch catering,4075.24,Food
+2025-03-18,Bulk electronics procurement,31658.58,Shopping
+2025-03-18,Client visit cab day-hire,1251.68,Travel
+2025-03-18,Hotel invoice - outbound trip,10933.55,Travel
+2025-03-21,Courier & logistics charge,1653.94,Others
+2025-03-21,Office fiber lease line,4888.1,Bills
+2025-03-21,Office fiber lease line,4884.23,Bills
+2025-03-22,Business payout - owner drawings,-130664.55,Income
+2025-03-23,Client visit cab day-hire,1778.25,Travel
+2025-03-23,Courier & logistics charge,2253.94,Others
+2025-03-26,Office fiber lease line,4933.68,Bills
+2025-03-26,Team outing expense,4101.82,Entertainment
+2025-03-27,Courier & logistics charge,1837.21,Others
+2025-03-28,Courier & logistics charge,2391.56,Others
+2025-04-01,Wholesale pantry supplier,9969.75,Groceries
+2025-04-02,Client dinner - grill house,4188.06,Food
+2025-04-05,Business class air booking,15519.38,Travel
+2025-04-05,Warehouse utility bill,3241.76,Bills
+2025-04-06,Business class air booking,14291.87,Travel
+2025-04-06,Courier & logistics charge,2142.71,Others
+2025-04-08,Office space rent - Banani floor,45396.67,Rent
+2025-04-08,Team iftar bulk order,5327.95,Food
+2025-04-09,Legal retainer fee,7807.28,Others
+2025-04-09,Legal retainer fee,6191.33,Others
+2025-04-10,Business class air booking,22448.74,Travel
+2025-04-12,Business class air booking,15640.37,Travel
+2025-04-13,Client visit cab day-hire,1072.74,Travel
+2025-04-13,Courier & logistics charge,2166.22,Others
+2025-04-13,Team iftar bulk order,6478.52,Food
+2025-04-15,Client hospitality - golf club,4999.14,Entertainment
+2025-04-17,Printing & stationery bulk (flagship),57000.0,Others
+2025-04-17,Team iftar bulk order,9779.09,Food
+2025-04-18,Bulk electronics procurement,15984.52,Shopping
+2025-04-18,Team iftar bulk order,8680.72,Food
+2025-04-18,Wholesale pantry supplier,6907.83,Groceries
+2025-04-19,Client dinner - grill house,3034.81,Food
+2025-04-20,Client dinner - grill house,3177.03,Food
+2025-04-20,Office fiber lease line,4968.5,Bills
+2025-04-21,Corporate health checkup,5025.16,Health
+2025-04-22,Business payout - owner drawings,-90424.02,Income
+2025-04-22,Client hospitality - golf club,7666.7,Entertainment
+2025-04-23,Bulk electronics procurement,17174.94,Shopping
+2025-04-25,Client visit cab day-hire,1615.16,Travel
+2025-04-28,Business payout - owner drawings,-132085.88,Income
+2025-05-02,Bulk electronics procurement,12219.66,Shopping
+2025-05-02,Client dinner - grill house,3834.36,Food
+2025-05-02,Team outing expense,4625.82,Entertainment
+2025-05-03,Commercial electricity bill,6528.39,Bills
+2025-05-04,Business payout - owner drawings,-108202.62,Income
+2025-05-06,Business class air booking,14692.47,Travel
+2025-05-06,Emergency pharmacy invoice,1811.81,Health
+2025-05-08,Wholesale pantry supplier,6832.35,Groceries
+2025-05-09,Executive lunch catering,4032.54,Food
+2025-05-11,Legal retainer fee,7534.06,Others
+2025-05-13,Bulk electronics procurement,32111.84,Shopping
+2025-05-14,Bulk electronics procurement,32111.84,Shopping
+2025-05-15,Team iftar bulk order,6916.76,Food
+2025-05-16,Business payout - owner drawings,-77279.99,Income
+2025-05-16,Hotel invoice - outbound trip,9914.68,Travel
+2025-05-16,Team iftar bulk order,5164.18,Food
+2025-05-16,Wholesale pantry supplier,8395.95,Groceries
+2025-05-17,Business class air booking,17096.36,Travel
+2025-05-17,Legal retainer fee,7931.97,Others
+2025-05-17,Team iftar bulk order,4888.7,Food
+2025-05-18,Business class air booking,15832.87,Travel
+2025-05-18,Warehouse utility bill,3806.08,Bills
+2025-05-20,Printing & stationery bulk,2265.09,Others
+2025-05-24,Office space rent - Banani floor,44404.01,Rent
+2025-05-25,Executive lunch catering,6063.01,Food
+2025-05-25,Hotel invoice - outbound trip,12833.4,Travel
+2025-05-26,Executive lunch catering,4526.58,Food
+2025-05-27,Warehouse utility bill,3663.11,Bills
+2025-05-28,Business class air booking,16916.87,Travel
+2025-05-28,Legal retainer fee,10135.11,Others
+2025-06-02,Team iftar bulk order,8732.99,Food
+2025-06-05,Business class air booking,13564.38,Travel
+2025-06-05,Business payout - owner drawings,-123857.06,Income
+2025-06-05,Client visit cab day-hire,2105.22,Travel
+2025-06-06,Client visit cab day-hire,1799.87,Travel
+2025-06-06,Team iftar bulk order,5587.67,Food
+2025-06-07,Client visit cab day-hire,2362.44,Travel
+2025-06-08,Client dinner - grill house,3850.92,Food
+2025-06-08,Warehouse utility bill,4287.86,Bills
+2025-06-09,Client dinner - grill house,6285.17,Food
+2025-06-09,Office space rent - Banani floor,44663.37,Rent
+2025-06-10,Client visit cab day-hire,1203.47,Travel
+2025-06-10,Legal retainer fee,6377.57,Others
+2025-06-11,Business payout - owner drawings,-108373.06,Income
+2025-06-13,Team outing expense,4780.17,Entertainment
+2025-06-14,Executive lunch catering,6662.06,Food
+2025-06-15,Printing & stationery bulk,2015.79,Others
+2025-06-16,Warehouse utility bill,3070.0,Bills
+2025-06-18,Courier & logistics charge,721.99,Others
+2025-06-18,Office furniture outlet,16637.12,Shopping
+2025-06-20,Bulk electronics procurement,25980.88,Shopping
+2025-06-20,Wholesale pantry supplier,7223.03,Groceries
+2025-06-21,Commercial electricity bill,5410.19,Bills
+2025-06-21,Hotel invoice - outbound trip,17096.96,Travel
+2025-06-21,Team outing expense,4316.31,Entertainment
+2025-06-24,Corporate health checkup,7852.44,Health
+2025-06-26,Wholesale pantry supplier,11145.86,Groceries
+2025-06-28,Hotel invoice - outbound trip,14676.93,Travel
+2025-06-28,Printing & stationery bulk,1931.39,Others
+2025-07-01,Client dinner - grill house,4065.59,Food
+2025-07-02,Courier & logistics charge,1699.89,Others
+2025-07-02,Legal retainer fee,7375.2,Others
+2025-07-03,Office space rent - Banani floor,50943.86,Rent
+2025-07-06,Commercial electricity bill,8669.45,Bills
+2025-07-06,Team iftar bulk order,5102.37,Food
+2025-07-08,Executive lunch catering,5258.17,Food
+2025-07-09,Executive lunch catering,2832.98,Food
+2025-07-09,Office fiber lease line,4803.7,Bills
+2025-07-11,Business payout - owner drawings,-104881.87,Income
+2025-07-16,Office furniture outlet,10747.42,Shopping
+2025-07-16,Wholesale pantry supplier,8145.36,Groceries
+2025-07-17,Client hospitality - golf club,6622.75,Entertainment
+2025-07-17,Corporate health checkup,4981.26,Health
+2025-07-20,Client hospitality - golf club,4945.46,Entertainment
+2025-07-21,Hotel invoice - outbound trip,15007.2,Travel
+2025-07-21,Hotel invoice - outbound trip,11002.11,Travel
+2025-07-22,Bulk electronics procurement,16862.05,Shopping
+2025-07-22,Courier & logistics charge,1759.97,Others
+2025-07-24,Client dinner - grill house,4340.94,Food
+2025-07-25,Hotel invoice - outbound trip,13610.29,Travel
+2025-07-27,Hotel invoice - outbound trip,15551.01,Travel
+2025-07-27,Wholesale pantry supplier,9509.66,Groceries
+2025-07-28,Business payout - owner drawings,-123472.64,Income
+2025-07-28,Commercial electricity bill,5497.28,Bills
+2025-07-28,Courier & logistics charge,1247.13,Others
+2025-08-02,Executive lunch catering,6272.79,Food
+2025-08-03,Team iftar bulk order,4756.8,Food
+2025-08-05,Business payout - owner drawings,-89540.97,Income
+2025-08-06,Client dinner - grill house,4418.14,Food
+2025-08-07,Courier & logistics charge,623.64,Others
+2025-08-07,Office space rent - Banani floor,48212.0,Rent
+2025-08-08,Business payout - owner drawings,-110814.15,Income
+2025-08-08,Wholesale pantry supplier,14235.88,Groceries
+2025-08-09,Team iftar bulk order,5675.59,Food
+2025-08-10,Office furniture outlet,17106.97,Shopping
+2025-08-11,Office furniture outlet,22245.08,Shopping
+2025-08-11,Office furniture outlet,17106.97,Shopping
+2025-08-15,Client visit cab day-hire,3103.16,Travel
+2025-08-15,Emergency pharmacy invoice,1430.43,Health
+2025-08-17,Client hospitality - golf club,6969.47,Entertainment
+2025-08-17,Warehouse utility bill,2237.7,Bills
+2025-08-20,Client visit cab day-hire,2878.53,Travel
+2025-08-21,Client visit cab day-hire,2005.2,Travel
+2025-08-21,Executive lunch catering,5613.39,Food
+2025-08-23,Courier & logistics charge,1420.65,Others
+2025-08-24,Legal retainer fee,8631.01,Others
+2025-08-25,Client visit cab day-hire,1674.16,Travel
+2025-08-25,Executive lunch catering,3862.05,Food
+2025-08-25,Warehouse utility bill,3858.93,Bills
+2025-08-27,Client hospitality - golf club,5268.42,Entertainment
+2025-08-27,Team iftar bulk order,7841.7,Food
+2025-09-03,Business payout - owner drawings,-112331.48,Income
+2025-09-04,Office space rent - Banani floor,45272.31,Rent
+2025-09-04,Warehouse utility bill,3247.22,Bills
+2025-09-04,Wholesale pantry supplier,14874.4,Groceries
+2025-09-05,Client hospitality - golf club,3696.75,Entertainment
+2025-09-06,Client hospitality - golf club,3696.75,Entertainment
+2025-09-08,Executive lunch catering,6950.23,Food
+2025-09-08,Legal retainer fee,7920.53,Others
+2025-09-11,Business class air booking,16052.77,Travel
+2025-09-11,Emergency pharmacy invoice,1599.26,Health
+2025-09-12,Wholesale pantry supplier,8030.18,Groceries
+2025-09-13,Team iftar bulk order,7487.33,Food
+2025-09-14,Client visit cab day-hire,1374.24,Travel
+2025-09-15,Hotel invoice - outbound trip,15346.21,Travel
+2025-09-16,Client hospitality - golf club,7195.88,Entertainment
+2025-09-16,Team iftar bulk order,5635.22,Food
+2025-09-18,Business payout - owner drawings,-121452.01,Income
+2025-09-19,Printing & stationery bulk,1969.3,Others
+2025-09-20,Client visit cab day-hire,1708.59,Travel
+2025-09-24,Client visit cab day-hire (flagship),38400.0,Travel
+2025-09-24,Office fiber lease line,5059.5,Bills
+2025-09-25,Office furniture outlet,26817.45,Shopping
+2025-09-27,Bulk electronics procurement,20611.96,Shopping
+2025-09-27,Client dinner - grill house,3280.34,Food
+2025-09-27,Courier & logistics charge,1526.0,Others
+2025-09-28,Team iftar bulk order,4400.77,Food
+2025-10-02,Wholesale pantry supplier,8644.83,Groceries
+2025-10-06,Office furniture outlet,22317.64,Shopping
+2025-10-06,Team iftar bulk order,6578.13,Food
+2025-10-07,Refund - bulk electronics procurement,-6156.74,Shopping
+2025-10-09,Bulk electronics procurement,29119.48,Shopping
+2025-10-09,Business payout - owner drawings,-83131.97,Income
+2025-10-10,Courier & logistics charge,1631.44,Others
+2025-10-10,Hotel invoice - outbound trip,15131.53,Travel
+2025-10-11,Courier & logistics charge,1911.93,Others
+2025-10-11,Emergency pharmacy invoice,668.42,Health
+2025-10-12,Legal retainer fee,7174.38,Others
+2025-10-13,Courier & logistics charge,1027.56,Others
+2025-10-15,Hotel invoice - outbound trip,13367.77,Travel
+2025-10-15,Office fiber lease line,4827.73,Bills
+2025-10-15,Warehouse utility bill,3106.02,Bills
+2025-10-16,Office furniture outlet,13646.03,Shopping
+2025-10-16,Team iftar bulk order,6950.28,Food
+2025-10-17,Business payout - owner drawings,-122387.94,Income
+2025-10-18,Hotel invoice - outbound trip,16149.67,Travel
+2025-10-20,Business class air booking,16080.53,Travel
+2025-10-20,Client dinner - grill house,2693.01,Food
+2025-10-21,Office space rent - Banani floor,50903.36,Rent
+2025-10-22,Client hospitality - golf club,6156.92,Entertainment
+2025-10-22,Warehouse utility bill,3046.74,Bills
+2025-10-23,Legal retainer fee,7982.75,Others
+2025-10-23,Warehouse utility bill,4374.49,Bills
+2025-10-23,Wholesale pantry supplier,11500.45,Groceries
+2025-10-28,Client hospitality - golf club,7538.1,Entertainment
+2025-10-28,Executive lunch catering,3992.03,Food
+2025-11-01,Client dinner - grill house,3470.5,Food
+2025-11-01,Corporate health checkup,6270.89,Health
+2025-11-02,Team iftar bulk order,8981.97,Food
+2025-11-02,Wholesale pantry supplier,9763.88,Groceries
+2025-11-03,Bulk electronics procurement,29074.51,Shopping
+2025-11-03,Business class air booking,11052.29,Travel
+2025-11-03,Business payout - owner drawings,-101076.13,Income
+2025-11-03,Client dinner - grill house,6604.88,Food
+2025-11-04,Business payout - owner drawings,-124169.23,Income
+2025-11-05,Office space rent - Banani floor,46599.85,Rent
+2025-11-05,Wholesale pantry supplier,11923.77,Groceries
+2025-11-10,Hotel invoice - outbound trip,15084.78,Travel
+2025-11-12,Refund - bulk electronics procurement,-4646.31,Shopping
+2025-11-13,Executive lunch catering,4428.49,Food
+2025-11-13,Team iftar bulk order,5564.13,Food
+2025-11-13,Team iftar bulk order,5551.46,Food
+2025-11-14,Warehouse utility bill,2968.18,Bills
+2025-11-15,Printing & stationery bulk,3491.15,Others
+2025-11-16,Bulk electronics procurement,15393.46,Shopping
+2025-11-16,Business class air booking,19170.54,Travel
+2025-11-17,Printing & stationery bulk,2746.62,Others
+2025-11-19,Client hospitality - golf club,4951.6,Entertainment
+2025-11-19,Printing & stationery bulk,2413.01,Others
+2025-11-19,Warehouse utility bill,3367.96,Bills
+2025-11-20,Team iftar bulk order,8112.46,Food
+2025-11-22,Printing & stationery bulk,3089.44,Others
+2025-11-24,Bulk electronics procurement,22104.22,Shopping
+2025-11-26,Client hospitality - golf club,3951.87,Entertainment
+2025-11-28,Client visit cab day-hire,1579.24,Travel
+2025-12-06,Office furniture outlet,16466.17,Shopping
+2025-12-07,Client visit cab day-hire,1782.65,Travel
+2025-12-07,Commercial electricity bill,7127.33,Bills
+2025-12-08,Business class air booking,18189.84,Travel
+2025-12-08,Emergency pharmacy invoice,712.76,Health
+2025-12-08,Hotel invoice - outbound trip,14778.71,Travel
+2025-12-09,Courier & logistics charge,1784.14,Others
+2025-12-09,Legal retainer fee,6674.69,Others
+2025-12-10,Client hospitality - golf club,5330.6,Entertainment
+2025-12-10,Client visit cab day-hire,2686.64,Travel
+2025-12-11,Warehouse utility bill,2565.21,Bills
+2025-12-12,Client dinner - grill house,5711.82,Food
+2025-12-12,Office furniture outlet,17507.35,Shopping
+2025-12-13,Hotel invoice - outbound trip,14842.35,Travel
+2025-12-14,Business class air booking,18743.67,Travel
+2025-12-15,Team iftar bulk order,5897.38,Food
+2025-12-16,Team iftar bulk order,9125.73,Food
+2025-12-18,Business payout - owner drawings,-123888.34,Income
+2025-12-18,Legal retainer fee,7919.66,Others
+2025-12-18,Office fiber lease line,4224.96,Bills
+2025-12-19,Wholesale pantry supplier,8776.23,Groceries
+2025-12-20,Bulk electronics procurement,22223.26,Shopping
+2025-12-21,Legal retainer fee,8681.04,Others
+2025-12-22,Business payout - owner drawings,-97955.2,Income
+2025-12-22,Team outing expense,4382.54,Entertainment
+2025-12-22,Wholesale pantry supplier,12394.12,Groceries
+2025-12-23,Executive lunch catering,4319.08,Food
+2025-12-24,Hotel invoice - outbound trip,14338.68,Travel
+2025-12-24,Office space rent - Banani floor,50222.83,Rent
+2025-12-26,Client dinner - grill house,3743.02,Food

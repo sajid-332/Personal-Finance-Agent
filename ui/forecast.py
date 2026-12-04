@@ -8,6 +8,8 @@ import streamlit as st
 from config import CATEGORIES, CURRENCY
 from ml import forecaster
 
+WIDTH = "stretch"  # replaces the deprecated use_container_width=True
+
 
 @st.cache_data(show_spinner=False)
 def _forecast_for(df: pd.DataFrame, category: str | None) -> dict:
@@ -77,7 +79,7 @@ def render_forecast(df: pd.DataFrame) -> None:
         yaxis_title=f"Spent ({CURRENCY})",
         legend=dict(orientation="h", yanchor="bottom", y=1.02),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width=WIDTH)
 
     c1, c2, c3 = st.columns(3)
     c1.metric("Forecast", f"{CURRENCY}{point:,.0f}")
@@ -89,10 +91,23 @@ def render_forecast(df: pd.DataFrame) -> None:
         f"MAPE {chosen['mape']}%" if chosen.get("mape") is not None else None,
     )
 
+    metrics = result.get("metrics", {})
+    if metrics.get("note"):
+        st.caption(f"Reliability note: {metrics['note']}.")
+    if comparison.get("baseline_beats_model"):
+        st.caption(
+            "The naive 'repeat last month' baseline scored as well as or better than the "
+            "model on this series - treat the forecast with extra caution."
+        )
+
     st.markdown("#### Model comparison (walk-forward validation)")
-    table = pd.DataFrame({k: v for k, v in comparison.items() if k != "best"}).T
+    table = pd.DataFrame({k: v for k, v in comparison.items() if k not in {"best", "baseline_beats_model"}}).T
     table["chosen"] = [k == comparison.get("best") for k in table.index]
-    st.dataframe(table, use_container_width=True)
+    st.dataframe(table, width=WIDTH)
+    st.caption(
+        "The model row named 'sklearn-gbr' means xgboost is not installed and sklearn's "
+        "GradientBoosting is used - it is never reported as 'XGBoost'."
+    )
 
     st.markdown("#### Next month by category")
     rows = _category_forecasts(df)

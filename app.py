@@ -1,8 +1,13 @@
 """Personal Finance Agent - Streamlit entry point.
 
 Run with:  ``streamlit run app.py``
+
+This is a single-user, local demo app: one SQLite file, no authentication,
+no concurrency hardening. Do not use it with real production bank data.
 """
 from __future__ import annotations
+
+import os
 
 from datetime import date, timedelta
 
@@ -11,9 +16,10 @@ import streamlit as st
 
 import db as database
 from agent.graph import PersonalFinanceAgent
-from config import LOW_CONFIDENCE_THRESHOLD
+from config import DEMO_DATA_DIR, ENABLE_LLM_ENV, LOW_CONFIDENCE_THRESHOLD
 from ml import anomaly
 from tools import finance_tools
+from tools.importer import import_rows
 from ui import anomalies as anomalies_page
 from ui import chat
 from ui import dashboard as dashboard_page
@@ -23,7 +29,8 @@ st.set_page_config(page_title="Personal Finance Agent", layout="wide")
 st.title("Personal Finance Agent")
 st.caption(
     "Upload a bank CSV - get automatic categories, spending forecasts, "
-    "anomaly alerts and a chat agent that shows its work."
+    "anomaly alerts and a chat agent that shows its work. "
+    "**Single-user local demo** - one SQLite file, no login, not multi-user safe."
 )
 
 database.init_db()
@@ -31,7 +38,7 @@ database.init_db()
 
 @st.cache_resource(show_spinner=False)
 def get_agent() -> PersonalFinanceAgent:
-    """One agent per session (uses Claude when the API key is present)."""
+    """One agent per session (uses Claude only when explicitly opted in)."""
     return PersonalFinanceAgent()
 
 
@@ -51,12 +58,28 @@ def score_anomalies(df: pd.DataFrame) -> pd.DataFrame:
     return anomaly.flag_anomalies(df)
 
 
-def import_rows(rows: list[dict]) -> None:
-    """Insert raw rows, auto-categorize and refresh every cache."""
-    database.insert_transactions(rows)
+def import_rows_and_refresh(rows: list[dict], filename: str | None = None) -> dict:
+    """Idempotent import, auto-categorize and refresh every cache."""
+    result = import_rows(rows, filename=filename)
     finance_tools.categorize_transactions_tool()
     load_transactions_df.clear()
     score_anomalies.clear()
+    return result
+
+
+def _show_import_result(result: dict) -> None:
+    if result["already_imported"]:
+        st.info(result["summary"])
+    else:
+        st.success(result["summary"])
+        if result["ambiguous_duplicates"]:
+            st.warning(
+                "Possible double charges inside the file (kept, not silently dropped): "
+                + "; ".join(
+                    f"{d['date']} {d['description']} ({d['amount']})"
+                    for d in result["ambiguous_duplicates"][:5]
+                )
+            )
 
 
 # --- sidebar -------------------------------------------------------------------
@@ -70,20 +93,26 @@ with st.sidebar:
         if missing:
             st.error(f"CSV is missing columns: {', '.join(sorted(missing))}")
         elif st.button(f"Import {len(frame)} transactions"):
-            import_rows(frame[["date", "description", "amount"]].to_dict("records"))
-            st.success("Imported and categorized.")
+            result = import_rows_and_refresh(
+                frame[["date", "description", "amount"]].to_dict("records"),
+                filename=getattr(uploaded, "name", None),
+            )
+            _show_import_result(result)
 
-    if st.button("Load demo dataset"):
-        from data.synthetic_generator import generate_transactions
-
-        demo = generate_transactions(months=18, seed=42)
-        import_rows(
-            [
-                {"date": r["date"], "description": r["description"], "amount": r["amount"]}
-                for r in demo
-            ]
-        )
-        st.success(f"Loaded {len(demo)} demo transactions.")
+    demo_files = sorted(
+        p.name for p in DEMO_DATA_DIR.glob("*.csv")
+    ) if DEMO_DATA_DIR.exists() else []
+    if demo_files:
+        demo_choice = st.selectbox("Synthetic demo dataset", demo_files)
+        if st.button(f"Load demo dataset: {demo_choice}"):
+            demo_frame = pd.read_csv(DEMO_DATA_DIR / demo_choice)
+            result = import_rows_and_refresh(
+                demo_frame[["date", "description", "amount"]].to_dict("records"),
+                filename=demo_choice,
+            )
+            _show_import_result(result)
+    else:
+        st.caption("Demo datasets are generated with `make demo` (data/demo_generator.py).")
 
     st.header("2. Filters")
     min_date_s, max_date_s = database.fetch_date_bounds()
@@ -103,12 +132,41 @@ with st.sidebar:
     income = st.number_input("Monthly income", min_value=0.0, value=45000.0, step=1000.0)
 
     st.header("3. Model")
+    st.caption(
+        "**What each button does**\n"
+        "- *Re-categorize pending rows*: fills categories **only for rows that have "
+        "none** (or were left unconfirmed). It never overwrites categories you confirmed.\n"
+        "- *Retrain with my corrections*: rebuilds the model from the CSV, the demo "
+        "datasets (if ticked) and your latest correction per description. Existing "
+        "transaction rows are not changed by a retrain."
+    )
     if st.button("Re-categorize pending rows"):
         result = finance_tools.categorize_transactions_tool()
         score_anomalies.clear()
-        st.success(result["summary"])
+        st.success(
+            f"Processed {result['categorized']} pending row(s) "
+            f"(already-categorized rows were skipped; {len(result['low_confidence'])} "
+            "need confirmation)."
+        )
+    include_demo = st.checkbox("Include demo datasets in retraining", value=False)
     if st.button("Retrain with my corrections"):
-        st.success(finance_tools.retrain_categorizer()["summary"])
+        result = finance_tools.retrain_categorizer(include_demo=include_demo)
+        st.success(
+            f"Trained on {result['rows']} rows ({result['source']}) at {result['trained_at']}. "
+            "Existing predictions stay in place until you re-categorize."
+        )
+        model = finance_tools._get_model()
+        st.caption(
+            f"Model version: trained {model.trained_at}, {model.trained_rows} rows, "
+            f"file {result['model_file']}."
+        )
+
+    if os.getenv("ANTHROPIC_API_KEY"):
+        st.warning(
+            "ANTHROPIC_API_KEY is set. Claude mode stays **off** unless you also set "
+            f"`{ENABLE_LLM_ENV}=1`; when on, questions and tool observations "
+            "(descriptions, amounts) are sent to Anthropic."
+        )
 
 # --- main area -------------------------------------------------------------------
 
@@ -138,5 +196,5 @@ with tab_chat:
 
 st.caption(
     "Personal Finance Agent - TF-IDF/XGBoost ML + plan-act-reflect agent + SQLite. "
-    "Educational demo: synthetic data only."
+    "Educational demo with synthetic data; not production-ready, no multi-user safety."
 )

@@ -1,12 +1,16 @@
 """Rule-based fallback agent.
 
-Used when no Claude API key is configured so demos always work offline.
-The rules are deterministic:
+Used when no Claude API key is configured (or the user has not opted in) so
+demos always work offline. The rules are deterministic:
 
 * intent detection from keywords,
 * a fixed plan per intent (which tool to call next),
 * deterministic SQL templates (no free-form SQL generation),
 * an answer composed strictly from tool observations.
+
+Affordability questions are answered with the read-only
+``estimate_affordability`` tool; budgets are only touched when the user
+explicitly asks to set or change one.
 """
 from __future__ import annotations
 
@@ -32,11 +36,15 @@ INTENT_RULES: list[tuple[str, tuple[str, ...]]] = [
     ("overspend", ("overspend", "why did i spend", "too much")),
 ]
 
-# purchase keywords -> the budget category they belong to
+# purchase keywords -> the budget category the purchase belongs to
 _PURPOSE_MAP = {
     "trip": "Travel", "tour": "Travel", "vacation": "Travel", "holiday": "Travel",
     "laptop": "Shopping", "phone": "Shopping", "gift": "Shopping", "shopping": "Shopping",
 }
+
+# Spending sums ignore money-in rows: expenses are positive amounts, income
+# and refunds are negative. Every spend total uses this SQL expression.
+_EXPENSE_SUM = "SUM(CASE WHEN amount > 0 THEN amount ELSE 0 END)"
 
 
 def detect_intent(question: str) -> str:
@@ -106,11 +114,14 @@ def _parse_purchase(question: str) -> dict | None:
     ql = question.lower()
     for keyword, category in _PURPOSE_MAP.items():
         if keyword in ql:
-            return {"category": category, "monthly_limit": amount}
-    return {"category": "Shopping", "monthly_limit": amount}
+            return {"amount": amount, "category": category}
+    return {"amount": amount, "category": "Shopping"}
 
 
 # --- SQL templates -----------------------------------------------------------------
+
+# Note: this month's rows are still incomplete, so 'last month' style filters
+# use explicit month strings; totals only sum expense rows (amount > 0).
 
 
 def build_sql(question: str) -> str:
@@ -120,11 +131,12 @@ def build_sql(question: str) -> str:
     category = _find_category(ql)
 
     if "most expensive" in ql or "most spent" in ql:
-        return ("SELECT category, SUM(amount) AS total FROM transactions "
-                "GROUP BY category ORDER BY total DESC LIMIT 3")
+        return (f"SELECT category, {_EXPENSE_SUM} AS expense_total FROM transactions "
+                "GROUP BY category ORDER BY expense_total DESC LIMIT 3")
     if "most often" in ql or "merchant" in ql:
-        return ("SELECT description, COUNT(*) AS times, SUM(amount) AS total "
-                "FROM transactions GROUP BY description ORDER BY times DESC LIMIT 5")
+        return ("SELECT description, COUNT(*) AS times, "
+                f"{_EXPENSE_SUM} AS expense_total FROM transactions "
+                "GROUP BY description ORDER BY times DESC LIMIT 5")
     if "amazon" in ql or "what did i buy" in ql:
         return ("SELECT date, description, amount FROM transactions "
                 "WHERE description LIKE '%amazon%' ORDER BY date DESC LIMIT 10")
@@ -142,34 +154,41 @@ def build_sql(question: str) -> str:
         target = f"category = '{category}'" if category else "amount > 0"
         return f"SELECT AVG(amount) AS avg_amount, COUNT(*) AS n FROM transactions WHERE {target}"
     if category:
-        return f"SELECT SUM(amount) AS total, COUNT(*) AS n FROM transactions{clause}"
+        return (f"SELECT {_EXPENSE_SUM} AS expense_total, COUNT(*) AS n "
+                f"FROM transactions{clause}")
     if "total" in ql:
-        return f"SELECT SUM(amount) AS total, COUNT(*) AS n FROM transactions{clause}"
-    return ("SELECT category, SUM(amount) AS total FROM transactions" + clause +
-            " GROUP BY category ORDER BY total DESC LIMIT 8")
+        return (f"SELECT {_EXPENSE_SUM} AS expense_total, COUNT(*) AS n "
+                f"FROM transactions{clause}")
+    return (f"SELECT category, {_EXPENSE_SUM} AS expense_total FROM transactions" + clause +
+            " GROUP BY category ORDER BY expense_total DESC LIMIT 8")
 
 
 # --- planning -----------------------------------------------------------------------
 
 
 def plan_next_tool(state: dict) -> tuple[str, dict]:
-    """Return (tool_name, tool_input) for the next step of the fixed plan."""
+    """Return (tool_name, tool_input) for the next step of the fixed plan.
+
+    Planning looks at every tool that was *attempted* (successful or not) so
+    a failing tool is never called twice in a row; the evidence check in
+    :func:`enough_evidence` still only counts successful observations.
+    """
     intent = state.get("intent", "sql")
     question = state.get("question", "")
-    done = {o.get("tool") for o in state.get("observations", []) if o.get("ok")}
+    attempted = {o.get("tool") for o in state.get("observations", [])}
 
-    if intent == "categorize" and "categorize_transactions" not in done:
+    if intent == "categorize" and "categorize_transactions" not in attempted:
         return "categorize_transactions", {}
-    if intent == "anomaly" and "detect_anomalies" not in done:
+    if intent == "anomaly" and "detect_anomalies" not in attempted:
         return "detect_anomalies", {}
-    if intent == "forecast" and "forecast_spending" not in done:
+    if intent == "forecast" and "forecast_spending" not in attempted:
         category = _find_category(question.lower())
         return "forecast_spending", {"category": category}
     if intent == "budget":
         parsed = _parse_budget(question)
-        if parsed and "create_budget" not in done:
+        if parsed and "create_budget" not in attempted:
             return "create_budget", parsed
-        if "ask_user_confirmation" not in done:
+        if "ask_user_confirmation" not in attempted:
             return "ask_user_confirmation", {
                 "question": "Which category and monthly limit should I set? "
                             "For example: 'Set a monthly limit of 6000 for Food'.",
@@ -177,15 +196,20 @@ def plan_next_tool(state: dict) -> tuple[str, dict]:
             }
         return "answer", {}
     if intent == "afford":
-        if "forecast_spending" not in done:
+        if "forecast_spending" not in attempted:
             return "forecast_spending", {}
         if state.get("income") is None:
             return "answer", {}
         purchase = _parse_purchase(question)
-        if purchase and "create_budget" not in done:
-            return "create_budget", purchase
+        if purchase and "estimate_affordability" not in attempted:
+            # Read-only affordability check - budgets are never touched here.
+            return "estimate_affordability", {
+                "amount": purchase["amount"],
+                "category": purchase["category"],
+                "income": state.get("income"),
+            }
         return "answer", {}
-    if "run_sql_query" not in done:
+    if "run_sql_query" not in attempted:
         return "run_sql_query", {"sql": build_sql(question)}
     return "answer", {}
 
@@ -208,13 +232,12 @@ def enough_evidence(state: dict) -> bool:
         if state.get("income") is None:
             return True
         # with income known, the affordability verdict also needs the
-        # purchase budget (when one can be parsed from the question)
-        return "create_budget" in done or _parse_purchase(state.get("question", "")) is None
+        # read-only estimate (when a purchase can be parsed from the question)
+        return "estimate_affordability" in done or _parse_purchase(state.get("question", "")) is None
     return "run_sql_query" in done
 
 
 # --- answering ------------------------------------------------------------------------
-
 def _fmt(amount: float) -> str:
     return f"{CURRENCY}{amount:,.0f}"
 
@@ -282,23 +305,10 @@ def compose_answer(state: dict) -> str:
             savings = income - total["point"]
             lines.append(f"With a monthly income of {_fmt(income)}, that leaves about {_fmt(savings)} to save.")
 
-    if intent == "afford" and "create_budget" in by_tool:
-        budget = by_tool["create_budget"]
-        total = by_tool.get("forecast_spending", {}).get("total", {})
-        income = state.get("income")
-        if income and total:
-            leftover = income - total["point"] - budget["monthly_limit"]
-            verdict = "yes" if leftover >= 0 else "probably not"
-            lines.append(
-                f"So, {verdict}: after the {_fmt(budget['monthly_limit'])} for "
-                f"{budget['category']} and next month's forecast ({_fmt(total['point'])}), "
-                f"you would have about {_fmt(leftover)} left."
-            )
-        else:
-            lines.append(
-                f"I noted a {_fmt(budget['monthly_limit'])} budget for {budget['category']}. "
-                "Set your monthly income in the sidebar and ask again for an affordability check."
-            )
+    if intent == "afford" and "estimate_affordability" in by_tool:
+        estimate = by_tool["estimate_affordability"]
+        lines.append(estimate.get("summary", "Affordability check done."))
+        lines.append("(Read-only check - no budget was saved or changed.)")
 
     if intent == "anomaly" and "detect_anomalies" in by_tool:
         anomalies = by_tool["detect_anomalies"]
@@ -308,6 +318,7 @@ def compose_answer(state: dict) -> str:
             lines.append(f"I found {anomalies['count']} suspicious transaction(s):")
             for item in anomalies.get("items", [])[:5]:
                 lines.append(f"- {item['date']}: {item['description']} - {_fmt(item['amount'])} ({item['reason']})")
+            lines.append("A flag is a review signal, not proof of fraud - check each one yourself.")
 
     if intent == "categorize" and "categorize_transactions" in by_tool:
         result = by_tool["categorize_transactions"]

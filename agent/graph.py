@@ -17,7 +17,7 @@ import os
 import re
 from typing import Callable, TypedDict
 
-from config import LOW_CONFIDENCE_THRESHOLD, MAX_TOOL_CALLS
+from config import ENABLE_LLM_ENV, LOW_CONFIDENCE_THRESHOLD, MAX_TOOL_CALLS
 from agent import memory, prompts, rule_agent
 from tools import confirmation, finance_tools, sql_tool
 
@@ -59,6 +59,11 @@ TOOL_REGISTRY: dict[str, Callable[[dict], dict]] = {
         category=(inp or {}).get("category")
     ),
     "detect_anomalies": lambda inp: finance_tools.detect_anomalies_tool(),
+    "estimate_affordability": lambda inp: finance_tools.estimate_affordability_tool(
+        amount=(inp or {}).get("amount", 0),
+        category=(inp or {}).get("category"),
+        income=(inp or {}).get("income"),
+    ),
     "create_budget": lambda inp: finance_tools.create_budget_tool(
         (inp or {}).get("category", "Others"), (inp or {}).get("monthly_limit", 0)
     ),
@@ -67,13 +72,27 @@ TOOL_REGISTRY: dict[str, Callable[[dict], dict]] = {
 
 
 class PersonalFinanceAgent:
-    """Top-level entry point: ``agent.run("Why did I overspend in March?")``."""
+    """Top-level entry point: ``agent.run("Why did I overspend in March?")``.
+
+    Claude mode is doubly opt-in: it requires both ``ANTHROPIC_API_KEY`` and
+    ``FINANCE_AGENT_ENABLE_LLM=1`` in the environment. Without them the agent
+    runs entirely offline with the deterministic rule planner, and no
+    transaction data ever leaves the machine.
+    """
 
     def __init__(self, use_llm: bool = True) -> None:
         self._use_llm = bool(
-            use_llm and HAS_ANTHROPIC and os.getenv("ANTHROPIC_API_KEY")
+            use_llm
+            and HAS_ANTHROPIC
+            and os.getenv("ANTHROPIC_API_KEY")
+            and os.getenv(ENABLE_LLM_ENV) == "1"
         )
         self._client = anthropic.Anthropic() if self._use_llm else None
+
+    @property
+    def llm_enabled(self) -> bool:
+        """True when questions/observations go to the external Claude API."""
+        return self._use_llm
 
     # --- LLM helpers ------------------------------------------------------
 
@@ -150,6 +169,9 @@ class PersonalFinanceAgent:
 
     def run(self, question: str, income: float | None = None) -> AgentState:
         """Execute the full plan-act-reflect loop for one question."""
+        # Make sure the schema exists (fresh clone / fresh test database):
+        # CREATE TABLE IF NOT EXISTS is idempotent and never alters data.
+        memory.ensure_schema()
         state: AgentState = {
             "question": question,
             "income": rule_agent.parse_income(question) or income,

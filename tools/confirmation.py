@@ -28,10 +28,20 @@ def build_confirmation(
 
 
 def apply_confirmation(transaction: dict | None, chosen_category: str) -> dict:
-    """Persist the user's decision and record it as a training correction."""
+    """Persist the user's decision and record it as a training correction.
+
+    The correction is stored against the transaction id when available, so
+    retraining can pick the newest label per transaction (see
+    ``db.fetch_active_corrections``).
+    """
     if transaction:
         update_transaction_category(int(transaction["id"]), chosen_category, 1.0, 1)
-        save_correction(transaction["description"], chosen_category, transaction.get("date"))
+        save_correction(
+            transaction["description"],
+            chosen_category,
+            transaction.get("date"),
+            transaction_id=int(transaction["id"]),
+        )
         return {
             "tool": "ask_user_confirmation",
             "ok": True,
