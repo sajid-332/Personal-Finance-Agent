@@ -183,6 +183,14 @@ class PersonalFinanceAgent:
             "tool_calls_used": 0,
             "next_action": None,
         }
+        # Greetings and off-topic messages are answered locally: no finance
+        # tool runs and (in Claude mode) nothing is sent to the external API.
+        if state["intent"] in {"greeting", "unsupported"}:
+            state["answer"] = rule_agent.compose_answer(state)
+            memory.log_interaction(
+                question, json.dumps([s["tool"] for s in state["steps"]]), state["answer"]
+            )
+            return state
         while state["tool_calls_used"] < MAX_TOOL_CALLS:
             name, tool_input = self._plan_next(state)
             if name == "answer":

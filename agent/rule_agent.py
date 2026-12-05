@@ -3,10 +3,12 @@
 Used when no Claude API key is configured (or the user has not opted in) so
 demos always work offline. The rules are deterministic:
 
-* intent detection from keywords,
+* intent detection from keywords (greetings and off-topic messages are
+  answered locally without calling any tool),
 * a fixed plan per intent (which tool to call next),
 * deterministic SQL templates (no free-form SQL generation),
-* an answer composed strictly from tool observations.
+* an answer composed strictly from tool observations, with money formatted
+  as currency, counts as plain numbers and explicit no-results messages.
 
 Affordability questions are answered with the read-only
 ``estimate_affordability`` tool; budgets are only touched when the user
@@ -25,6 +27,63 @@ _MONTH_NAMES = {
     "may": 5, "june": 6, "july": 7, "august": 8,
     "september": 9, "october": 10, "november": 11, "december": 12,
 }
+
+# month stems -> number ('nov' also matches 'november', 'sept' -> 'september')
+_MONTH_STEMS: dict[str, int] = {
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+    "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+}
+_MONTH_NUM_TO_NAME = {number: name for name, number in _MONTH_NAMES.items()}
+
+# "November 2025", "nov of 2025", "Sept. 2025" - explicit month + year.
+_EXPLICIT_MONTH_YEAR_RE = re.compile(
+    r"\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|"
+    r"jul(?:y)?|aug(?:ust)?|sept(?:ember)?|oct(?:ober)?|nov(?:ember)?|"
+    r"dec(?:ember)?)\.?,?\s+(?:of\s+)?(\d{4})\b"
+)
+# Bare month names only count when a preposition introduces them, so
+# "How much may I spend?" is not read as May. Used when no year is given.
+_BARE_MONTH_RE = re.compile(
+    r"\b(?:in|during|since|of|for)\s+(january|february|march|april|may|"
+    r"june|july|august|september|october|november|december)\b"
+)
+# a plausible year directly after a month name is a date, not an amount
+_MONTH_YEAR_PREFIX_RE = re.compile(
+    r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\s+(?:of\s+)?$"
+)
+_ISO_MONTH_RE = re.compile(r"\b(\d{4})-(\d{1,2})\b")
+
+# words that make a short message a greeting; anything mentioning finance
+# below is never treated as small talk
+_GREETING_WORDS = {
+    "hello", "hi", "hiya", "hey", "yo", "howdy", "greetings", "good",
+    "morning", "afternoon", "evening", "day", "thanks", "thank", "thankyou",
+    "you", "bye", "goodbye", "later", "see", "ya", "there", "agent", "again",
+    "ok", "okay", "please", "pls", "namaste", "salam",
+}
+_FINANCE_KEYWORDS = (
+    "spend", "spent", "spending", "expense", "buy", "bought", "pay", "paid",
+    "payment", "earn", "income", "salary", "budget", "limit", "save",
+    "saving", "forecast", "predict", "anomaly", "suspicious", "fraud",
+    "duplicate", "charg", "transaction", "merchant", "afford", "overspend",
+    "money", "cash", "credit", "debit", "refund", "balance", "cost", "price",
+    "bill", "rent", "grocer", "shopping", "travel", "health",
+    "entertainment", "food", "amazon", "categor", "classify", "label",
+    "bank", "taka", "wallet",
+)
+
+GREETING_REPLY = (
+    "Hi! I'm your offline personal-finance assistant. Ask me things like "
+    "'How much did I spend on Food last month?', 'Can I afford a 20000 Tk "
+    "trip?', 'Show me suspicious transactions' or 'Set a monthly limit of "
+    "6000 for Food'."
+)
+UNSUPPORTED_REPLY = (
+    "I'm a personal-finance assistant, so I can only help with questions "
+    "about your own transactions - spending, categories, budgets, forecasts "
+    "and suspicious charges. Try something like 'What is my most expensive "
+    "category?' or 'How much did I spend on Food in November 2025?'."
+)
 
 # (intent, keywords) - first match wins, so order matters
 INTENT_RULES: list[tuple[str, tuple[str, ...]]] = [
@@ -47,12 +106,35 @@ _PURPOSE_MAP = {
 _EXPENSE_SUM = "SUM(CASE WHEN amount > 0 THEN amount ELSE 0 END)"
 
 
+def _mentions_finance(ql: str) -> bool:
+    """True when the message talks about money/transactions (lenient check)."""
+    return any(keyword in ql for keyword in _FINANCE_KEYWORDS)
+
+
+def _is_greeting(ql: str) -> bool:
+    """A short message made only of small-talk words (never finance ones)."""
+    if _mentions_finance(ql):
+        return False
+    words = re.findall(r"[a-z]+", ql)
+    return bool(words) and all(word in _GREETING_WORDS for word in words)
+
+
 def detect_intent(question: str) -> str:
-    """Map a question to one of the known intents (default: 'sql')."""
+    """Map a message to an intent.
+
+    Greetings ('hello') and non-financial messages ('What is the capital of
+    France?') map to 'greeting' / 'unsupported' - both are answered locally
+    without calling any finance tool. Everything else falls through to the
+    keyword intents, defaulting to 'sql'.
+    """
     ql = question.lower()
+    if _is_greeting(ql):
+        return "greeting"
     for intent, keywords in INTENT_RULES:
         if any(k in ql for k in keywords):
             return intent
+    if not _mentions_finance(ql):
+        return "unsupported"
     return "sql"
 
 
@@ -64,27 +146,87 @@ def _find_category(ql: str) -> str | None:
 
 
 def _mentioned_month(ql: str) -> str | None:
-    """Return 'YYYY-MM' for 'last month' or a named month, else None."""
+    """Return 'YYYY-MM' for an explicit month+year, 'last month', or a bare
+    named month, else None.
+
+    An explicit year always wins and is used verbatim: 'November 2025'
+    queries November 2025 no matter what the current year is.
+    """
     today = date.today()
+    explicit = _EXPLICIT_MONTH_YEAR_RE.search(ql)
+    if explicit:
+        number = _MONTH_STEMS[explicit.group(1)[:3]]
+        year = int(explicit.group(2))
+        if 1900 <= year <= 2100:
+            return f"{year:04d}-{number:02d}"
+    iso = _ISO_MONTH_RE.search(ql)
+    if iso:
+        year, month = int(iso.group(1)), int(iso.group(2))
+        if 1900 <= year <= 2100 and 1 <= month <= 12:
+            return f"{year:04d}-{month:02d}"
     if "last month" in ql:
         previous = today.replace(day=1) - timedelta(days=1)
         return f"{previous.year:04d}-{previous.month:02d}"
-    for name, number in _MONTH_NAMES.items():
-        if name in ql:
-            year = today.year if today.month >= number else today.year - 1
-            return f"{year:04d}-{number:02d}"
+    bare = _BARE_MONTH_RE.search(ql)
+    if bare:
+        number = _MONTH_STEMS[bare.group(1)[:3]]
+        year = today.year if today.month >= number else today.year - 1
+        return f"{year:04d}-{number:02d}"
+    return None
+
+
+def _human_period(question: str) -> str | None:
+    """Human-readable period the user asked about, e.g. 'November 2025'.
+
+    Returns None when the question does not name a specific period; answers
+    for period-less questions stay period-less instead of guessing.
+    """
+    today = date.today()
+    ql = question.lower()
+    explicit = _EXPLICIT_MONTH_YEAR_RE.search(ql)
+    if explicit:
+        number = _MONTH_STEMS[explicit.group(1)[:3]]
+        year = int(explicit.group(2))
+        if 1900 <= year <= 2100:
+            return f"{_MONTH_NUM_TO_NAME[number].capitalize()} {year:04d}"
+    iso = _ISO_MONTH_RE.search(ql)
+    if iso:
+        year, month = int(iso.group(1)), int(iso.group(2))
+        if 1900 <= year <= 2100 and 1 <= month <= 12:
+            return f"{_MONTH_NUM_TO_NAME[month].capitalize()} {year:04d}"
+    if "last month" in ql:
+        return "last month"
+    bare = _BARE_MONTH_RE.search(ql)
+    if bare:
+        number = _MONTH_STEMS[bare.group(1)[:3]]
+        year = today.year if today.month >= number else today.year - 1
+        return f"{_MONTH_NUM_TO_NAME[number].capitalize()} {year:04d}"
+    if "last 3 months" in ql or "three months" in ql:
+        return "the last 3 months"
     return None
 
 
 def _first_amount(question: str) -> float | None:
-    """Parse the first plausible money amount ('6000', '20k', '2,500')."""
-    match = re.search(r"(\d{1,3}(?:,\d{3})+|\d{3,}|\d{1,2}k)", question.lower())
-    if not match:
-        return None
-    token = match.group(1).replace(",", "")
-    if token.endswith("k"):
-        return float(token[:-1]) * 1000
-    return float(token)
+    """Parse the first plausible money amount ('6000', '20k', '2,500').
+
+    A plausible year that directly follows a month name ('November 2025') is
+    a date, not an amount, and is skipped.
+    """
+    ql = question.lower()
+    for match in re.finditer(r"(\d{1,3}(?:,\d{3})+|\d{3,}|\d{1,2}k)", ql):
+        token = match.group(1).replace(",", "")
+        prefix = ql[max(0, match.start() - 20) : match.start()]
+        if (
+            token.isdigit()
+            and len(token) == 4
+            and 1900 <= int(token) <= 2100
+            and _MONTH_YEAR_PREFIX_RE.search(prefix)
+        ):
+            continue
+        if token.endswith("k"):
+            return float(token[:-1]) * 1000
+        return float(token)
+    return None
 
 
 def parse_income(question: str) -> float | None:
@@ -177,6 +319,9 @@ def plan_next_tool(state: dict) -> tuple[str, dict]:
     question = state.get("question", "")
     attempted = {o.get("tool") for o in state.get("observations", [])}
 
+    if intent in {"greeting", "unsupported"}:
+        # Small talk and off-topic messages never run a finance tool.
+        return "answer", {}
     if intent == "categorize" and "categorize_transactions" not in attempted:
         return "categorize_transactions", {}
     if intent == "anomaly" and "detect_anomalies" not in attempted:
@@ -217,6 +362,8 @@ def plan_next_tool(state: dict) -> tuple[str, dict]:
 def enough_evidence(state: dict) -> bool:
     """True when the intent's core tool already produced an observation."""
     intent = state.get("intent", "sql")
+    if intent in {"greeting", "unsupported"}:
+        return True  # answered locally, no tools involved
     done = {o.get("tool") for o in state.get("observations", []) if o.get("ok")}
     if intent == "categorize":
         return "categorize_transactions" in done
@@ -238,26 +385,139 @@ def enough_evidence(state: dict) -> bool:
 
 
 # --- answering ------------------------------------------------------------------------
+
 def _fmt(amount: float) -> str:
     return f"{CURRENCY}{amount:,.0f}"
 
 
-def _sql_lines(observation: dict) -> list[str]:
-    columns = observation.get("columns") or []
+# Result columns are rendered by meaning: money columns as currency, count
+# columns as plain numbers, everything else as text. Raw SQL field names are
+# never shown to the user.
+_MONEY_COLUMNS = {"expense_total", "total", "avg_amount", "amount", "monthly_limit", "limit"}
+_COUNT_COLUMNS = {"n", "count", "cnt", "times", "row_count", "num_transactions"}
+_COLUMN_LABELS = {
+    "expense_total": "total spent",
+    "total": "total spent",
+    "avg_amount": "average amount",
+    "amount": "amount",
+    "monthly_limit": "monthly limit",
+    "n": "transactions",
+    "count": "transactions",
+    "times": "times paid",
+    "date": "date",
+    "description": "merchant",
+    "category": "category",
+}
+
+
+def _format_value(column: str, value) -> str | None:
+    """Render one result cell by column meaning; None stays out of answers."""
+    col = column.lower()
+    if value is None:
+        return None
+    if col in _COUNT_COLUMNS:
+        return f"{int(value):,}"
+    if col in _MONEY_COLUMNS:
+        return _fmt(float(value))
+    return str(value)
+
+
+def _transactions_phrase(n) -> str:
+    count = int(n or 0)
+    return f"{count:,} transaction" + ("" if count == 1 else "s")
+
+
+def _times_phrase(n) -> str:
+    count = int(n or 0)
+    return f"{count:,} time" + ("" if count == 1 else "s")
+
+
+def _is_empty_result(observation: dict) -> bool:
+    """True when the query matched nothing (no rows, or only NULLs and zeros)."""
+    columns = [str(c).lower() for c in observation.get("columns") or []]
     rows = observation.get("rows") or []
     if not rows:
-        return ["The query returned no rows - maybe there is no data for that period."]
+        return True
+    for row in rows:
+        for col, value in zip(columns, row):
+            if value is None:
+                continue
+            if col in _COUNT_COLUMNS and int(value) == 0:
+                continue
+            return False
+    return True
 
-    def cell(value) -> str:
-        if isinstance(value, (int, float)):
-            return _fmt(float(value))
-        return str(value)
 
-    lines = []
+def _sql_lines(observation: dict) -> list[str]:
+    """Readable answer lines for a successful SQL observation.
+
+    Aggregate totals read like sentences ('Total spent ৳1,000 across 2
+    transactions'), counts stay plain numbers, and empty results are not
+    rendered here (compose_answer writes a friendly no-results line).
+    """
+    columns = [str(c).lower() for c in observation.get("columns") or []]
+    rows = observation.get("rows") or []
+    if not rows or _is_empty_result(observation):
+        return []
+
+    cols = set(columns)
+
+    def value(row, column):
+        return row[columns.index(column)]
+
+    lines: list[str] = []
     for row in rows[:8]:
-        lines.append("- " + ", ".join(f"{c}: {cell(v)}" for c, v in zip(columns, row)))
-    if len(rows) > 8:
-        lines.append(f"... and {len(rows) - 8} more rows")
+        if {"expense_total", "n"} <= cols:
+            total, n = value(row, "expense_total"), value(row, "n")
+            if total is None:
+                continue
+            phrase = f"Total spent {_fmt(float(total))}"
+            if n:
+                phrase += f" across {_transactions_phrase(n)}"
+            lines.append("- " + phrase)
+            continue
+        if {"avg_amount", "n"} <= cols:
+            avg, n = value(row, "avg_amount"), value(row, "n")
+            if avg is None:
+                continue
+            phrase = f"Average amount {_fmt(float(avg))}"
+            if n:
+                phrase += f" across {_transactions_phrase(n)}"
+            lines.append("- " + phrase)
+            continue
+        if {"description", "times", "expense_total"} <= cols:
+            desc, times, total = value(row, "description"), value(row, "times"), value(row, "expense_total")
+            line = f"- {desc} - paid {_times_phrase(times)}"
+            if total is not None:
+                line += f", total spent {_fmt(float(total))}"
+            lines.append(line)
+            continue
+        if {"category", "expense_total"} <= cols:
+            cat, total = value(row, "category"), value(row, "expense_total")
+            if total is None:
+                continue
+            lines.append(f"- {cat}: total spent {_fmt(float(total))}")
+            continue
+        if {"date", "description", "amount"} <= cols:
+            txn_date, desc, amount = value(row, "date"), value(row, "description"), value(row, "amount")
+            money = _fmt(-float(amount)) + " (money in)" if float(amount) < 0 else _fmt(float(amount))
+            lines.append(f"- {txn_date}: {desc} - {money}")
+            continue
+
+        # generic fallback with friendly labels, no raw field names
+        parts: list[str] = []
+        for col, val in zip(columns, row):
+            rendered = _format_value(col, val)
+            if rendered is None:
+                continue
+            label = _COLUMN_LABELS.get(col, col.replace("_", " "))
+            parts.append(f"{label} {rendered}")
+        if parts:
+            lines.append("- " + ", ".join(parts))
+
+    row_count = observation.get("row_count", len(rows))
+    if row_count and row_count > 8:
+        lines.append(f"... and {row_count - 8} more rows")
     return lines
 
 
@@ -284,6 +544,10 @@ def compose_answer(state: dict) -> str:
     pending = state.get("needs_confirmation", False)
     by_tool = {o.get("tool"): o for o in observations if o.get("ok")}
 
+    if intent == "greeting":
+        return GREETING_REPLY
+    if intent == "unsupported":
+        return UNSUPPORTED_REPLY
     if pending:
         return "I need your confirmation on the question above before I continue."
 
@@ -334,9 +598,19 @@ def compose_answer(state: dict) -> str:
         lines.append(f"Done - {budget['category']} now has a monthly limit of {_fmt(budget['monthly_limit'])}.")
 
     if "run_sql_query" in by_tool:
-        lines.extend(_sql_lines(by_tool["run_sql_query"]))
-        if intent == "overspend":
-            lines.extend(_overspend_lines(by_tool["run_sql_query"]))
+        observation = by_tool["run_sql_query"]
+        period = _human_period(state.get("question", ""))
+        if _is_empty_result(observation):
+            lines.append(
+                f"No matching transactions found for {period or 'that period'}."
+                + ("" if period else " Try a different question or add more data.")
+            )
+        else:
+            if period:
+                lines.append(f"For {period}:")
+            lines.extend(_sql_lines(observation))
+            if intent == "overspend":
+                lines.extend(_overspend_lines(by_tool["run_sql_query"]))
 
     if not lines:
         lines.append("I could not compute that from your data yet - try uploading more transactions.")
