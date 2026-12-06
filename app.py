@@ -48,7 +48,8 @@ def load_transactions_df(date_from: str, date_to: str) -> pd.DataFrame:
     frame = pd.DataFrame(rows)
     if frame.empty:
         return pd.DataFrame(
-            columns=["id", "date", "description", "amount", "category", "confidence", "is_confirmed"]
+            columns=["id", "date", "description", "amount", "category", "confidence",
+                     "is_confirmed", "category_source"]
         )
     return frame
 
@@ -145,7 +146,9 @@ with st.sidebar:
         "**Re-categorize pending rows** fills in categories only for transactions "
         "that have none - your confirmed categories are never overwritten.\n"
         "**Retrain with my corrections** rebuilds the model from your labelled "
-        "data and corrections. Existing transactions keep their categories."
+        "data and corrections; the confidence it shows is calibrated against "
+        "held-out data, so it estimates how likely a prediction is correct. "
+        "Existing transactions keep their categories."
     )
     if st.button("Re-categorize pending rows"):
         result = finance_tools.categorize_transactions_tool()

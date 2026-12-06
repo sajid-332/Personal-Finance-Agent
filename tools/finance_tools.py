@@ -54,6 +54,9 @@ def _get_model() -> ExpenseCategorizer:
 def retrain_categorizer(include_demo: bool = False) -> dict:
     """(Re)train on the committed CSV labels plus every *active* correction.
 
+    Trains with calibration: the persisted confidence is fitted on
+    out-of-fold (merchant-grouped) training predictions, so it estimates the
+    probability the category is correct rather than a raw model score.
     Superseded corrections (the same description corrected several times)
     are excluded - only the newest label per key is trained on. Set
     ``include_demo=True`` to also fold in the synthetic demo datasets in
@@ -62,22 +65,29 @@ def retrain_categorizer(include_demo: bool = False) -> dict:
     global _cached_model
     frame = load_training_frame(include_demo=include_demo)
     model = ExpenseCategorizer()
-    model.fit(frame["description"].tolist(), frame["category"].tolist())
+    model.fit_calibrated(frame["description"].tolist(), frame["category"].tolist())
     model.trained_rows = int(len(frame))
     model.trained_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     model.training_source = "csv+active-corrections" + ("+demo-datasets" if include_demo else "")
     model.save()
     _cached_model = model
+    calibration_note = (
+        "confidence is calibrated on out-of-fold predictions"
+        if model.calibrated
+        else "raw model scores (not enough distinct merchants to calibrate)"
+    )
     return {
         "tool": "retrain_categorizer",
         "ok": True,
         "rows": int(len(frame)),
         "trained_at": model.trained_at,
         "source": model.training_source,
+        "calibrated": model.calibrated,
         "model_file": str(model_store.model_path(MODEL_FILE)),
         "summary": (
             f"Retrained on {len(frame)} labelled rows "
-            f"({model.training_source}, active corrections only) at {model.trained_at}. "
+            f"({model.training_source}, active corrections only) at {model.trained_at}; "
+            f"{calibration_note}. "
             "Existing transaction rows are not changed by a retrain."
         ),
     }
@@ -94,7 +104,8 @@ def categorize_transactions_tool() -> dict:
     by explicit rules instead of the expense-only model:
 
     * salary-like descriptions (keywords like 'salary', 'stipend',
-      'payout') are stored as ``Income`` with ``transaction_type='income'``;
+      'payout') are stored as ``Income`` from the rule (source 'rule',
+      no model score - rules are not model confidence);
     * refund-like descriptions keep the refunded expense category (the model
       guesses the merchant's category, e.g. 'Refund - Aldi supermarket' ->
       Groceries) with ``transaction_type='refund'``;
@@ -121,14 +132,19 @@ def categorize_transactions_tool() -> dict:
             description = str(row["description"])
             txn_type = classify_transaction_type(row)
             if txn_type == "income":
-                # salary-like money-in: Income, never an expense category
-                update_transaction_category(row["id"], INCOME_CATEGORY, 1.0, 0)
+                # salary-like money-in: Income from the rule, never an expense
+                # category, and no model score is fabricated for it
+                update_transaction_category(
+                    row["id"], INCOME_CATEGORY, None, 0, source="rule"
+                )
                 continue
             if txn_type == "refund":
                 # refund of a purchase: keep the refunded expense category
                 category, confidence = model.predict_one(description)
                 confirmed = int(confidence >= LOW_CONFIDENCE_THRESHOLD)
-                update_transaction_category(row["id"], category, round(confidence, 4), confirmed)
+                update_transaction_category(
+                    row["id"], category, round(confidence, 4), confirmed, source="model"
+                )
                 if not confirmed:
                     low_confidence.append(_pending_item(row, category, confidence))
                 continue
@@ -138,7 +154,9 @@ def categorize_transactions_tool() -> dict:
 
         category, confidence = model.predict_one(row["description"])
         confirmed = int(confidence >= LOW_CONFIDENCE_THRESHOLD)
-        update_transaction_category(row["id"], category, round(confidence, 4), confirmed)
+        update_transaction_category(
+            row["id"], category, round(confidence, 4), confirmed, source="model"
+        )
         if not confirmed:
             low_confidence.append(_pending_item(row, category, confidence))
 

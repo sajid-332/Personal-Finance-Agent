@@ -35,7 +35,7 @@ def apply_confirmation(transaction: dict | None, chosen_category: str) -> dict:
     ``db.fetch_active_corrections``).
     """
     if transaction:
-        update_transaction_category(int(transaction["id"]), chosen_category, 1.0, 1)
+        update_transaction_category(int(transaction["id"]), chosen_category, 1.0, 1, source="user")
         save_correction(
             transaction["description"],
             chosen_category,

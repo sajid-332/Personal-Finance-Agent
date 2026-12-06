@@ -126,18 +126,61 @@ def _render_budget_bars(df: pd.DataFrame, budgets: list[dict]) -> None:
         st.progress(ratio)
 
 
+def _confidence_label(confidence: float | None, source: str | None, is_confirmed: int) -> str:
+    """One cell of the Confidence column - the score AND where it came from.
+
+    A model prediction shows its calibrated score; a rule-selected category
+    (salary -> Income), a CSV-supplied label and a user-confirmed label are
+    explicitly *not* model scores and must never be displayed as one.
+    """
+    if is_confirmed:
+        return "Confirmed by you"
+    if source == "model":
+        if confidence is None:
+            return "Model - not scored"
+        return f"Model {confidence:.0%}"
+    if source == "rule":
+        return "Rule - not model-scored"
+    if source == "csv":
+        return "CSV label - not model-scored"
+    if source == "user":
+        return "Confirmed by you"
+    # older rows without a recorded source
+    if confidence is None:
+        return "Not scored"
+    return f"{confidence:.0%}"
+
+
 def _render_transaction_editor(df: pd.DataFrame) -> None:
     """Editable category column; saved edits become corrections for retraining."""
     with st.expander("Transactions & corrections", expanded=False):
-        view = df[["id", "date", "description", "amount", "category", "confidence"]].copy()
-        view["category"] = view["category"].fillna("(uncategorized)")
-        # Confidence: the model's own certainty in the category. 'From your file'
-        # marks rows whose label came with the import (salary/income labels, for
-        # instance) - there is no model score for those, which is what 'None'
-        # used to say without explaining.
-        view["confidence"] = view["confidence"].map(
-            lambda c: "From your file" if pd.isna(c) else f"{c:.0%}"
+        st.caption(
+            "Confidence shows the model's calibrated score only for its own "
+            "predictions. Rule-selected categories (salary -> Income), labels "
+            "supplied by your CSV and your confirmations are marked as such - "
+            "they are not model-scored."
         )
+        columns = ["id", "date", "description", "amount", "category", "confidence"]
+        if "category_source" in df.columns:
+            columns.append("category_source")
+        view = df.reindex(columns=columns).copy()
+        view["category"] = view["category"].fillna("(uncategorized)")
+        # Confidence column: the score plus its source, so a model prediction
+        # is never confused with a CSV label, a keyword rule or your own
+        # confirmation ('None' is never shown raw).
+        if "is_confirmed" not in view.columns:
+            view["is_confirmed"] = 0
+        source_col = view["category_source"] if "category_source" in view.columns else None
+        view["confidence"] = [
+            _confidence_label(c, s, k)
+            for c, s, k in zip(
+                view["confidence"],
+                source_col if source_col is not None else [None] * len(view),
+                view["is_confirmed"],
+            )
+        ]
+        if "category_source" in view.columns:
+            view = view.drop(columns=["category_source"])
         edited = st.data_editor(
             view,
             width=WIDTH,
@@ -158,7 +201,7 @@ def _render_transaction_editor(df: pd.DataFrame) -> None:
             ]
             saved = 0
             for row in changed.itertuples():
-                update_transaction_category(int(row.id), row.category, 1.0, 1)
+                update_transaction_category(int(row.id), row.category, 1.0, 1, source="user")
                 save_correction(row.description, row.category, row.date, transaction_id=int(row.id))
                 saved += 1
             if saved:
@@ -193,8 +236,8 @@ def _render_low_confidence_review(rows: list[dict]) -> None:
                 label_visibility="collapsed",
             )
             if col_button.button("Confirm", key=f"ok-{row['id']}"):
-                update_transaction_category(int(row["id"]), choice, 1.0, 1)
-                save_correction(row["description"], choice, row["date"], transaction_id=int(row["id"]))
+                update_transaction_category(int(row["id"]), choice, 1.0, 1, source="user")
+                save_correction(row.description, choice, row["date"], transaction_id=int(row["id"]))
                 st.cache_data.clear()
                 st.rerun()
 

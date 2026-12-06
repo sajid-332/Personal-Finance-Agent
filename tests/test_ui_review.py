@@ -232,9 +232,15 @@ def test_anomaly_reviewed_selector_labels_and_count():
 
 
 def test_confidence_column_explains_missing_scores():
-    """Confidence 'None' becomes an explained label in the editor."""
-    source = (Path(__file__).resolve().parents[1] / "ui" / "dashboard.py").read_text()
-    assert "From your file" in source, "'None' confidence still shown unexplained"
+    """A model prediction shows its calibrated score; rule/CSV/user labels are
+    explicitly marked as not model-scored - never a bare None."""
+    from ui.dashboard import _confidence_label
+
+    assert _confidence_label(0.72, "model", 0) == "Model 72%"
+    assert _confidence_label(None, "rule", 0) == "Rule - not model-scored"
+    assert _confidence_label(None, "csv", 0) == "CSV label - not model-scored"
+    assert _confidence_label(1.0, "user", 1) == "Confirmed by you"
+    assert _confidence_label(None, None, 0) == "Not scored"
 
 
 def test_categorize_summary_mentions_confirmation_location():

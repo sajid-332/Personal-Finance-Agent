@@ -80,6 +80,7 @@ _ADDED_COLUMNS = {
     "transactions": {
         "import_batch_id": "INTEGER",
         "transaction_type": "TEXT",
+        "category_source": "TEXT",
     },
     "corrections": {"transaction_id": "INTEGER"},
 }
@@ -89,6 +90,15 @@ _ADDED_COLUMNS = {
 _ACTIVE_DB: contextvars.ContextVar[Path | None] = contextvars.ContextVar(
     "finance_active_db", default=None
 )
+
+# Where a stored category came from (confidence semantics):
+#   'model' - predicted by the ML categorizer; confidence is its calibrated
+#             estimated probability of being correct
+#   'rule'  - selected by a deterministic keyword rule (salary/refund); there
+#             is no model score to show, confidence stays NULL
+#   'csv'   - supplied by the uploaded file itself; not model-scored
+#   'user'  - confirmed/corrected by the user; authoritative, confidence 1.0
+CATEGORY_SOURCES = ("model", "rule", "csv", "user")
 
 
 def set_active_db(path: Path | str | None):
@@ -135,11 +145,15 @@ def init_db(db_path: Path | str | None = None) -> None:
 
     Schema changes are additive only (new tables / new nullable columns);
     no existing row is ever rewritten, so re-running on an existing database
-    is safe.
+    is safe. The only deliberate row fix-up is the salary-as-expense repair
+    for *unconfirmed* rows from releases before income/refund rules existed
+    (user-confirmed labels are always preserved) - see
+    :func:`repair_stale_inflow_labels`.
     """
     with open_db(db_path) as conn:
         conn.executescript(SCHEMA)
         _add_missing_columns(conn)
+    repair_stale_inflow_labels(db_path)
 
 
 def _table_columns(conn: sqlite3.Connection, table: str) -> set[str]:
@@ -180,6 +194,7 @@ def insert_transactions(
     with open_db(db_path) as conn:
         has_batch_column = "import_batch_id" in _table_columns(conn, "transactions")
         has_type_column = "transaction_type" in _table_columns(conn, "transactions")
+        has_source_column = "category_source" in _table_columns(conn, "transactions")
         payload = []
         for r in rows:
             base = [str(r["date"]), str(r["description"]), float(r["amount"])]
@@ -187,6 +202,9 @@ def insert_transactions(
                 base.append(r.get("category"))
             if has_type_column:
                 base.append(_classify_inflow(r, "transaction_type" in r))
+            if has_source_column:
+                # labels supplied by the imported file: 'csv', never 'model'
+                base.append("csv" if (with_category and r.get("category") is not None) else None)
             if import_batch_id is not None and has_batch_column:
                 base.append(int(import_batch_id))
             payload.append(tuple(base))
@@ -195,6 +213,8 @@ def insert_transactions(
         columns = "date, description, amount" + (", category" if with_category else "")
         if has_type_column:
             columns += ", transaction_type"
+        if has_source_column:
+            columns += ", category_source"
         if import_batch_id is not None and has_batch_column:
             columns += ", import_batch_id"
         placeholders = ", ".join("?" for _ in payload[0])
@@ -252,10 +272,12 @@ def fetch_transactions(
     """Return transactions ordered by date (newest first), optionally filtered."""
     with open_db(db_path) as conn:
         has_type = "transaction_type" in _table_columns(conn, "transactions")
+        has_source = "category_source" in _table_columns(conn, "transactions")
         type_expr = "transaction_type" if has_type else "NULL AS transaction_type"
+        source_expr = "category_source" if has_source else "NULL AS category_source"
         sql = (
             "SELECT id, date, description, amount, category, confidence, "
-            f"is_confirmed, {type_expr} FROM transactions"
+            f"is_confirmed, {type_expr}, {source_expr} FROM transactions"
         )
         clauses: list[str] = []
         params: list[str] = []
@@ -288,11 +310,18 @@ def fetch_uncategorized(db_path: Path | str | None = None) -> list[dict]:
 def update_transaction_category(
     txn_id: int,
     category: str,
-    confidence: float,
+    confidence: float | None,
     is_confirmed: int,
     db_path: Path | str | None = None,
+    source: str | None = None,
 ) -> None:
     """Store a predicted (or user-confirmed) category for one transaction.
+
+    ``source`` records where the label came from - 'model' (scored
+    prediction), 'rule' (keyword rule, no model score), 'csv' (label from the
+    uploaded file) or 'user' (user-confirmed; the confidence argument is
+    stored as 1.0 by convention). Older databases without the column simply
+    skip it.
 
     The transaction type is kept consistent with the new category: a
     confirmed ``Income`` row becomes ``transaction_type='income'`` so it is
@@ -301,24 +330,94 @@ def update_transaction_category(
     """
     with open_db(db_path) as conn:
         has_type = "transaction_type" in _table_columns(conn, "transactions")
+        has_source = "category_source" in _table_columns(conn, "transactions")
+        new_type = (
+            "income"
+            if str(category).strip().lower() == INCOME_CATEGORY.lower()
+            else "refund"
+        )
+        source_value = source if (has_source and source in CATEGORY_SOURCES) else None
+        source_sql = ", category_source = ?" if has_source else ""
+        confidence = None if source == "rule" else float(confidence) if confidence is not None else None
         if has_type:
-            new_type = (
-                "income"
-                if str(category).strip().lower() == INCOME_CATEGORY.lower()
-                else "refund"
+            sql = (
+                "UPDATE transactions SET category = ?, confidence = ?, is_confirmed = ?"
+                + source_sql
+                + ", transaction_type = "
+                "CASE WHEN amount < 0 THEN ? ELSE 'expense' END WHERE id = ?"
             )
-            conn.execute(
-                "UPDATE transactions SET category = ?, confidence = ?, "
-                "is_confirmed = ?, transaction_type = "
-                "CASE WHEN amount < 0 THEN ? ELSE 'expense' END WHERE id = ?",
-                (category, float(confidence), int(is_confirmed), new_type, int(txn_id)),
-            )
+            params = [str(category), confidence, int(is_confirmed)]
+            if has_source:
+                params.append(source_value)
+            params.extend([new_type, int(txn_id)])
+            conn.execute(sql, params)
         else:
-            conn.execute(
-                "UPDATE transactions SET category = ?, confidence = ?, "
-                "is_confirmed = ? WHERE id = ?",
-                (category, float(confidence), int(is_confirmed), int(txn_id)),
+            sql = (
+                "UPDATE transactions SET category = ?, confidence = ?, is_confirmed = ?"
+                + source_sql
+                + " WHERE id = ?"
             )
+            params = [str(category), confidence, int(is_confirmed)]
+            if has_source:
+                params.append(source_value)
+            params.append(int(txn_id))
+            conn.execute(sql, params)
+
+
+def repair_stale_inflow_labels(db_path: Path | str | None = None) -> dict:
+    """Fix money-in rows that carry a stale expense category from old releases.
+
+    Before the income/refund rules existed, salary credits could be stored
+    with an expense category such as Bills or Food. This migration re-labels
+    every *unconfirmed* money-in row whose description matches the income
+    keywords as ``Income`` (source 'rule', no fabricated confidence) and
+    re-typed 'income'. Rows the user confirmed (``is_confirmed = 1``) are
+    never touched - a user-confirmed category is authoritative.
+
+    Returns a summary dict: how many rows were repaired, checked and skipped
+    (already correct or user-confirmed).
+    """
+    with open_db(db_path) as conn:
+        has_type = "transaction_type" in _table_columns(conn, "transactions")
+        has_source = "category_source" in _table_columns(conn, "transactions")
+        rows = conn.execute(
+            "SELECT id, description, category, is_confirmed, transaction_type "
+            "FROM transactions WHERE amount < 0"
+        ).fetchall()
+        repaired = checked = skipped_confirmed = 0
+        for row in rows:
+            checked += 1
+            if row["is_confirmed"]:
+                skipped_confirmed += 1  # user label wins, never overwrite
+                continue
+            if row["transaction_type"] == "income" and (
+                str(row["category"] or "").strip().lower() == INCOME_CATEGORY.lower()
+            ):
+                continue  # already correct
+            if _keyword_type(row["description"]) != "income":
+                continue  # refunds / ambiguous money-in are not salary fixes
+            sets = {"category": INCOME_CATEGORY, "confidence": None, "is_confirmed": 0}
+            if has_type:
+                sets["transaction_type"] = "income"
+            if has_source:
+                sets["category_source"] = "rule"
+            set_sql = ", ".join(f"{col} = ?" for col in sets)
+            conn.execute(
+                f"UPDATE transactions SET {set_sql} WHERE id = ?",
+                list(sets.values()) + [row["id"]],
+            )
+            repaired += 1
+    return {
+        "tool": "repair_stale_inflow_labels",
+        "ok": True,
+        "checked": checked,
+        "repaired": repaired,
+        "skipped_user_confirmed": skipped_confirmed,
+        "summary": (
+            f"Checked {checked} money-in row(s): repaired {repaired} stale salary-as-expense "
+            f"label(s); {skipped_confirmed} user-confirmed row(s) left untouched."
+        ),
+    }
 
 
 def fetch_date_bounds(db_path: Path | str | None = None) -> tuple[str | None, str | None]:

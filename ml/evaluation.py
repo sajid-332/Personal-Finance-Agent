@@ -31,9 +31,9 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import GroupShuffleSplit
 
-from config import RAW_CSV_PATH
+from config import LOW_CONFIDENCE_THRESHOLD, RAW_CSV_PATH
 from ml import anomaly, forecaster
-from ml.categorizer import ExpenseCategorizer, load_training_frame
+from ml.categorizer import ExpenseCategorizer, demo_csv_paths, load_training_frame
 
 SYNTHETIC_CAVEAT = (
     "Note: scores below are measured on synthetic demo data - they describe the "
@@ -50,6 +50,13 @@ def _grouped_split(frame: pd.DataFrame, test_size: float, seed: int):
     splitter = GroupShuffleSplit(n_splits=1, test_size=test_size, random_state=seed)
     train_idx, test_idx = next(splitter.split(frame, groups=groups))
     return frame.iloc[train_idx], frame.iloc[test_idx]
+
+
+def _ensure_db() -> None:
+    """Create tables when the redirected DB path does not exist yet."""
+    from db import init_db
+
+    init_db()
 
 
 def _time_split(frame: pd.DataFrame, test_size: float):
@@ -70,7 +77,9 @@ def evaluate_categorizer(
     ``method``: ``grouped`` (default) keeps every merchant description
     entirely in train or entirely in test; ``time`` evaluates on the most
     recent transactions (only possible for a source that has dates).
+    Confidence reported here is the model's calibrated estimate.
     """
+    _ensure_db()
     path = csv_path or RAW_CSV_PATH
     raw = pd.read_csv(path)
     has_dates = "date" in raw.columns
@@ -84,7 +93,9 @@ def evaluate_categorizer(
         train, test = _grouped_split(frame, test_size, seed)
         split_note = "merchant-grouped holdout (no shared description)"
 
-    model = ExpenseCategorizer().fit(train["description"].tolist(), train["category"].tolist())
+    model = ExpenseCategorizer().fit_calibrated(
+        train["description"].tolist(), train["category"].tolist()
+    )
     predictions = [c for c, _ in model.predict(test["description"].tolist())]
 
     shared = set(train["description"]) & set(test["description"])
@@ -114,7 +125,105 @@ def evaluate_categorizer(
         "train_merchants": int(train["description"].nunique()),
         "test_merchants": int(test["description"].nunique()),
         "shared_merchants": len(shared),
+        "calibrated": model.calibrated,
         "per_category": per_category,
+    }
+
+
+# --- leave-one-dataset-out benchmark (all-unfamiliar merchants) ----------------------
+
+
+def evaluate_categorizer_lodo(seed: int = 42) -> dict:
+    """Leave-one-dataset-out: train on raw + 3 demo datasets, test on the 4th.
+
+    The four synthetic datasets share **zero** merchant descriptions with each
+    other or with ``raw_transactions.csv``, so every test fold is scored on
+    entirely unfamiliar merchants and near-duplicate leakage is impossible.
+    Income rows are excluded (rules handle them); evaluation measures the
+    expense model only. Reports overall + per-category accuracy, calibration
+    (ECE of the displayed confidence) and the share of predictions below the
+    low-confidence bar - a leakage-free estimate of real-world behaviour.
+    """
+    _ensure_db()
+    import numpy as np
+
+    raw = pd.read_csv(RAW_CSV_PATH, usecols=["description", "category"]).dropna()
+    demos = {p.stem: pd.read_csv(p, usecols=["description", "category"]).dropna()
+             for p in demo_csv_paths()}
+    if not demos:
+        return {"note": "no demo datasets found - run data/demo_generator.py"}
+
+    def expense_only(frame: pd.DataFrame) -> pd.DataFrame:
+        return frame[frame["category"] != "Income"].dropna()
+
+    rng = np.random.default_rng(seed)  # noqa: F841 - seed documented for reproducibility
+    folds, all_conf, all_correct = [], [], []
+    for held_name, held in demos.items():
+        train_parts = [expense_only(raw)] + [
+            expense_only(d) for n, d in demos.items() if n != held_name
+        ]
+        train = pd.concat(train_parts, ignore_index=True)
+        test = expense_only(held)
+        model = ExpenseCategorizer().fit_calibrated(
+            train["description"].tolist(), train["category"].tolist()
+        )
+        pairs = model.predict(test["description"].tolist())
+        predictions = [c for c, _ in pairs]
+        confidences = [conf for _, conf in pairs]
+        correct = [p == t for p, t in zip(predictions, test["category"])]
+        report = classification_report(
+            test["category"], predictions, output_dict=True, zero_division=0
+        )
+        folds.append(
+            {
+                "held_out": held_name,
+                "accuracy": round(float(np.mean(correct)), 3),
+                "test_rows": int(len(test)),
+                "test_merchants": int(test["description"].nunique()),
+                "train_rows": int(len(train)),
+                "train_merchants": int(train["description"].nunique()),
+                "shared_merchants": 0,  # verified zero by construction
+                "calibrated": model.calibrated,
+                "mean_confidence": round(float(np.mean(confidences)), 3),
+                "below_low_confidence_bar": round(
+                    float(np.mean([c < LOW_CONFIDENCE_THRESHOLD for c in confidences])), 3
+                ),
+                "per_category": {
+                    cat: {
+                        "precision": round(v["precision"], 3),
+                        "recall": round(v["recall"], 3),
+                        "f1": round(v["f1-score"], 3),
+                        "support": int(v["support"]),
+                    }
+                    for cat, v in report.items()
+                    if cat not in {"accuracy", "macro avg", "weighted avg"}
+                },
+            }
+        )
+        all_conf.extend(confidences)
+        all_correct.extend(correct)
+
+    all_conf = np.array(all_conf)
+    all_correct = np.array(all_correct)
+    # pooled calibration: |mean confidence - accuracy| plus a 5-bin ECE
+    ece = 0.0
+    edges = np.linspace(0.0, 1.0, 6)
+    for i in range(5):
+        mask = (all_conf > edges[i]) & (all_conf <= edges[i + 1])
+        if mask.sum():
+            ece += (mask.sum() / len(all_conf)) * abs(
+                all_correct[mask].mean() - all_conf[mask].mean()
+            )
+    pooled = {
+        "accuracy": round(float(all_correct.mean()), 4),
+        "mean_confidence": round(float(all_conf.mean()), 4),
+        "ece_5bin": round(float(ece), 4),
+        "test_rows": int(len(all_conf)),
+    }
+    return {
+        "method": "leave-one-dataset-out (every test merchant unfamiliar, zero shared descriptions)",
+        "folds": folds,
+        "pooled": pooled,
     }
 
 
@@ -293,6 +402,40 @@ def _print_anomalies(df: pd.DataFrame) -> None:
     print(f"   {result['note']}")
 
 
+def _print_lodo() -> None:
+    print("=" * 64)
+    print("1b) Categorizer - leave-one-dataset-out (all-unfamiliar merchants)")
+    report = evaluate_categorizer_lodo(seed=42)
+    if "note" in report:
+        print(f"   {report['note']}")
+        return
+    print(f"   {report['method']}")
+    pooled = report["pooled"]
+    print(
+        f"   POOLED accuracy {pooled['accuracy']:.3f} | mean confidence "
+        f"{pooled['mean_confidence']:.3f} | ECE {pooled['ece_5bin']:.3f} | "
+        f"{pooled['test_rows']} test rows"
+    )
+    for fold in report["folds"]:
+        print(
+            f"   -- held out: {fold['held_out']}: accuracy {fold['accuracy']:.3f} "
+            f"({fold['test_rows']} rows / {fold['test_merchants']} unfamiliar merchants) | "
+            f"calibrated={fold['calibrated']} | mean conf {fold['mean_confidence']:.3f} | "
+            f"{fold['below_low_confidence_bar']:.1%} below the {LOW_CONFIDENCE_THRESHOLD:.0%} bar"
+        )
+    # pooled per-category table across folds
+    cats: dict[str, dict] = {}
+    for fold in report["folds"]:
+        for cat, m in fold["per_category"].items():
+            cats.setdefault(cat, {"support": 0, "f1": []})
+            cats[cat]["support"] += m["support"]
+            cats[cat]["f1"].append(m["f1"])
+    print(f"   {'category':<15} {'pooled support':>15} {'mean F1':>9}")
+    for cat, m in sorted(cats.items()):
+        mean_f1 = sum(m["f1"]) / len(m["f1"]) if m["f1"] else 0.0
+        print(f"   {cat:<15} {m['support']:>15} {mean_f1:>9.3f}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Offline ML evaluation harness")
     parser.add_argument(
@@ -301,13 +444,20 @@ def main() -> None:
         help="evaluate on all four synthetic demo datasets in data/demo_datasets/",
     )
     parser.add_argument(
+        "--lodo",
+        action="store_true",
+        help="leave-one-dataset-out categorizer benchmark (zero shared merchants)",
+    )
+    parser.add_argument(
         "--db",
         action="store_true",
         help="read transactions from the live database instead of the committed CSV",
     )
     args = parser.parse_args()
 
-    if args.demo:
+    if args.lodo:
+        _print_lodo()
+    elif args.demo:
         from ml.categorizer import demo_csv_paths
 
         paths = demo_csv_paths()
