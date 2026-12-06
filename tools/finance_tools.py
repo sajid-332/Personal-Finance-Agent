@@ -19,8 +19,18 @@ from datetime import datetime, timezone
 
 import pandas as pd
 
-from config import CATEGORIES, LOW_CONFIDENCE_THRESHOLD
-from db import fetch_transactions, fetch_uncategorized, upsert_budget, update_transaction_category
+from config import (
+    INCOME_CATEGORY,
+    LOW_CONFIDENCE_THRESHOLD,
+    REVIEW_CATEGORIES,
+)
+from db import (
+    classify_transaction_type,
+    fetch_transactions,
+    fetch_uncategorized,
+    upsert_budget,
+    update_transaction_category,
+)
 from ml import anomaly, forecaster
 from ml import model_store
 from ml.categorizer import ExpenseCategorizer, load_training_frame
@@ -80,7 +90,16 @@ def categorize_transactions_tool() -> dict:
     """Predict categories for every uncategorized row and store them.
 
     Only rows with ``category IS NULL`` are processed, so user-confirmed
-    categories are never overwritten by the model.
+    categories are never overwritten by the model. Money-in rows are handled
+    by explicit rules instead of the expense-only model:
+
+    * salary-like descriptions (keywords like 'salary', 'stipend',
+      'payout') are stored as ``Income`` with ``transaction_type='income'``;
+    * refund-like descriptions keep the refunded expense category (the model
+      guesses the merchant's category, e.g. 'Refund - Aldi supermarket' ->
+      Groceries) with ``transaction_type='refund'``;
+    * any other money-in row is stored unlabelled and returned for user
+      review instead of being silently guessed.
     """
     pending = fetch_uncategorized()
     if not pending:
@@ -89,37 +108,69 @@ def categorize_transactions_tool() -> dict:
             "ok": True,
             "categorized": 0,
             "low_confidence": [],
+            "review_inflows": [],
             "summary": "No uncategorized transactions found.",
         }
 
     model = _get_model()
     low_confidence: list[dict] = []
+    review_inflows: list[dict] = []
     for row in pending:
+        amount = float(row["amount"])
+        if amount < 0:
+            description = str(row["description"])
+            txn_type = classify_transaction_type(row)
+            if txn_type == "income":
+                # salary-like money-in: Income, never an expense category
+                update_transaction_category(row["id"], INCOME_CATEGORY, 1.0, 0)
+                continue
+            if txn_type == "refund":
+                # refund of a purchase: keep the refunded expense category
+                category, confidence = model.predict_one(description)
+                confirmed = int(confidence >= LOW_CONFIDENCE_THRESHOLD)
+                update_transaction_category(row["id"], category, round(confidence, 4), confirmed)
+                if not confirmed:
+                    low_confidence.append(_pending_item(row, category, confidence))
+                continue
+            # ambiguous money-in: no label, routed to the user for review
+            review_inflows.append(_pending_item(row, None, None))
+            continue
+
         category, confidence = model.predict_one(row["description"])
         confirmed = int(confidence >= LOW_CONFIDENCE_THRESHOLD)
         update_transaction_category(row["id"], category, round(confidence, 4), confirmed)
         if not confirmed:
-            low_confidence.append(
-                {
-                    "id": row["id"],
-                    "date": row["date"],
-                    "description": row["description"],
-                    "amount": round(float(row["amount"]), 2),
-                    "category": category,
-                    "confidence": round(confidence, 3),
-                }
-            )
+            low_confidence.append(_pending_item(row, category, confidence))
 
     n = len(pending)
+    summary = (
+        f"Categorized {n} transactions; {len(low_confidence)} of them "
+        f"are below the {LOW_CONFIDENCE_THRESHOLD:.0%} confidence bar and need confirmation."
+    )
+    if review_inflows:
+        summary += (
+            f" {len(review_inflows)} money-in row(s) could not be classified as salary "
+            "or a refund - they need your review."
+        )
     return {
         "tool": "categorize_transactions",
         "ok": True,
         "categorized": n,
         "low_confidence": low_confidence,
-        "summary": (
-            f"Categorized {n} transactions; {len(low_confidence)} of them "
-            f"are below the {LOW_CONFIDENCE_THRESHOLD:.0%} confidence bar and need confirmation."
-        ),
+        "review_inflows": review_inflows,
+        "summary": summary,
+    }
+
+
+def _pending_item(row: dict, category: str | None, confidence: float | None) -> dict:
+    """One pending row in the low-confidence / review payloads."""
+    return {
+        "id": row["id"],
+        "date": row["date"],
+        "description": row["description"],
+        "amount": round(float(row["amount"]), 2),
+        "category": category,
+        "confidence": round(confidence, 3) if confidence is not None else None,
     }
 
 
@@ -285,12 +336,38 @@ def detect_anomalies_tool() -> dict:
 # --- budgets --------------------------------------------------------------------------
 
 
+def _normalise_category(category: str | None) -> str:
+    """Canonical label for a correction / budget write.
+
+    Matches any review category (expense categories plus Income); anything
+    else falls back to ``Others``. Income is accepted as a transaction label
+    but is never a valid *budget* category.
+    """
+    if not category:
+        return "Others"
+    for known in REVIEW_CATEGORIES:
+        if known.lower() == str(category).strip().lower():
+            return known
+    return "Others"
+
+
 def create_budget_tool(category: str, monthly_limit: float) -> dict:
     """Insert or update the monthly limit for one category.
 
     Only called when the user explicitly asks to set or change a budget -
     affordability questions use the read-only ``estimate_affordability``.
+    Income is not an expense category, so it can never have a budget.
     """
+    if str(category).strip().lower() == INCOME_CATEGORY.lower():
+        return {
+            "tool": "create_budget",
+            "ok": False,
+            "category": INCOME_CATEGORY,
+            "summary": (
+                "Income is not an expense category - budgets track spending "
+                "limits, so no Income budget was created."
+            ),
+        }
     category = _normalise_category(category)
     try:
         amount = float(monthly_limit)
@@ -307,12 +384,3 @@ def create_budget_tool(category: str, monthly_limit: float) -> dict:
         "monthly_limit": amount,
         "summary": f"Monthly limit for {category} set to {amount:,.0f}.",
     }
-
-
-def _normalise_category(category: str | None) -> str:
-    if not category:
-        return "Others"
-    for known in CATEGORIES:
-        if known.lower() == str(category).strip().lower():
-            return known
-    return "Others"

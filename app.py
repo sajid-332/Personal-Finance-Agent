@@ -61,7 +61,8 @@ def score_anomalies(df: pd.DataFrame) -> pd.DataFrame:
 def import_rows_and_refresh(rows: list[dict], filename: str | None = None) -> dict:
     """Idempotent import, auto-categorize and refresh every cache."""
     result = import_rows(rows, filename=filename)
-    finance_tools.categorize_transactions_tool()
+    categorize_result = finance_tools.categorize_transactions_tool()
+    result["review_inflows"] = categorize_result.get("review_inflows", [])
     load_transactions_df.clear()
     score_anomalies.clear()
     return result
@@ -80,6 +81,12 @@ def _show_import_result(result: dict) -> None:
                     for d in result["ambiguous_duplicates"][:5]
                 )
             )
+    review_inflows = result.get("review_inflows") or []
+    if review_inflows:
+        st.warning(
+            f"{len(review_inflows)} money-in row(s) are neither salary-like nor "
+            "refund-like - the dashboard lists them for your review instead of guessing."
+        )
 
 
 # --- sidebar -------------------------------------------------------------------
@@ -94,7 +101,9 @@ with st.sidebar:
             st.error(f"CSV is missing columns: {', '.join(sorted(missing))}")
         elif st.button(f"Import {len(frame)} transactions"):
             result = import_rows_and_refresh(
-                frame[["date", "description", "amount"]].to_dict("records"),
+                frame[["date", "description", "amount", "category"]].to_dict("records")
+                if "category" in frame.columns
+                else frame[["date", "description", "amount"]].to_dict("records"),
                 filename=getattr(uploaded, "name", None),
             )
             _show_import_result(result)
@@ -107,7 +116,7 @@ with st.sidebar:
         if st.button(f"Load demo dataset: {demo_choice}"):
             demo_frame = pd.read_csv(DEMO_DATA_DIR / demo_choice)
             result = import_rows_and_refresh(
-                demo_frame[["date", "description", "amount"]].to_dict("records"),
+                demo_frame[["date", "description", "amount", "category"]].to_dict("records"),
                 filename=demo_choice,
             )
             _show_import_result(result)
@@ -148,6 +157,12 @@ with st.sidebar:
             f"(already-categorized rows were skipped; {len(result['low_confidence'])} "
             "need confirmation)."
         )
+        review = result.get("review_inflows") or []
+        if review:
+            st.warning(
+                f"{len(review)} money-in row(s) are neither salary-like nor "
+                "refund-like - the dashboard lists them for your review instead of guessing."
+            )
     include_demo = st.checkbox("Include demo datasets in retraining", value=False)
     if st.button("Retrain with my corrections"):
         result = finance_tools.retrain_categorizer(include_demo=include_demo)
@@ -174,6 +189,7 @@ df = load_transactions_df(date_from.isoformat(), date_to.isoformat())
 scored = score_anomalies(df)
 
 low_confidence_rows: list[dict] = []
+review_inflow_rows: list[dict] = []
 if not df.empty:
     mask = (
         df["confidence"].notna()
@@ -181,12 +197,22 @@ if not df.empty:
         & (df["is_confirmed"] == 0)
     )
     low_confidence_rows = df[mask].to_dict("records")
+    # money-in rows still waiting for an income/refund decision
+    if "transaction_type" in df.columns and "category" in df.columns:
+        inflow_pending = df[
+            (df["amount"] < 0)
+            & (df["transaction_type"].isna())
+            & (df["category"].isna())
+        ]
+        review_inflow_rows = inflow_pending.to_dict("records")
 
 tab_dash, tab_forecast, tab_anom, tab_chat = st.tabs(
     ["Dashboard", "Forecast", "Anomalies", "Chat"]
 )
 with tab_dash:
-    dashboard_page.render_dashboard(df, scored, database.fetch_budgets(), income, low_confidence_rows)
+    dashboard_page.render_dashboard(
+        df, scored, database.fetch_budgets(), income, low_confidence_rows, review_inflow_rows
+    )
 with tab_forecast:
     forecast_page.render_forecast(df)
 with tab_anom:

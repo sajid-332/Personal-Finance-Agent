@@ -28,6 +28,25 @@ MODELS_DIR = Path(os.environ.get("FINANCE_AGENT_MODELS_DIR") or ROOT_DIR / "mode
 # Amounts are unsigned magnitudes for expenses - never store expenses negative.
 INCOME_CATEGORY = "Income"  # special label for salary-like rows; not a budget category
 
+# Explicit transaction types stored in the transactions table:
+#   'expense' - money out (amount > 0)
+#   'income'  - salary-like money in (amount < 0, category 'Income')
+#   'refund'  - money in that reverses a purchase (amount < 0, expense category)
+# Legacy rows without a type fall back to the category heuristic in analytics.
+TRANSACTION_TYPES = ("expense", "income", "refund")
+
+# Deterministic rules for classifying *unlabelled* money-in rows (the ML model
+# is expense-only and never predicts Income). A money-in row matching none of
+# these keywords is ambiguous and routed to the user for review instead of
+# being silently guessed.
+INCOME_KEYWORDS: tuple[str, ...] = (
+    "salary", "payroll", "wage", "stipend", "pension", "payout",
+    "drawings", "employer credit", "direct deposit", "monthly salary",
+)
+REFUND_KEYWORDS: tuple[str, ...] = (
+    "refund", "reversal", "rebate", "cashback", "chargeback", "return credit",
+)
+
 # --- Expense categories -------------------------------------------------------
 CATEGORIES: list[str] = [
     "Food",
@@ -41,6 +60,11 @@ CATEGORIES: list[str] = [
     "Others",
 ]
 OTHER_CATEGORY = "Others"
+
+# Categories offered in correction / review dropdowns: every expense category
+# plus Income, so a salary row can be confirmed manually. Income stays out of
+# CATEGORIES itself and therefore out of budgets and expense-only charts.
+REVIEW_CATEGORIES: list[str] = CATEGORIES + [INCOME_CATEGORY]
 
 # --- Agent rules ---------------------------------------------------------------
 MAX_TOOL_CALLS = 5                 # hard cap per question

@@ -21,7 +21,12 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Iterator, Sequence
 
-from config import DB_PATH
+from config import DB_PATH, INCOME_CATEGORY, INCOME_KEYWORDS, REFUND_KEYWORDS
+
+# Sign convention for the classification helpers:
+#   amount > 0  -> 'expense', amount < 0 with income keywords -> 'income',
+#   amount < 0 with refund keywords -> 'refund', other money-in -> None
+#   (ambiguous - routed to the user for review instead of being guessed).
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS transactions (
@@ -32,7 +37,8 @@ CREATE TABLE IF NOT EXISTS transactions (
     category        TEXT,
     confidence      REAL,
     is_confirmed    INTEGER NOT NULL DEFAULT 0,
-    import_batch_id INTEGER
+    import_batch_id INTEGER,
+    transaction_type TEXT CHECK (transaction_type IN ('expense', 'income', 'refund') OR transaction_type IS NULL)
 );
 
 CREATE TABLE IF NOT EXISTS import_batches (
@@ -71,7 +77,10 @@ CREATE TABLE IF NOT EXISTS agent_logs (
 # Columns added after the first release; older databases get them via a
 # purely additive ALTER TABLE (no row is ever modified or removed).
 _ADDED_COLUMNS = {
-    "transactions": {"import_batch_id": "INTEGER"},
+    "transactions": {
+        "import_batch_id": "INTEGER",
+        "transaction_type": "TEXT",
+    },
     "corrections": {"transaction_id": "INTEGER"},
 }
 
@@ -160,24 +169,32 @@ def insert_transactions(
     """Insert raw transactions (category is filled later by the classifier).
 
     Rows may carry an explicit ``category`` (labelled CSVs, fixtures); when
-    absent the category is stored as NULL for the classifier. Prefer
+    absent the category is stored as NULL for the classifier. Money-in rows
+    with an income/refund keyword in their description also get an explicit
+    ``transaction_type`` ('income' or 'refund') so salary can be told apart
+    from refunds without relying on the category label alone. Prefer
     :func:`tools.importer.import_rows` for anything a user uploads - it is
     idempotent, while this helper always appends.
     """
     with_category = any("category" in r and r["category"] is not None for r in rows)
     with open_db(db_path) as conn:
         has_batch_column = "import_batch_id" in _table_columns(conn, "transactions")
+        has_type_column = "transaction_type" in _table_columns(conn, "transactions")
         payload = []
         for r in rows:
             base = [str(r["date"]), str(r["description"]), float(r["amount"])]
             if with_category:
                 base.append(r.get("category"))
+            if has_type_column:
+                base.append(_classify_inflow(r, "transaction_type" in r))
             if import_batch_id is not None and has_batch_column:
                 base.append(int(import_batch_id))
             payload.append(tuple(base))
         if not payload:
             return 0
         columns = "date, description, amount" + (", category" if with_category else "")
+        if has_type_column:
+            columns += ", transaction_type"
         if import_batch_id is not None and has_batch_column:
             columns += ", import_batch_id"
         placeholders = ", ".join("?" for _ in payload[0])
@@ -187,28 +204,70 @@ def insert_transactions(
     return len(payload)
 
 
+def _keyword_type(description: str) -> str | None:
+    """Explicit type from the description alone (income vs refund keywords)."""
+    text = str(description).lower()
+    if any(word in text for word in INCOME_KEYWORDS):
+        return "income"
+    if any(word in text for word in REFUND_KEYWORDS):
+        return "refund"
+    return None
+
+
+def _classify_inflow(row: dict, has_explicit: bool = False) -> str | None:
+    """Transaction type for one row, or None when it is ambiguous money-in.
+
+    Positive amounts are expenses. Negative amounts keep an explicit
+    ``transaction_type`` if the row supplies one; otherwise income/refund
+    keywords decide, and money-in matching neither stays NULL so the UI can
+    route it to the user instead of silently guessing.
+    """
+    try:
+        amount = float(row["amount"])
+    except (TypeError, ValueError, KeyError):
+        return None
+    if amount > 0:
+        return "expense"
+    if has_explicit and row.get("transaction_type") in ("income", "refund"):
+        return str(row["transaction_type"])
+    keyword_type = _keyword_type(row.get("description", ""))
+    if keyword_type:
+        return keyword_type
+    # a labelled Income category is still income without keywords
+    if str(row.get("category") or "").strip().lower() == INCOME_CATEGORY.lower():
+        return "income"
+    return None
+
+
+def classify_transaction_type(row: dict) -> str | None:
+    """Public wrapper used by import/categorization flows."""
+    return _classify_inflow(row, "transaction_type" in row)
+
+
 def fetch_transactions(
     date_from: str | None = None,
     date_to: str | None = None,
     db_path: Path | str | None = None,
 ) -> list[dict]:
     """Return transactions ordered by date (newest first), optionally filtered."""
-    sql = (
-        "SELECT id, date, description, amount, category, confidence, is_confirmed "
-        "FROM transactions"
-    )
-    clauses: list[str] = []
-    params: list[str] = []
-    if date_from:
-        clauses.append("date >= ?")
-        params.append(str(date_from))
-    if date_to:
-        clauses.append("date <= ?")
-        params.append(str(date_to))
-    if clauses:
-        sql += " WHERE " + " AND ".join(clauses)
-    sql += " ORDER BY date DESC, id DESC"
     with open_db(db_path) as conn:
+        has_type = "transaction_type" in _table_columns(conn, "transactions")
+        type_expr = "transaction_type" if has_type else "NULL AS transaction_type"
+        sql = (
+            "SELECT id, date, description, amount, category, confidence, "
+            f"is_confirmed, {type_expr} FROM transactions"
+        )
+        clauses: list[str] = []
+        params: list[str] = []
+        if date_from:
+            clauses.append("date >= ?")
+            params.append(str(date_from))
+        if date_to:
+            clauses.append("date <= ?")
+            params.append(str(date_to))
+        if clauses:
+            sql += " WHERE " + " AND ".join(clauses)
+        sql += " ORDER BY date DESC, id DESC"
         return [dict(row) for row in conn.execute(sql, params)]
 
 
@@ -233,13 +292,33 @@ def update_transaction_category(
     is_confirmed: int,
     db_path: Path | str | None = None,
 ) -> None:
-    """Store a predicted (or user-confirmed) category for one transaction."""
+    """Store a predicted (or user-confirmed) category for one transaction.
+
+    The transaction type is kept consistent with the new category: a
+    confirmed ``Income`` row becomes ``transaction_type='income'`` so it is
+    never counted as a refund, and a money-in row re-categorised into an
+    expense category becomes a refund of that category's spending.
+    """
     with open_db(db_path) as conn:
-        conn.execute(
-            "UPDATE transactions SET category = ?, confidence = ?, is_confirmed = ? "
-            "WHERE id = ?",
-            (category, float(confidence), int(is_confirmed), int(txn_id)),
-        )
+        has_type = "transaction_type" in _table_columns(conn, "transactions")
+        if has_type:
+            new_type = (
+                "income"
+                if str(category).strip().lower() == INCOME_CATEGORY.lower()
+                else "refund"
+            )
+            conn.execute(
+                "UPDATE transactions SET category = ?, confidence = ?, "
+                "is_confirmed = ?, transaction_type = "
+                "CASE WHEN amount < 0 THEN ? ELSE 'expense' END WHERE id = ?",
+                (category, float(confidence), int(is_confirmed), new_type, int(txn_id)),
+            )
+        else:
+            conn.execute(
+                "UPDATE transactions SET category = ?, confidence = ?, "
+                "is_confirmed = ? WHERE id = ?",
+                (category, float(confidence), int(is_confirmed), int(txn_id)),
+            )
 
 
 def fetch_date_bounds(db_path: Path | str | None = None) -> tuple[str | None, str | None]:

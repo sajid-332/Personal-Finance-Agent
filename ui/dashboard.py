@@ -2,7 +2,9 @@
 
 All totals carry an explicit period label (Fix 5): a multi-month total is
 never presented next to a one-month number without saying so. Money-in rows
-(negative amounts) are shown as income/refunds, separate from gross spend.
+(negative amounts) are split into salary-like **income** and **refunds** -
+separate from gross spend, using the stored ``transaction_type`` with the
+category heuristic as fallback.
 """
 from __future__ import annotations
 
@@ -11,7 +13,7 @@ import plotly.express as px
 import streamlit as st
 
 import analytics
-from config import CATEGORIES, CURRENCY
+from config import CATEGORIES, CURRENCY, INCOME_CATEGORY, REVIEW_CATEGORIES
 from db import save_correction, update_transaction_category
 
 WIDTH = "stretch"  # replaces the deprecated use_container_width=True
@@ -23,6 +25,7 @@ def render_dashboard(
     budgets: list[dict],
     income: float,
     low_confidence_rows: list[dict],
+    review_inflow_rows: list[dict] | None = None,
 ) -> None:
     """Render the overview: metrics, charts, budget bars and the tx table."""
     st.subheader("Dashboard")
@@ -33,12 +36,17 @@ def render_dashboard(
     period = analytics.period_label(df)
     months = analytics.months_in_period(df)
     spent = analytics.total_spent(df)
-    inflow = analytics.total_inflow(df)
+    income_in = analytics.income_total(df)
     refunds = analytics.refund_total(df)
-    net = inflow - spent
+    net = income_in + refunds - spent
 
     spend_by_cat = (
-        analytics.expense_rows(df).groupby("category")["amount"].sum().sort_values(ascending=False)
+        analytics.expense_rows(df)[
+            analytics.expense_rows(df)["category"].fillna("__none__") != INCOME_CATEGORY
+        ]
+        .groupby("category")["amount"]
+        .sum()
+        .sort_values(ascending=False)
     )
     top_cat = spend_by_cat.index[0] if not spend_by_cat.empty else "-"
     suspicious = int(scored["is_anomaly"].sum()) if not scored.empty else 0
@@ -50,12 +58,8 @@ def render_dashboard(
     m4.metric("Suspicious charges", suspicious)
 
     c1, c2 = st.columns(2)
-    c1.metric(
-        f"Income & refunds received ({period})",
-        f"{CURRENCY}{inflow:,.0f}",
-        f"incl. {CURRENCY}{refunds:,.0f} refunds",
-    )
-    c2.metric(f"Net over the period ({period})", f"{CURRENCY}{net:,.0f}")
+    c1.metric(f"Income received ({period})", f"{CURRENCY}{income_in:,.0f}")
+    c2.metric(f"Refunds received ({period})", f"{CURRENCY}{refunds:,.0f}")
 
     left, right = st.columns([1, 1.4])
     with left:
@@ -72,17 +76,19 @@ def render_dashboard(
             st.info("No expense rows in this period.")
     with right:
         monthly_spend = analytics.monthly_spend_series(df)
-        monthly_in = analytics.monthly_inflow_series(df)
+        monthly_income = analytics.monthly_income_series(df)
+        monthly_refunds = analytics.monthly_refund_series(df)
         trend_df = pd.DataFrame(
             {
                 "Spent": monthly_spend,
-                "Income & refunds": monthly_in.reindex(monthly_spend.index).fillna(0.0),
+                "Income": monthly_income.reindex(monthly_spend.index).fillna(0.0),
+                "Refunds": monthly_refunds.reindex(monthly_spend.index).fillna(0.0),
             }
         )
         trend = px.line(
             trend_df,
             x=trend_df.index,
-            y=["Spent", "Income & refunds"],
+            y=["Spent", "Income", "Refunds"],
             markers=True,
             labels={"x": "Month", "value": f"Amount ({CURRENCY})", "variable": ""},
         )
@@ -91,12 +97,14 @@ def render_dashboard(
 
     st.caption(
         "Spending totals are gross expenses (amount > 0); salary credits and refunds "
-        "(amount < 0) are shown separately and are excluded from forecasts."
+        "(amount < 0) are counted separately from spending and from each other, and are "
+        "excluded from forecasts."
     )
 
     _render_budget_bars(df, budgets)
     _render_transaction_editor(df)
     _render_low_confidence_review(low_confidence_rows)
+    _render_inflow_review(review_inflow_rows or [])
 
 
 def _render_budget_bars(df: pd.DataFrame, budgets: list[dict]) -> None:
@@ -126,7 +134,7 @@ def _render_transaction_editor(df: pd.DataFrame) -> None:
             hide_index=True,
             column_config={
                 "category": st.column_config.SelectboxColumn(
-                    "Category", options=["(uncategorized)"] + CATEGORIES
+                    "Category", options=["(uncategorized)"] + REVIEW_CATEGORIES
                 ),
                 "confidence": st.column_config.NumberColumn("Confidence", disabled=True, format="%.2f"),
             },
@@ -159,22 +167,58 @@ def _render_low_confidence_review(rows: list[dict]) -> None:
     with st.expander(f"Needs your confirmation ({len(rows)})", expanded=True):
         st.caption(
             "The model is less than 70% sure about these. Confirming stores a correction "
-            "the categorizer will learn from at the next retrain."
+            "the categorizer will learn from at the next retrain. Income rows can be "
+            "confirmed as Income - it is a valid transaction label."
         )
         for row in rows:
             col_text, col_choice, col_button = st.columns([3, 2, 1])
             amount = float(row["amount"])
             col_text.write(f"{row['date']} - **{row['description']}** ({CURRENCY}{amount:,.0f})")
-            guess = row["category"] if row["category"] in CATEGORIES else CATEGORIES[-1]
+            guess = row["category"] if row["category"] in REVIEW_CATEGORIES else CATEGORIES[-1]
             choice = col_choice.selectbox(
                 "Category",
-                CATEGORIES,
-                index=CATEGORIES.index(guess),
+                REVIEW_CATEGORIES,
+                index=REVIEW_CATEGORIES.index(guess),
                 key=f"cat-{row['id']}",
                 label_visibility="collapsed",
             )
             if col_button.button("Confirm", key=f"ok-{row['id']}"):
                 update_transaction_category(int(row["id"]), choice, 1.0, 1)
                 save_correction(row["description"], choice, row["date"], transaction_id=int(row["id"]))
+                st.cache_data.clear()
+                st.rerun()
+
+
+def _render_inflow_review(rows: list[dict]) -> None:
+    """Money-in rows that are neither salary-like nor refund-like.
+
+    The categorizer never guesses these - they are classified as income or a
+    refund only when the user picks one here, keeping every automatic money-in
+    label reviewable.
+    """
+    if not rows:
+        return
+    with st.expander(f"Money-in rows needing your review ({len(rows)})", expanded=True):
+        st.caption(
+            "These money-in rows mention neither salary nor a refund, so they were "
+            "not classified automatically. Mark them as Income or as a refund of one "
+            "of your expense categories - or leave them unlabelled."
+        )
+        for row in rows:
+            col_text, col_choice, col_income, col_refund = st.columns([3, 1.4, 1, 1])
+            amount = float(row["amount"])
+            col_text.write(f"{row['date']} - **{row['description']}** ({CURRENCY}{-amount:,.0f} in)")
+            if col_income.button("Income", key=f"in-{row['id']}"):
+                update_transaction_category(int(row["id"]), INCOME_CATEGORY, 1.0, 1)
+                save_correction(row["description"], INCOME_CATEGORY, row["date"], transaction_id=int(row["id"]))
+                st.cache_data.clear()
+                st.rerun()
+            if col_refund.button("Refund", key=f"rf-{row['id']}"):
+                # refund of a purchase: the model guesses the merchant's category
+                from tools import finance_tools
+
+                category, _confidence = finance_tools._get_model().predict_one(row["description"])
+                update_transaction_category(int(row["id"]), category, 1.0, 1)
+                save_correction(row["description"], category, row["date"], transaction_id=int(row["id"]))
                 st.cache_data.clear()
                 st.rerun()

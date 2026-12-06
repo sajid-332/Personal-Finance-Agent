@@ -5,8 +5,11 @@ Sign convention (see ``config.py``):
 * ``amount > 0``  -> money out (expense)
 * ``amount < 0``  -> money in (salary credit or a refund of a purchase)
 
-Every total in the app is labelled with the period it covers so a
-multi-month total is never silently compared with a single-month number.
+Money-in rows carry an explicit ``transaction_type`` ('income' or 'refund')
+where the data supports it; older frames without that column fall back to a
+category heuristic. Every total in the app is labelled with the period it
+covers so a multi-month total is never silently compared with a
+single-month number.
 """
 from __future__ import annotations
 
@@ -29,6 +32,38 @@ def inflow_rows(df: pd.DataFrame) -> pd.DataFrame:
     return df[df["amount"] < 0]
 
 
+def _income_mask(df: pd.DataFrame) -> pd.Series:
+    """True for money-in rows that are salary-like income, not refunds.
+
+    Uses the explicit ``transaction_type`` column when the frame carries one;
+    otherwise a labelled ``Income`` category decides, and rows without a
+    type or label (ambiguous money-in) are treated as income only when their
+    description matches no merchant seen in spending.
+    """
+    inflow = inflow_rows(df)
+    if inflow.empty:
+        return pd.Series(dtype=bool)  # empty mask; consumers handle it
+
+    has_type = "transaction_type" in inflow.columns and inflow["transaction_type"].notna().any()
+    if has_type:
+        # explicit types: income rows are income, refund rows are not
+        return inflow["transaction_type"] == "income"
+
+    category = inflow.get("category")
+    if category is not None:
+        is_income = (category == INCOME_CATEGORY).fillna(False)
+    else:
+        is_income = pd.Series(False, index=inflow.index)
+    # unlabelled money-in is only income when it does not reference a merchant
+    # seen in spending (that would make it a refund of that purchase)
+    unlabelled = category.isna() if category is not None else pd.Series(True, index=inflow.index)
+    if unlabelled.any():
+        merchants = set(expense_rows(df)["description"].astype(str))
+        looks_like_refund = inflow[unlabelled]["description"].astype(str).isin(merchants)
+        is_income.loc[unlabelled] = ~looks_like_refund.values
+    return is_income
+
+
 def total_spent(df: pd.DataFrame) -> float:
     """Gross spending (positive amounts) over the frame's period."""
     expenses = expense_rows(df)
@@ -41,29 +76,24 @@ def total_inflow(df: pd.DataFrame) -> float:
     return float(-inflow["amount"].sum()) if not inflow.empty else 0.0
 
 
-def refund_total(df: pd.DataFrame) -> float:
-    """Money-in rows that are refunds rather than salary-like income.
+def income_total(df: pd.DataFrame) -> float:
+    """Money-in that is salary-like income (never a refund of a purchase)."""
+    inflow = inflow_rows(df)
+    if inflow.empty:
+        return 0.0
+    return float(-inflow[_income_mask(df)]["amount"].sum())
 
-    A money-in row counts as a refund when its category is an expense
-    category (or missing) and it is not labelled ``Income``. Rows without a
-    category count as refunds only when their description references a
-    merchant seen in spending.
+
+def refund_total(df: pd.DataFrame) -> float:
+    """Money-in that is a refund of a purchase, not salary-like income.
+
+    Uses the explicit ``transaction_type`` where available; otherwise the
+    complement of :func:`income_total` under the category heuristic.
     """
     inflow = inflow_rows(df)
     if inflow.empty:
         return 0.0
-    category = inflow.get("category")
-    if category is None:
-        is_refund = inflow["description"].astype(str).isin(
-            set(expense_rows(df)["description"].astype(str))
-        )
-    else:
-        is_refund = (category != INCOME_CATEGORY).fillna(True)
-        unlabelled = category.isna()
-        if unlabelled.any():
-            merchants = set(expense_rows(df)["description"].astype(str))
-            is_refund[unlabelled] = inflow[unlabelled]["description"].astype(str).isin(merchants)
-    return float(-inflow[is_refund.fillna(False)]["amount"].sum())
+    return float(-inflow[~_income_mask(df)]["amount"].sum())
 
 
 def months_in_period(df: pd.DataFrame) -> int:
@@ -101,4 +131,28 @@ def monthly_inflow_series(df: pd.DataFrame) -> pd.Series:
     if inflow.empty or "date" not in inflow.columns:
         return pd.Series(dtype=float)
     monthly = inflow.assign(month=inflow["date"].astype(str).str[:7])
+    return (-monthly.groupby("month")["amount"].sum()).sort_index()
+
+
+def monthly_income_series(df: pd.DataFrame) -> pd.Series:
+    """Salary-like money-in per calendar month (income only, indexed 'YYYY-MM')."""
+    inflow = inflow_rows(df)
+    if inflow.empty or "date" not in inflow.columns:
+        return pd.Series(dtype=float)
+    income = inflow[_income_mask(df).fillna(False)]
+    if income.empty:
+        return pd.Series(dtype=float)
+    monthly = income.assign(month=income["date"].astype(str).str[:7])
+    return (-monthly.groupby("month")["amount"].sum()).sort_index()
+
+
+def monthly_refund_series(df: pd.DataFrame) -> pd.Series:
+    """Refund money-in per calendar month (indexed 'YYYY-MM')."""
+    inflow = inflow_rows(df)
+    if inflow.empty or "date" not in inflow.columns:
+        return pd.Series(dtype=float)
+    refunds = inflow[~_income_mask(df).fillna(False)]
+    if refunds.empty:
+        return pd.Series(dtype=float)
+    monthly = refunds.assign(month=refunds["date"].astype(str).str[:7])
     return (-monthly.groupby("month")["amount"].sum()).sort_index()
