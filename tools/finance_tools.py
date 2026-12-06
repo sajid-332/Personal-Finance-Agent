@@ -213,6 +213,14 @@ def forecast_spending_tool(category: str | None = None) -> dict:
         f"Next month forecast: {total['point']:,.0f} "
         f"(range {total['low']:,.0f} - {total['high']:,.0f}) using the {total['model']} model."
     )
+    note = (total.get("metrics") or {}).get("note")
+    if note:
+        summary += f" Reliability: {note}."
+    months = total.get("months")
+    if months is not None and months < 6:
+        summary += (
+            f" Based on {months} month(s) of history - treat this as a rough indication."
+        )
     return {
         "tool": "forecast_spending",
         "ok": True,

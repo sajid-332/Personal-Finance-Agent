@@ -1,4 +1,4 @@
-"""Forecast page: actual vs predicted spend and model comparison."""
+"""Forecast page: actual vs predicted spend with explicit reliability notes."""
 from __future__ import annotations
 
 import pandas as pd
@@ -14,11 +14,6 @@ WIDTH = "stretch"  # replaces the deprecated use_container_width=True
 @st.cache_data(show_spinner=False)
 def _forecast_for(df: pd.DataFrame, category: str | None) -> dict:
     return forecaster.forecast_next_month(forecaster.monthly_series(df, category))
-
-
-@st.cache_data(show_spinner=False)
-def _comparison_for(df: pd.DataFrame, category: str | None) -> dict:
-    return forecaster.compare_forecasters(forecaster.monthly_series(df, category))
 
 
 @st.cache_data(show_spinner=False)
@@ -43,11 +38,13 @@ def render_forecast(df: pd.DataFrame) -> None:
     category = None if choice == "All categories" else choice
     series = forecaster.monthly_series(df, category)
     if len(series) < 4:
-        st.info("At least 4 months of history are needed for a forecast.")
+        st.info(
+            f"Only {len(series)} complete month(s) of history - a forecast needs at "
+            "least 4. Import more months of data for a real forecast."
+        )
         return
 
     result = _forecast_for(df, category)
-    comparison = _comparison_for(df, category)
     point, low, high = result["point"], result["low"], result["high"]
     next_ts = (series.index[-1] + 1).to_timestamp()
 
@@ -84,36 +81,39 @@ def render_forecast(df: pd.DataFrame) -> None:
     c1, c2, c3 = st.columns(3)
     c1.metric("Forecast", f"{CURRENCY}{point:,.0f}")
     c2.metric("80% range", f"{CURRENCY}{low:,.0f} - {CURRENCY}{high:,.0f}")
-    chosen = comparison.get(result["model"], {})
+    months = int(result.get("months", len(series)))
     c3.metric(
         "Model",
         result["model"],
-        f"MAPE {chosen['mape']}%" if chosen.get("mape") is not None else None,
+        f"{months} months of history",
     )
 
+    # reliability notes, always in plain language
     metrics = result.get("metrics", {})
+    notes: list[str] = []
     if metrics.get("note"):
-        st.caption(f"Reliability note: {metrics['note']}.")
-    if comparison.get("baseline_beats_model"):
-        st.caption(
-            "The naive 'repeat last month' baseline scored as well as or better than the "
-            "model on this series - treat the forecast with extra caution."
+        notes.append(f"Reliability: {metrics['note']}.")
+    if metrics.get("mape") is None and metrics.get("note", "").startswith("not enough"):
+        notes.append(
+            "The forecast could not be validated against held-out months - treat it as "
+            "a rough indication, not a reliable estimate."
         )
-
-    st.markdown("#### Model comparison (walk-forward validation)")
-    table = pd.DataFrame({k: v for k, v in comparison.items() if k not in {"best", "baseline_beats_model"}}).T
-    table["chosen"] = [k == comparison.get("best") for k in table.index]
-    st.dataframe(table, width=WIDTH)
-    st.caption(
-        "The model row named 'sklearn-gbr' means xgboost is not installed and sklearn's "
-        "GradientBoosting is used - it is never reported as 'XGBoost'."
-    )
+    if result.get("model") == "naive-mean":
+        notes.append(
+            "This is a simple average of your history, not a trained model - it ignores "
+            "trends and seasonality."
+        )
+    for note in notes:
+        st.caption(note)
 
     st.markdown("#### Next month by category")
     rows = _category_forecasts(df)
     if rows:
         bar_df = pd.DataFrame(rows).set_index("category")
         st.bar_chart(bar_df["forecast"])
-        st.caption("Numbers come from the same forecaster - the agent never invents them.")
+        st.caption(
+            "Forecasts need 4+ months of history per category; categories with less "
+            "are not shown. The number is an estimate, not a promise."
+        )
     else:
-        st.caption("Not enough per-category history yet.")
+        st.caption("Not enough per-category history yet - each category needs 4+ months.")

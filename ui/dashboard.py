@@ -48,13 +48,16 @@ def render_dashboard(
         .sum()
         .sort_values(ascending=False)
     )
-    top_cat = spend_by_cat.index[0] if not spend_by_cat.empty else "-"
+    top_cat = spend_by_cat.index[0] if not spend_by_cat.empty else None
     suspicious = int(scored["is_anomaly"].sum()) if not scored.empty else 0
 
     m1, m2, m3, m4 = st.columns(4)
     m1.metric(f"Total spent ({period})", f"{CURRENCY}{spent:,.0f}")
     m2.metric(f"Monthly average (over {months} months)", f"{CURRENCY}{analytics.monthly_average_spent(df):,.0f}")
-    m3.metric("Top expense category", top_cat, f"{CURRENCY}{spend_by_cat.iloc[0]:,.0f}")
+    if top_cat is not None:
+        m3.metric("Top expense category", top_cat, f"{CURRENCY}{spend_by_cat.iloc[0]:,.0f}")
+    else:
+        m3.metric("Top expense category", "-", "no expenses in this period")
     m4.metric("Suspicious charges", suspicious)
 
     c1, c2 = st.columns(2)
@@ -128,6 +131,13 @@ def _render_transaction_editor(df: pd.DataFrame) -> None:
     with st.expander("Transactions & corrections", expanded=False):
         view = df[["id", "date", "description", "amount", "category", "confidence"]].copy()
         view["category"] = view["category"].fillna("(uncategorized)")
+        # Confidence: the model's own certainty in the category. 'From your file'
+        # marks rows whose label came with the import (salary/income labels, for
+        # instance) - there is no model score for those, which is what 'None'
+        # used to say without explaining.
+        view["confidence"] = view["confidence"].map(
+            lambda c: "From your file" if pd.isna(c) else f"{c:.0%}"
+        )
         edited = st.data_editor(
             view,
             width=WIDTH,
@@ -136,7 +146,7 @@ def _render_transaction_editor(df: pd.DataFrame) -> None:
                 "category": st.column_config.SelectboxColumn(
                     "Category", options=["(uncategorized)"] + REVIEW_CATEGORIES
                 ),
-                "confidence": st.column_config.NumberColumn("Confidence", disabled=True, format="%.2f"),
+                "confidence": st.column_config.TextColumn("Confidence", disabled=True),
             },
         )
         if st.button("Save category corrections"):

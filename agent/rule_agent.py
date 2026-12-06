@@ -59,7 +59,8 @@ _GREETING_WORDS = {
     "hello", "hi", "hiya", "hey", "yo", "howdy", "greetings", "good",
     "morning", "afternoon", "evening", "day", "thanks", "thank", "thankyou",
     "you", "bye", "goodbye", "later", "see", "ya", "there", "agent", "again",
-    "ok", "okay", "please", "pls", "namaste", "salam",
+    "ok", "okay", "please", "pls", "namaste", "salam", "how", "are", "doing",
+    "whats", "up", "help", "me",
 }
 _FINANCE_KEYWORDS = (
     "spend", "spent", "spending", "expense", "buy", "bought", "pay", "paid",
@@ -87,6 +88,7 @@ UNSUPPORTED_REPLY = (
 
 # (intent, keywords) - first match wins, so order matters
 INTENT_RULES: list[tuple[str, tuple[str, ...]]] = [
+    ("income", ("my income", "my salary", "how much do i earn", "how much did i earn", "how much i earn", "earnings")),
     ("afford", ("afford", "can i buy", "should i buy")),
     ("budget", ("set a budget", "set a limit", "monthly limit", "budget for", "create a budget", "limit for")),
     ("anomaly", ("anomaly", "suspicious", "fraud", "unusual", "weird", "duplicate", "charged twice", "double charge")),
@@ -271,7 +273,17 @@ def build_sql(question: str) -> str:
     ql = question.lower()
     month = _mentioned_month(ql)
     category = _find_category(ql)
+    intent = detect_intent(question)
 
+    if intent == "income":
+        # income questions sum money-in rows labelled Income (amount < 0),
+        # never expenses; the magnitude is reported positive.
+        where = f" AND strftime('%Y-%m', date) = '{month}'" if month else ""
+        return (
+            "SELECT COUNT(*) AS n, "
+            "-SUM(CASE WHEN category = 'Income' THEN amount ELSE 0 END) AS income_total "
+            f"FROM transactions WHERE category = 'Income'{where}"
+        )
     if "most expensive" in ql or "most spent" in ql:
         return (f"SELECT category, {_EXPENSE_SUM} AS expense_total FROM transactions "
                 "GROUP BY category ORDER BY expense_total DESC LIMIT 3")
@@ -298,7 +310,7 @@ def build_sql(question: str) -> str:
     if category:
         return (f"SELECT {_EXPENSE_SUM} AS expense_total, COUNT(*) AS n "
                 f"FROM transactions{clause}")
-    if "total" in ql:
+    if "total" in ql or "how much did i spend" in ql or "how much have i spent" in ql:
         return (f"SELECT {_EXPENSE_SUM} AS expense_total, COUNT(*) AS n "
                 f"FROM transactions{clause}")
     return (f"SELECT category, {_EXPENSE_SUM} AS expense_total FROM transactions" + clause +
@@ -393,7 +405,7 @@ def _fmt(amount: float) -> str:
 # Result columns are rendered by meaning: money columns as currency, count
 # columns as plain numbers, everything else as text. Raw SQL field names are
 # never shown to the user.
-_MONEY_COLUMNS = {"expense_total", "total", "avg_amount", "amount", "monthly_limit", "limit"}
+_MONEY_COLUMNS = {"expense_total", "total", "avg_amount", "amount", "monthly_limit", "limit", "income_total"}
 _COUNT_COLUMNS = {"n", "count", "cnt", "times", "row_count", "num_transactions"}
 _COLUMN_LABELS = {
     "expense_total": "total spent",
@@ -401,6 +413,7 @@ _COLUMN_LABELS = {
     "avg_amount": "average amount",
     "amount": "amount",
     "monthly_limit": "monthly limit",
+    "income_total": "total income",
     "n": "transactions",
     "count": "transactions",
     "times": "times paid",
@@ -553,7 +566,34 @@ def compose_answer(state: dict) -> str:
 
     lines: list[str] = []
 
-    if intent in {"forecast", "afford"} and "forecast_spending" in by_tool:
+    if intent == "income":
+        observation = by_tool.get("run_sql_query")
+        if observation and not _is_empty_result(observation):
+            columns = [str(c).lower() for c in observation.get("columns") or []]
+            rows = observation.get("rows") or []
+            if rows and "income_total" in columns:
+                total = rows[0][columns.index("income_total")]
+                n = rows[0][columns.index("n")] if "n" in columns else None
+                if total is not None and float(total) > 0:
+                    period = _human_period(state.get("question", ""))
+                    phrase = f"You received {_fmt(float(total))} of income"
+                    if period:
+                        phrase += f" in {period}"
+                    if n:
+                        phrase += f" across {_transactions_phrase(n)}"
+                    lines.append(phrase + " (salary-style money-in; refunds are counted separately).")
+                else:
+                    lines.append(
+                        "No salary-style income transactions are labelled Income yet - "
+                        "money-in rows need an Income label to be counted as income."
+                    )
+        elif observation:
+            lines.append(
+                "No salary-style income transactions are labelled Income yet - "
+                "money-in rows need an Income label to be counted as income."
+            )
+
+    if intent in {"forecast", "afford"} and "forecast_spending" in by_tool and intent == "forecast":
         forecast = by_tool["forecast_spending"]
         total = forecast.get("total", {})
         if total:
@@ -573,6 +613,16 @@ def compose_answer(state: dict) -> str:
         estimate = by_tool["estimate_affordability"]
         lines.append(estimate.get("summary", "Affordability check done."))
         lines.append("(Read-only check - no budget was saved or changed.)")
+        # the forecast was already quoted in the summary above; adding the
+        # per-category lines would only repeat it
+        if not estimate.get("income"):
+            forecast = by_tool.get("forecast_spending", {})
+            total = forecast.get("total", {})
+            if total:
+                lines.append(
+                    f"(The forecast it is based on: {_fmt(total['point'])} next month, "
+                    f"model {total['model']}.)"
+                )
 
     if intent == "anomaly" and "detect_anomalies" in by_tool:
         anomalies = by_tool["detect_anomalies"]
@@ -606,9 +656,10 @@ def compose_answer(state: dict) -> str:
                 + ("" if period else " Try a different question or add more data.")
             )
         else:
-            if period:
+            if period and intent != "income":
                 lines.append(f"For {period}:")
-            lines.extend(_sql_lines(observation))
+            if intent != "income":
+                lines.extend(_sql_lines(observation))
             if intent == "overspend":
                 lines.extend(_overspend_lines(by_tool["run_sql_query"]))
 

@@ -28,9 +28,9 @@ from ui import forecast as forecast_page
 st.set_page_config(page_title="Personal Finance Agent", layout="wide")
 st.title("Personal Finance Agent")
 st.caption(
-    "Upload a bank CSV - get automatic categories, spending forecasts, "
-    "anomaly alerts and a chat agent that shows its work. "
-    "**Single-user local demo** - one SQLite file, no login, not multi-user safe."
+    "Upload a bank statement to get automatic categories, spending forecasts, "
+    "anomaly alerts and a chat agent that shows its work. Your data stays on "
+    "this machine unless you explicitly turn on the external LLM option."
 )
 
 database.init_db()
@@ -112,7 +112,7 @@ with st.sidebar:
         p.name for p in DEMO_DATA_DIR.glob("*.csv")
     ) if DEMO_DATA_DIR.exists() else []
     if demo_files:
-        demo_choice = st.selectbox("Synthetic demo dataset", demo_files)
+        demo_choice = st.selectbox("Demo dataset (synthetic)", demo_files)
         if st.button(f"Load demo dataset: {demo_choice}"):
             demo_frame = pd.read_csv(DEMO_DATA_DIR / demo_choice)
             result = import_rows_and_refresh(
@@ -121,7 +121,7 @@ with st.sidebar:
             )
             _show_import_result(result)
     else:
-        st.caption("Demo datasets are generated with `make demo` (data/demo_generator.py).")
+        st.caption("No demo datasets found - run `make demo` to generate them.")
 
     st.header("2. Filters")
     min_date_s, max_date_s = database.fetch_date_bounds()
@@ -142,20 +142,19 @@ with st.sidebar:
 
     st.header("3. Model")
     st.caption(
-        "**What each button does**\n"
-        "- *Re-categorize pending rows*: fills categories **only for rows that have "
-        "none** (or were left unconfirmed). It never overwrites categories you confirmed.\n"
-        "- *Retrain with my corrections*: rebuilds the model from the CSV, the demo "
-        "datasets (if ticked) and your latest correction per description. Existing "
-        "transaction rows are not changed by a retrain."
+        "**Re-categorize pending rows** fills in categories only for transactions "
+        "that have none - your confirmed categories are never overwritten.\n"
+        "**Retrain with my corrections** rebuilds the model from your labelled "
+        "data and corrections. Existing transactions keep their categories."
     )
     if st.button("Re-categorize pending rows"):
         result = finance_tools.categorize_transactions_tool()
         score_anomalies.clear()
+        load_transactions_df.clear()  # the dashboard must show the new categories
         st.success(
-            f"Processed {result['categorized']} pending row(s) "
-            f"(already-categorized rows were skipped; {len(result['low_confidence'])} "
-            "need confirmation)."
+            f"Categorized {result['categorized']} transaction(s). "
+            f"{len(result['low_confidence'])} need your confirmation (below 70% confidence) - "
+            "they appear in 'Needs your confirmation' on the Dashboard."
         )
         review = result.get("review_inflows") or []
         if review:
@@ -163,23 +162,23 @@ with st.sidebar:
                 f"{len(review)} money-in row(s) are neither salary-like nor "
                 "refund-like - the dashboard lists them for your review instead of guessing."
             )
+
     include_demo = st.checkbox("Include demo datasets in retraining", value=False)
     if st.button("Retrain with my corrections"):
         result = finance_tools.retrain_categorizer(include_demo=include_demo)
         st.success(
-            f"Trained on {result['rows']} rows ({result['source']}) at {result['trained_at']}. "
-            "Existing predictions stay in place until you re-categorize."
+            f"Retrained on {result['rows']:,} rows at {result['trained_at']}. "
+            "The new model applies the next time you categorize pending rows."
         )
         model = finance_tools._get_model()
         st.caption(
-            f"Model version: trained {model.trained_at}, {model.trained_rows} rows, "
-            f"file {result['model_file']}."
+            f"Current model: trained on {model.trained_rows:,} rows at {result['trained_at']}."
         )
 
     if os.getenv("ANTHROPIC_API_KEY"):
         st.warning(
-            "ANTHROPIC_API_KEY is set. Claude mode stays **off** unless you also set "
-            f"`{ENABLE_LLM_ENV}=1`; when on, questions and tool observations "
+            "ANTHROPIC_API_KEY is set. Claude stays **off** unless you also set "
+            f"`{ENABLE_LLM_ENV}=1`; when on, your questions and tool observations "
             "(descriptions, amounts) are sent to Anthropic."
         )
 
@@ -221,6 +220,6 @@ with tab_chat:
     chat.render_chat(get_agent(), income)
 
 st.caption(
-    "Personal Finance Agent - TF-IDF/XGBoost ML + plan-act-reflect agent + SQLite. "
-    "Educational demo with synthetic data; not production-ready, no multi-user safety."
+    "All processing happens locally on this machine. Educational demo with "
+    "synthetic data - not audited for real financial decisions."
 )

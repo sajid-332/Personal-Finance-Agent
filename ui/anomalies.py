@@ -16,8 +16,9 @@ def render_anomalies(scored: pd.DataFrame) -> None:
         return
 
     anomalies = scored[scored["is_anomaly"]].copy()
+    total_flagged = len(anomalies)
     reviewed: list = st.multiselect(
-        "Reviewed (hidden from the chart)",
+        "Mark as reviewed (hidden from the chart and list below)",
         options=anomalies["id"].tolist() if "id" in anomalies else [],
         default=[],
     )
@@ -29,7 +30,9 @@ def render_anomalies(scored: pd.DataFrame) -> None:
 
     st.metric("Suspicious transactions", len(anomalies))
     st.caption(
-        "A flag is a **review signal, not proof of fraud**. Duplicate-charge flags repeat "
+        f"{total_flagged} flagged in total"
+        + (f" - {len(reviewed)} marked as reviewed and hidden" if reviewed else "")
+        + ". A flag is a **review signal, not proof of fraud**. Duplicate-charge flags repeat "
         "the same merchant + amount within 24h - two legitimate purchases can look "
         "identical, so check each one before acting. Re-importing the same statement "
         "never creates new duplicate alerts (imports are idempotent)."
@@ -54,7 +57,13 @@ def render_anomalies(scored: pd.DataFrame) -> None:
 
     st.markdown("#### Why they were flagged")
     if anomalies.empty:
-        st.success("Nothing suspicious in this period.")
+        if total_flagged == 0:
+            st.success("Nothing suspicious in this period.")
+        else:
+            st.success(
+                f"All {total_flagged} flagged transaction(s) are marked as reviewed - "
+                "deselect IDs above to bring them back."
+            )
     else:
         table = anomalies[["date", "description", "amount", "category", "reason"]].sort_values(
             "amount", ascending=False
